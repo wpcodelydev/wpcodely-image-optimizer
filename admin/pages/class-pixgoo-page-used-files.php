@@ -1,8 +1,8 @@
 <?php
 /**
- * Used Files Page Class for PixGoo.
+ * Used Files Page Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,7 +16,7 @@ class PixGoo_Page_Used_Files {
 	 */
 	public function render() {
 		if ( ! ( class_exists( 'PixGoo_Settings' ) ? PixGoo_Settings::can_user_access_pixgoo() : current_user_can( 'manage_options' ) ) ) {
-			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'pixgoo-image-optimizer' ) );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'wpcodely-image-optimizer' ) );
 		}
 		?>
 		<div class="wrap pixgoo-wrap">

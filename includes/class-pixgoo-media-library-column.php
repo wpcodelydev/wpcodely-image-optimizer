@@ -1,13 +1,13 @@
 <?php
 /**
- * Media Library "PixGoo" column.
+ * Media Library "WPCodely" column.
  *
  * Adds an optimization column to the Media Library list view (Media > Library, list mode).
  * Each image row shows either an "Optimize" button or the optimization result (new size, saving,
  * a collapsible details panel, "Re-optimize" and "Restore original"). All work is done by the
  * existing optimizer engine; this class only renders the cell and forwards two AJAX actions.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -52,7 +52,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 		if ( ! self::current_user_can_optimize() ) {
 			return $columns;
 		}
-		$columns[ self::COLUMN_ID ] = esc_html__( 'PixGoo', 'pixgoo-image-optimizer' );
+		$columns[ self::COLUMN_ID ] = esc_html__( 'WPCodely', 'wpcodely-image-optimizer' );
 		return $columns;
 	}
 
@@ -101,13 +101,13 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'pixgoo_admin_nonce' ),
 				'i18n'    => array(
-					'optimizing'     => __( 'Optimizing…', 'pixgoo-image-optimizer' ),
-					'deleting'       => __( 'Deleting…', 'pixgoo-image-optimizer' ),
-					'restoring'      => __( 'Restoring…', 'pixgoo-image-optimizer' ),
-					'showMore'       => __( 'View Details', 'pixgoo-image-optimizer' ),
-					'showLess'       => __( 'Close Details', 'pixgoo-image-optimizer' ),
-					'confirmNextgen' => __( 'Delete the WebP and AVIF copies of this image? The original image is not touched.', 'pixgoo-image-optimizer' ),
-					'failed'         => __( 'The request failed. Reload the page and try again.', 'pixgoo-image-optimizer' ),
+					'optimizing'     => __( 'Optimizing…', 'wpcodely-image-optimizer' ),
+					'deleting'       => __( 'Deleting…', 'wpcodely-image-optimizer' ),
+					'restoring'      => __( 'Restoring…', 'wpcodely-image-optimizer' ),
+					'showMore'       => __( 'View Details', 'wpcodely-image-optimizer' ),
+					'showLess'       => __( 'Close Details', 'wpcodely-image-optimizer' ),
+					'confirmNextgen' => __( 'Delete the WebP and AVIF copies of this image? The original image is not touched.', 'wpcodely-image-optimizer' ),
+					'failed'         => __( 'The request failed. Reload the page and try again.', 'wpcodely-image-optimizer' ),
 				),
 			)
 		);
@@ -141,8 +141,8 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 
 		if ( ! empty( $result['success'] ) ) {
 			$text = ! empty( $result['skipped'] )
-				? __( 'This image is already optimized.', 'pixgoo-image-optimizer' )
-				: __( 'Image optimized.', 'pixgoo-image-optimizer' );
+				? __( 'This image is already optimized.', 'wpcodely-image-optimizer' )
+				: __( 'Image optimized.', 'wpcodely-image-optimizer' );
 
 			wp_send_json_success(
 				array(
@@ -154,7 +154,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 
 		$message = self::clean_message( isset( $result['error'] ) ? $result['error'] : '' );
 		if ( '' === $message ) {
-			$message = __( 'Optimization failed.', 'pixgoo-image-optimizer' );
+			$message = __( 'Optimization failed.', 'wpcodely-image-optimizer' );
 		}
 
 		$notice = array( 'type' => 'error', 'text' => $message );
@@ -165,7 +165,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 			$account = PixGoo_License::get_account_state();
 			if ( '' !== $account['url'] ) {
 				$notice['link_url']   = $account['url'];
-				$notice['link_label'] = __( 'Connect Account', 'pixgoo-image-optimizer' );
+				$notice['link_label'] = __( 'Connect Account', 'wpcodely-image-optimizer' );
 			}
 		}
 
@@ -194,7 +194,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 		$result = PixGoo_Optimizer_Engine::restore_original( $attachment_id );
 
 		if ( ! empty( $result['success'] ) ) {
-			$text = __( 'Original image restored.', 'pixgoo-image-optimizer' );
+			$text = __( 'Original image restored.', 'wpcodely-image-optimizer' );
 			wp_send_json_success(
 				array(
 					'html'    => self::render_cell( $attachment_id, array( 'type' => 'success', 'text' => $text ) ),
@@ -205,7 +205,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 
 		$message = self::clean_message( isset( $result['error'] ) ? $result['error'] : '' );
 		if ( '' === $message ) {
-			$message = __( 'The original image could not be restored.', 'pixgoo-image-optimizer' );
+			$message = __( 'The original image could not be restored.', 'wpcodely-image-optimizer' );
 		}
 
 		wp_send_json_error(
@@ -217,7 +217,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 	}
 
 	/**
-	 * Delete the WebP / AVIF copies of an image that PixGoo did not optimize itself.
+	 * Delete the WebP / AVIF copies of an image that WPCodely did not optimize itself.
 	 */
 	public function ajax_delete_nextgen() {
 		$this->verify_permission( 'optimization', 'pixgoo_admin_nonce' );
@@ -226,17 +226,17 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 
 		$this->assert_item_access( $attachment_id );
 
-		// Images PixGoo optimized keep their next-gen files; "Restore original" is the way to undo those.
+		// Images WPCodely optimized keep their next-gen files; "Restore original" is the way to undo those.
 		if ( '1' === (string) get_post_meta( $attachment_id, '_pixgoo_optimized', true ) ) {
-			wp_send_json_error( array( 'message' => __( 'Use "Restore original" for images optimized with PixGoo.', 'pixgoo-image-optimizer' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Use "Restore original" for images optimized with WPCodely.', 'wpcodely-image-optimizer' ) ), 400 );
 			exit;
 		}
 
 		$deleted = self::delete_nextgen_files( $attachment_id );
 
 		$text = ( $deleted > 0 )
-			? __( 'Next-Gen images deleted.', 'pixgoo-image-optimizer' )
-			: __( 'No Next-Gen images were found.', 'pixgoo-image-optimizer' );
+			? __( 'Next-Gen images deleted.', 'wpcodely-image-optimizer' )
+			: __( 'No Next-Gen images were found.', 'wpcodely-image-optimizer' );
 
 		wp_send_json_success(
 			array(
@@ -326,12 +326,12 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 	 */
 	private function assert_item_access( $attachment_id ) {
 		if ( $attachment_id <= 0 || ! self::is_supported( $attachment_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'This file cannot be optimized.', 'pixgoo-image-optimizer' ) ), 404 );
+			wp_send_json_error( array( 'message' => __( 'This file cannot be optimized.', 'wpcodely-image-optimizer' ) ), 404 );
 			exit;
 		}
 
 		if ( ! PixGoo_Permissions::is_administrator() && ! current_user_can( 'edit_post', $attachment_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to change this media item.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to change this media item.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 	}
@@ -387,15 +387,15 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 		// The output format (Settings > Next-Gen Image Format) is shown as a tooltip only, to keep the cell small.
 		$target = self::get_target_format();
 		if ( 'original' === $target ) {
-			$title = __( 'Compress this image and keep its format', 'pixgoo-image-optimizer' );
+			$title = __( 'Compress this image and keep its format', 'wpcodely-image-optimizer' );
 		} else {
 			/* translators: %s: output format name, for example WebP or AVIF. */
-			$title = sprintf( __( 'Compress this image and convert it to %s', 'pixgoo-image-optimizer' ), self::format_label( $target ) );
+			$title = sprintf( __( 'Compress this image and convert it to %s', 'wpcodely-image-optimizer' ), self::format_label( $target ) );
 		}
 
 		$html  = '<div class="pixgoo-ml" data-pixgoo-id="' . esc_attr( $attachment_id ) . '">';
 		$html .= self::notice_html( $notice );
-		$html .= '<button type="button" class="button button-primary pixgoo-ml__btn" data-pixgoo-action="optimize" title="' . esc_attr( $title ) . '">' . esc_html__( 'Optimize Now', 'pixgoo-image-optimizer' ) . '</button>';
+		$html .= '<button type="button" class="button button-primary pixgoo-ml__btn" data-pixgoo-action="optimize" title="' . esc_attr( $title ) . '">' . esc_html__( 'Optimize Now', 'wpcodely-image-optimizer' ) . '</button>';
 		$html .= '</div>';
 
 		return $html;
@@ -411,11 +411,11 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 	private static function render_external( $attachment_id, $notice ) {
 		$html  = '<div class="pixgoo-ml is-external" data-pixgoo-id="' . esc_attr( $attachment_id ) . '">';
 		$html .= self::notice_html( $notice );
-		$html .= '<p class="pixgoo-ml__external"><strong>' . esc_html__( 'WELL DONE.', 'pixgoo-image-optimizer' ) . '</strong> ' . esc_html__( 'This media file is already optimized, no further optimization is required.', 'pixgoo-image-optimizer' ) . '</p>';
-		$html .= '<button type="button" class="button pixgoo-ml__retry" data-pixgoo-action="retry">' . esc_html__( 'Try again', 'pixgoo-image-optimizer' ) . '</button>';
+		$html .= '<p class="pixgoo-ml__external"><strong>' . esc_html__( 'WELL DONE.', 'wpcodely-image-optimizer' ) . '</strong> ' . esc_html__( 'This media file is already optimized, no further optimization is required.', 'wpcodely-image-optimizer' ) . '</p>';
+		$html .= '<button type="button" class="button pixgoo-ml__retry" data-pixgoo-action="retry">' . esc_html__( 'Try again', 'wpcodely-image-optimizer' ) . '</button>';
 		$html .= '<div class="pixgoo-ml__actions">';
-		$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="reoptimize"><span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>' . esc_html__( 'Re-Optimize', 'pixgoo-image-optimizer' ) . '</button>';
-		$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="delete-nextgen"><span class="dashicons dashicons-undo" aria-hidden="true"></span>' . esc_html__( 'Delete Next-Gen images', 'pixgoo-image-optimizer' ) . '</button>';
+		$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="reoptimize"><span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>' . esc_html__( 'Re-Optimize', 'wpcodely-image-optimizer' ) . '</button>';
+		$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="delete-nextgen"><span class="dashicons dashicons-undo" aria-hidden="true"></span>' . esc_html__( 'Delete Next-Gen images', 'wpcodely-image-optimizer' ) . '</button>';
 		$html .= '</div>';
 		$html .= '</div>';
 
@@ -423,7 +423,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 	}
 
 	/**
-	 * Cell for an image PixGoo optimized. The sizes and the saving are always visible; a toggle opens
+	 * Cell for an image WPCodely optimized. The sizes and the saving are always visible; a toggle opens
 	 * the extra details; "Re-Optimize" and "Restore Original" sit below with an icon each.
 	 *
 	 * @param int        $attachment_id Attachment ID.
@@ -484,30 +484,30 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 		// Always visible.
 		$html .= '<dl class="pixgoo-ml__details">';
 		if ( $original_size > 0 ) {
-			$html .= $row( __( 'Original Filesize:', 'pixgoo-image-optimizer' ), size_format( $original_size, 2 ) );
+			$html .= $row( __( 'Original Filesize:', 'wpcodely-image-optimizer' ), size_format( $original_size, 2 ) );
 		}
-		$html .= $row( __( 'New Filesize:', 'pixgoo-image-optimizer' ), size_format( $shown_size, 2 ), 'is-accent' );
-		$html .= $row( __( 'Original Saving:', 'pixgoo-image-optimizer' ), $pct( $original_pct ) );
+		$html .= $row( __( 'New Filesize:', 'wpcodely-image-optimizer' ), size_format( $shown_size, 2 ), 'is-accent' );
+		$html .= $row( __( 'Original Saving:', 'wpcodely-image-optimizer' ), $pct( $original_pct ) );
 		$html .= '</dl>';
 
 		// Toggle + extra details.
-		$html .= '<button type="button" class="pixgoo-ml__toggle" data-pixgoo-action="toggle" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '"><span class="pixgoo-ml__toggle-text">' . esc_html__( 'View Details', 'pixgoo-image-optimizer' ) . '</span><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button>';
+		$html .= '<button type="button" class="pixgoo-ml__toggle" data-pixgoo-action="toggle" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '"><span class="pixgoo-ml__toggle-text">' . esc_html__( 'View Details', 'wpcodely-image-optimizer' ) . '</span><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button>';
 		$html .= '<div class="pixgoo-ml__panel" id="' . esc_attr( $panel_id ) . '" hidden>';
 		$html .= '<dl class="pixgoo-ml__details">';
 		if ( '' !== $format_key ) {
-			$html .= $row( __( 'Output format:', 'pixgoo-image-optimizer' ), self::format_label( $format_key ), 'is-accent' );
+			$html .= $row( __( 'Output format:', 'wpcodely-image-optimizer' ), self::format_label( $format_key ), 'is-accent' );
 		}
-		$html .= $row( __( 'Next-Gen generated:', 'pixgoo-image-optimizer' ), $has_ng ? __( 'Yes', 'pixgoo-image-optimizer' ) : __( 'No', 'pixgoo-image-optimizer' ), 'is-accent' );
+		$html .= $row( __( 'Next-Gen generated:', 'wpcodely-image-optimizer' ), $has_ng ? __( 'Yes', 'wpcodely-image-optimizer' ) : __( 'No', 'wpcodely-image-optimizer' ), 'is-accent' );
 		if ( $thumbs > 0 ) {
-			$html .= $row( __( 'Thumbnails Optimized:', 'pixgoo-image-optimizer' ), number_format_i18n( $thumbs ), 'is-accent' );
+			$html .= $row( __( 'Thumbnails Optimized:', 'wpcodely-image-optimizer' ), number_format_i18n( $thumbs ), 'is-accent' );
 		}
 		if ( '' !== $date_raw ) {
 			$formatted = mysql2date( get_option( 'date_format' ), $date_raw );
 			if ( $formatted ) {
-				$html .= $row( __( 'Optimized on:', 'pixgoo-image-optimizer' ), $formatted );
+				$html .= $row( __( 'Optimized on:', 'wpcodely-image-optimizer' ), $formatted );
 			}
 		}
-		$html .= $row( __( 'Original backup:', 'pixgoo-image-optimizer' ), $has_backup ? __( 'Available', 'pixgoo-image-optimizer' ) : __( 'Not kept', 'pixgoo-image-optimizer' ) );
+		$html .= $row( __( 'Original backup:', 'wpcodely-image-optimizer' ), $has_backup ? __( 'Available', 'wpcodely-image-optimizer' ) : __( 'Not kept', 'wpcodely-image-optimizer' ) );
 		$html .= '</dl>';
 		$html .= '</div>'; // .pixgoo-ml__panel
 
@@ -516,13 +516,13 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 		if ( $has_backup ) {
 			$target = self::get_target_format();
 			$title  = ( 'original' === $target )
-				? __( 'Optimize again from the original image', 'pixgoo-image-optimizer' )
+				? __( 'Optimize again from the original image', 'wpcodely-image-optimizer' )
 				/* translators: %s: output format name, for example WebP. */
-				: sprintf( __( 'Optimize again from the original image as %s', 'pixgoo-image-optimizer' ), self::format_label( $target ) );
+				: sprintf( __( 'Optimize again from the original image as %s', 'wpcodely-image-optimizer' ), self::format_label( $target ) );
 
 			$html .= '<div class="pixgoo-ml__actions">';
-			$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="reoptimize" title="' . esc_attr( $title ) . '"><span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>' . esc_html__( 'Re-Optimize', 'pixgoo-image-optimizer' ) . '</button>';
-			$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="restore"><span class="dashicons dashicons-undo" aria-hidden="true"></span>' . esc_html__( 'Restore Original', 'pixgoo-image-optimizer' ) . '</button>';
+			$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="reoptimize" title="' . esc_attr( $title ) . '"><span class="dashicons dashicons-admin-generic" aria-hidden="true"></span>' . esc_html__( 'Re-Optimize', 'wpcodely-image-optimizer' ) . '</button>';
+			$html .= '<button type="button" class="button-link pixgoo-ml__act" data-pixgoo-action="restore"><span class="dashicons dashicons-undo" aria-hidden="true"></span>' . esc_html__( 'Restore Original', 'wpcodely-image-optimizer' ) . '</button>';
 			$html .= '</div>';
 		}
 
@@ -602,7 +602,7 @@ class PixGoo_Media_Library_Column extends PixGoo_Ajax_Base {
 			case 'both':
 				return 'WebP + AVIF';
 			default:
-				return __( 'Original format', 'pixgoo-image-optimizer' );
+				return __( 'Original format', 'wpcodely-image-optimizer' );
 		}
 	}
 

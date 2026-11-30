@@ -3,7 +3,7 @@
  * Integrations: real plugin detection and custom image fields (extra meta keys).
  * The scan webhook (a Business / Professional feature) lives in includes/premium/ and is not part of the free build.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

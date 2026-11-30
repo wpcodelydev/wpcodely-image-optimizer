@@ -8,7 +8,7 @@
  *
  * The AJAX handlers check the nonce and the user's permission before they call these methods.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

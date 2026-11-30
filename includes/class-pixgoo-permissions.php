@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class PixGoo_Permissions
  *
- * Handles capability checks for the PixGoo plugin.
+ * Handles capability checks for the WPCodely plugin.
  */
 class PixGoo_Permissions {
 
@@ -252,7 +252,7 @@ class PixGoo_Permissions {
 	}
 
 	/**
-	 * Registered PixGoo admin pages in menu order: page slug => navigation id used by the React app.
+	 * Registered WPCodely admin pages in menu order: page slug => navigation id used by the React app.
 	 * The File Manager page is controlled separately by its own access rules.
 	 *
 	 * @return array
@@ -271,7 +271,7 @@ class PixGoo_Permissions {
 	}
 
 	/**
-	 * Whether a user may open an PixGoo admin page (File Manager excluded).
+	 * Whether a user may open an WPCodely admin page (File Manager excluded).
 	 *
 	 * @param string   $page_slug Admin page slug, e.g. 'pixgoo-trash'.
 	 * @param int|null $user_id   User ID (current user by default).

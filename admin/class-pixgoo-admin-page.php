@@ -1,8 +1,8 @@
 <?php
 /**
- * Admin Page Renderer Class for PixGoo.
+ * Admin Page Renderer Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -38,7 +38,7 @@ class PixGoo_Admin_Page {
 	}
 
 	/**
-	 * Suppress external admin notices on all PixGoo screens.
+	 * Suppress external admin notices on all WPCodely screens.
 	 *
 	 * Hooked to 'in_admin_header' at priority 1000 so it executes just before
 	 * WordPress renders admin_notices inside #wpbody-content.
@@ -49,19 +49,19 @@ class PixGoo_Admin_Page {
 			return;
 		}
 
-		// Exact screen IDs registered by PixGoo
+		// Exact screen IDs registered by WPCodely
 		$pixgoo_screen_ids = array(
 			'toplevel_page_pixgoo',
-			'pixgoo_page_pixgoo-scanner',
-			'pixgoo_page_pixgoo-unused',
-			'pixgoo_page_pixgoo-used',
-			'pixgoo_page_pixgoo-duplicate',
-			'pixgoo_page_pixgoo-image_optimization',
-			'pixgoo_page_pixgoo-trash',
-			'pixgoo_page_pixgoo-reports',
-			'pixgoo_page_pixgoo-settings',
-			'pixgoo_page_pixgoo-wp_file_manager',
-			'pixgoo_page_pixgoo-help',
+			'wpcodely_page_pixgoo-scanner',
+			'wpcodely_page_pixgoo-unused',
+			'wpcodely_page_pixgoo-used',
+			'wpcodely_page_pixgoo-duplicate',
+			'wpcodely_page_pixgoo-image_optimization',
+			'wpcodely_page_pixgoo-trash',
+			'wpcodely_page_pixgoo-reports',
+			'wpcodely_page_pixgoo-settings',
+			'wpcodely_page_pixgoo-wp_file_manager',
+			'wpcodely_page_pixgoo-help',
 		);
 
 		if ( in_array( $screen->id, $pixgoo_screen_ids, true ) || strpos( $screen->id, 'media-cleanup' ) !== false ) {
@@ -134,15 +134,15 @@ class PixGoo_Admin_Page {
 		$accessible = class_exists( 'PixGoo_Permissions' ) ? PixGoo_Permissions::get_accessible_pages() : array();
 		$fm_allowed = $this->file_manager_user_allowed();
 
-		// This user has no PixGoo access at all: add no menu.
+		// This user has no WPCodely access at all: add no menu.
 		if ( empty( $accessible ) && ! $fm_allowed ) {
 			return;
 		}
 
 		// Menu entries are registered only for pages the user may open; every page re-checks access when rendered.
 		$this->page_hook = add_menu_page(
-			__( 'PixGoo', 'pixgoo-image-optimizer' ),
-			__( 'PixGoo', 'pixgoo-image-optimizer' ),
+			__( 'WPCodely', 'wpcodely-image-optimizer' ),
+			__( 'WPCodely', 'wpcodely-image-optimizer' ),
 			'read',
 			'pixgoo',
 			array( $this, 'render_admin_page' ),
@@ -154,8 +154,8 @@ class PixGoo_Admin_Page {
 		if ( in_array( 'pixgoo', $accessible, true ) ) {
 			add_submenu_page(
 				'pixgoo',
-				__( 'Dashboard', 'pixgoo-image-optimizer' ),
-				__( 'Dashboard', 'pixgoo-image-optimizer' ),
+				__( 'Dashboard', 'wpcodely-image-optimizer' ),
+				__( 'Dashboard', 'wpcodely-image-optimizer' ),
 				'read',
 				'pixgoo',
 				array( $this, 'render_admin_page' )
@@ -164,14 +164,14 @@ class PixGoo_Admin_Page {
 
 		// Other pages
 		$subpages = array(
-			'scanner'            => __( 'Media Scanner', 'pixgoo-image-optimizer' ),
-			'unused'             => __( 'Unused Files', 'pixgoo-image-optimizer' ),
-			'used'               => __( 'Used Files', 'pixgoo-image-optimizer' ),
-			'duplicate'          => __( 'Duplicate Image', 'pixgoo-image-optimizer' ),
-			'image_optimization' => __( 'Image Optimization', 'pixgoo-image-optimizer' ),
-			'wp_file_manager'    => __( 'Advance File Manager', 'pixgoo-image-optimizer' ),
-			'trash'              => __( 'Trash Bin', 'pixgoo-image-optimizer' ),
-			'settings'           => __( 'Settings', 'pixgoo-image-optimizer' ),
+			'scanner'            => __( 'Media Scanner', 'wpcodely-image-optimizer' ),
+			'unused'             => __( 'Unused Files', 'wpcodely-image-optimizer' ),
+			'used'               => __( 'Used Files', 'wpcodely-image-optimizer' ),
+			'duplicate'          => __( 'Duplicate Image', 'wpcodely-image-optimizer' ),
+			'image_optimization' => __( 'Image Optimization', 'wpcodely-image-optimizer' ),
+			'wp_file_manager'    => __( 'Advance File Manager', 'wpcodely-image-optimizer' ),
+			'trash'              => __( 'Trash Bin', 'wpcodely-image-optimizer' ),
+			'settings'           => __( 'Settings', 'wpcodely-image-optimizer' ),
 		);
 
 		foreach ( $subpages as $slug => $title ) {
@@ -183,7 +183,7 @@ class PixGoo_Admin_Page {
 					continue;
 				}
 				// Short label so the sidebar item stays on one line (the page title keeps the full name).
-				$menu_title = __( 'File Manager', 'pixgoo-image-optimizer' );
+				$menu_title = __( 'File Manager', 'wpcodely-image-optimizer' );
 			} elseif ( ! in_array( 'pixgoo-' . $slug, $accessible, true ) ) {
 				continue;
 			}
@@ -199,7 +199,7 @@ class PixGoo_Admin_Page {
 	}
 
 	/**
-	 * First PixGoo page slug the current user may open ('' if none).
+	 * First WPCodely page slug the current user may open ('' if none).
 	 */
 	private function get_first_accessible_slug() {
 		$pages = class_exists( 'PixGoo_Permissions' ) ? PixGoo_Permissions::get_accessible_pages() : array();
@@ -213,7 +213,7 @@ class PixGoo_Admin_Page {
 	}
 
 	/**
-	 * A user without Dashboard access who opens the top-level PixGoo link is sent to the first page they can open.
+	 * A user without Dashboard access who opens the top-level WPCodely link is sent to the first page they can open.
 	 */
 	public function maybe_redirect_to_accessible_page() {
 		if ( wp_doing_ajax() || ! class_exists( 'PixGoo_Permissions' ) ) {
@@ -232,7 +232,7 @@ class PixGoo_Admin_Page {
 	}
 
 	/**
-	 * Replace WordPress's generic "not allowed" message on PixGoo pages with a clear explanation.
+	 * Replace WordPress's generic "not allowed" message on WPCodely pages with a clear explanation.
 	 */
 	public function handle_access_denied() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page parameter used for routing; nothing is changed.
@@ -243,7 +243,7 @@ class PixGoo_Admin_Page {
 		wp_die(
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* below.
 			$this->get_access_denied_html(),
-			esc_html__( 'PixGoo - Access restricted', 'pixgoo-image-optimizer' ),
+			esc_html__( 'WPCodely - Access restricted', 'wpcodely-image-optimizer' ),
 			array( 'response' => 403 )
 		);
 	}
@@ -255,15 +255,15 @@ class PixGoo_Admin_Page {
 	 */
 	private function get_access_denied_html() {
 		$titles = array(
-			'pixgoo'                    => __( 'Dashboard', 'pixgoo-image-optimizer' ),
-			'pixgoo-scanner'            => __( 'Media Scanner', 'pixgoo-image-optimizer' ),
-			'pixgoo-unused'             => __( 'Unused Files', 'pixgoo-image-optimizer' ),
-			'pixgoo-used'               => __( 'Used Files', 'pixgoo-image-optimizer' ),
-			'pixgoo-duplicate'          => __( 'Duplicate Image', 'pixgoo-image-optimizer' ),
-			'pixgoo-image_optimization' => __( 'Image Optimization', 'pixgoo-image-optimizer' ),
-			'pixgoo-trash'              => __( 'Trash Bin', 'pixgoo-image-optimizer' ),
-			'pixgoo-settings'           => __( 'Settings', 'pixgoo-image-optimizer' ),
-			'pixgoo-wp_file_manager'    => __( 'Advance File Manager', 'pixgoo-image-optimizer' ),
+			'pixgoo'                    => __( 'Dashboard', 'wpcodely-image-optimizer' ),
+			'pixgoo-scanner'            => __( 'Media Scanner', 'wpcodely-image-optimizer' ),
+			'pixgoo-unused'             => __( 'Unused Files', 'wpcodely-image-optimizer' ),
+			'pixgoo-used'               => __( 'Used Files', 'wpcodely-image-optimizer' ),
+			'pixgoo-duplicate'          => __( 'Duplicate Image', 'wpcodely-image-optimizer' ),
+			'pixgoo-image_optimization' => __( 'Image Optimization', 'wpcodely-image-optimizer' ),
+			'pixgoo-trash'              => __( 'Trash Bin', 'wpcodely-image-optimizer' ),
+			'pixgoo-settings'           => __( 'Settings', 'wpcodely-image-optimizer' ),
+			'pixgoo-wp_file_manager'    => __( 'Advance File Manager', 'wpcodely-image-optimizer' ),
 		);
 
 		$slugs = class_exists( 'PixGoo_Permissions' ) ? PixGoo_Permissions::get_accessible_pages() : array();
@@ -271,11 +271,11 @@ class PixGoo_Admin_Page {
 			$slugs[] = 'pixgoo-wp_file_manager';
 		}
 
-		$html  = '<h1>' . esc_html__( 'You do not have access to this PixGoo page', 'pixgoo-image-optimizer' ) . '</h1>';
-		$html .= '<p>' . esc_html__( 'Your account is not allowed to open this page. Ask a site Administrator to give you access in PixGoo > Settings > Permissions.', 'pixgoo-image-optimizer' ) . '</p>';
+		$html  = '<h1>' . esc_html__( 'You do not have access to this WPCodely page', 'wpcodely-image-optimizer' ) . '</h1>';
+		$html .= '<p>' . esc_html__( 'Your account is not allowed to open this page. Ask a site Administrator to give you access in WPCodely > Settings > Permissions.', 'wpcodely-image-optimizer' ) . '</p>';
 
 		if ( ! empty( $slugs ) ) {
-			$html .= '<p>' . esc_html__( 'Pages you can open:', 'pixgoo-image-optimizer' ) . '</p><ul>';
+			$html .= '<p>' . esc_html__( 'Pages you can open:', 'wpcodely-image-optimizer' ) . '</p><ul>';
 			foreach ( $slugs as $slug ) {
 				if ( isset( $titles[ $slug ] ) ) {
 					$html .= '<li><a href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '">' . esc_html( $titles[ $slug ] ) . '</a></li>';
@@ -283,7 +283,7 @@ class PixGoo_Admin_Page {
 			}
 			$html .= '</ul>';
 		} else {
-			$html .= '<p>' . esc_html__( 'You currently have no access to any PixGoo page.', 'pixgoo-image-optimizer' ) . '</p>';
+			$html .= '<p>' . esc_html__( 'You currently have no access to any WPCodely page.', 'wpcodely-image-optimizer' ) . '</p>';
 		}
 
 		return $html;
@@ -440,16 +440,16 @@ class PixGoo_Admin_Page {
 						'codeEditorFolding'    => (bool) $code_editor_settings['code_folding'],
 					),
 					'i18n'                => array(
-						'confirm_delete' => __( 'Are you sure you want to move selected items to the trash bin?', 'pixgoo-image-optimizer' ),
-						'new_folder'     => __( 'New Folder', 'pixgoo-image-optimizer' ),
-						'new_file'       => __( 'New File', 'pixgoo-image-optimizer' ),
-						'upload'         => __( 'Upload File', 'pixgoo-image-optimizer' ),
-						'rename'         => __( 'Rename', 'pixgoo-image-optimizer' ),
-						'copy'           => __( 'Copy', 'pixgoo-image-optimizer' ),
-						'move'           => __( 'Move', 'pixgoo-image-optimizer' ),
-						'zip'            => __( 'Zip Archive', 'pixgoo-image-optimizer' ),
-						'unzip'          => __( 'Extract Zip', 'pixgoo-image-optimizer' ),
-						'settings'       => __( 'Settings', 'pixgoo-image-optimizer' ),
+						'confirm_delete' => __( 'Are you sure you want to move selected items to the trash bin?', 'wpcodely-image-optimizer' ),
+						'new_folder'     => __( 'New Folder', 'wpcodely-image-optimizer' ),
+						'new_file'       => __( 'New File', 'wpcodely-image-optimizer' ),
+						'upload'         => __( 'Upload File', 'wpcodely-image-optimizer' ),
+						'rename'         => __( 'Rename', 'wpcodely-image-optimizer' ),
+						'copy'           => __( 'Copy', 'wpcodely-image-optimizer' ),
+						'move'           => __( 'Move', 'wpcodely-image-optimizer' ),
+						'zip'            => __( 'Zip Archive', 'wpcodely-image-optimizer' ),
+						'unzip'          => __( 'Extract Zip', 'wpcodely-image-optimizer' ),
+						'settings'       => __( 'Settings', 'wpcodely-image-optimizer' ),
 					),
 				)
 			);
@@ -484,8 +484,8 @@ class PixGoo_Admin_Page {
 			$plugin_notices[] = array(
 				'id'          => 'ewww_conflict',
 				'type'        => 'warning',
-				'title'       => __( 'Optimization Plugin Detected', 'pixgoo-image-optimizer' ),
-				'message'     => __( 'EWWW Image Optimizer is active. Ensure auto-conversion settings do not create unindexed WebP/AVIF variants.', 'pixgoo-image-optimizer' ),
+				'title'       => __( 'Optimization Plugin Detected', 'wpcodely-image-optimizer' ),
+				'message'     => __( 'EWWW Image Optimizer is active. Ensure auto-conversion settings do not create unindexed WebP/AVIF variants.', 'wpcodely-image-optimizer' ),
 				'dismissible' => true,
 			);
 		}
@@ -493,8 +493,8 @@ class PixGoo_Admin_Page {
 			$plugin_notices[] = array(
 				'id'          => 'shortpixel_conflict',
 				'type'        => 'warning',
-				'title'       => __( 'Third-Party Optimizer Detected', 'pixgoo-image-optimizer' ),
-				'message'     => __( 'ShortPixel is active. Backup originals before running bulk cleanup.', 'pixgoo-image-optimizer' ),
+				'title'       => __( 'Third-Party Optimizer Detected', 'wpcodely-image-optimizer' ),
+				'message'     => __( 'ShortPixel is active. Backup originals before running bulk cleanup.', 'wpcodely-image-optimizer' ),
 				'dismissible' => true,
 			);
 		}
@@ -508,18 +508,18 @@ class PixGoo_Admin_Page {
 				$plugin_notices[] = array(
 					'id'          => 'optimization_domain_blocked',
 					'type'        => 'warning',
-					'title'       => __( 'Optimization is off on this site', 'pixgoo-image-optimizer' ),
-					'message'     => __( 'Image optimization does not run on local, test and staging sites. It works on your live domain.', 'pixgoo-image-optimizer' ),
+					'title'       => __( 'Optimization is off on this site', 'wpcodely-image-optimizer' ),
+					'message'     => __( 'Image optimization does not run on local, test and staging sites. It works on your live domain.', 'wpcodely-image-optimizer' ),
 					'dismissible' => true,
 				);
 			} elseif ( ! empty( $quota_status['exhausted'] ) ) {
 				$plugin_notices[] = array(
 					'id'          => 'optimization_quota_exhausted',
 					'type'        => 'error',
-					'title'       => __( 'Monthly optimization quota used up', 'pixgoo-image-optimizer' ),
+					'title'       => __( 'Monthly optimization quota used up', 'wpcodely-image-optimizer' ),
 					'message'     => sprintf(
 						/* translators: %s: renewal date */
-						__( 'You have used your Free optimization quota. It renews on %s (UTC). Upgrade to Pro for unlimited optimization.', 'pixgoo-image-optimizer' ),
+						__( 'You have used your Free optimization quota. It renews on %s (UTC). Upgrade to Pro for unlimited optimization.', 'wpcodely-image-optimizer' ),
 						gmdate( 'M j, Y H:i', (int) $quota_status['cycle_end'] )
 					),
 					'dismissible' => true,
@@ -528,10 +528,10 @@ class PixGoo_Admin_Page {
 				$plugin_notices[] = array(
 					'id'          => 'optimization_quota_low',
 					'type'        => 'warning',
-					'title'       => __( 'Optimization quota almost used', 'pixgoo-image-optimizer' ),
+					'title'       => __( 'Optimization quota almost used', 'wpcodely-image-optimizer' ),
 					'message'     => sprintf(
 						/* translators: %d: percent of quota used */
-						__( 'You have used %d%% of your monthly Free optimization quota.', 'pixgoo-image-optimizer' ),
+						__( 'You have used %d%% of your monthly Free optimization quota.', 'wpcodely-image-optimizer' ),
 						(int) $quota_status['percent']
 					),
 					'dismissible' => true,
@@ -580,12 +580,12 @@ class PixGoo_Admin_Page {
 					'min_wp'           => '5.8',
 				),
 				'i18n'                              => array(
-					'confirm_delete'      => __( 'Are you sure you want to delete this file permanently? This action cannot be undone.', 'pixgoo-image-optimizer' ),
-					'confirm_trash'       => __( 'Are you sure you want to move this file to trash?', 'pixgoo-image-optimizer' ),
-					'confirm_empty_trash' => __( 'Are you sure you want to empty the trash? All trashed items will be deleted permanently.', 'pixgoo-image-optimizer' ),
-					'select_items'        => __( 'Please select at least one media item.', 'pixgoo-image-optimizer' ),
-					'type_delete_error'   => __( 'Please type "DELETE" into the box to confirm.', 'pixgoo-image-optimizer' ),
-					'processing'          => __( 'Processing...', 'pixgoo-image-optimizer' ),
+					'confirm_delete'      => __( 'Are you sure you want to delete this file permanently? This action cannot be undone.', 'wpcodely-image-optimizer' ),
+					'confirm_trash'       => __( 'Are you sure you want to move this file to trash?', 'wpcodely-image-optimizer' ),
+					'confirm_empty_trash' => __( 'Are you sure you want to empty the trash? All trashed items will be deleted permanently.', 'wpcodely-image-optimizer' ),
+					'select_items'        => __( 'Please select at least one media item.', 'wpcodely-image-optimizer' ),
+					'type_delete_error'   => __( 'Please type "DELETE" into the box to confirm.', 'wpcodely-image-optimizer' ),
+					'processing'          => __( 'Processing...', 'wpcodely-image-optimizer' ),
 				),
 			)
 		);
@@ -658,7 +658,7 @@ class PixGoo_Admin_Page {
 	 */
 	public function render_admin_page() {
 		if ( ! file_exists( PIXGOO_PLUGIN_DIR . 'build/assets/plugin.js' ) ) {
-			echo '<div class="wrap"><div class="notice notice-error"><p>' . esc_html__( 'PixGoo cannot load its admin screen because the compiled files in the build folder are missing. Please re-install the plugin from the official package.', 'pixgoo-image-optimizer' ) . '</p></div></div>';
+			echo '<div class="wrap"><div class="notice notice-error"><p>' . esc_html__( 'WPCodely cannot load its admin screen because the compiled files in the build folder are missing. Please re-install the plugin from the official package.', 'wpcodely-image-optimizer' ) . '</p></div></div>';
 			return;
 		}
 
@@ -700,16 +700,16 @@ class PixGoo_Admin_Page {
 		$log = get_option( 'pixgoo_audit_log', array() );
 
 		if ( empty( $log ) || ! is_array( $log ) ) {
-			echo '<p class="description">' . esc_html__( 'No activity logged yet.', 'pixgoo-image-optimizer' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'No activity logged yet.', 'wpcodely-image-optimizer' ) . '</p>';
 			return;
 		}
 
 		echo '<table class="widefat striped">';
 		echo '<thead><tr>';
-		echo '<th>' . esc_html__( 'Time', 'pixgoo-image-optimizer' ) . '</th>';
-		echo '<th>' . esc_html__( 'User', 'pixgoo-image-optimizer' ) . '</th>';
-		echo '<th>' . esc_html__( 'Action', 'pixgoo-image-optimizer' ) . '</th>';
-		echo '<th>' . esc_html__( 'Details', 'pixgoo-image-optimizer' ) . '</th>';
+		echo '<th>' . esc_html__( 'Time', 'wpcodely-image-optimizer' ) . '</th>';
+		echo '<th>' . esc_html__( 'User', 'wpcodely-image-optimizer' ) . '</th>';
+		echo '<th>' . esc_html__( 'Action', 'wpcodely-image-optimizer' ) . '</th>';
+		echo '<th>' . esc_html__( 'Details', 'wpcodely-image-optimizer' ) . '</th>';
 		echo '</tr></thead><tbody>';
 
 		foreach ( array_slice( $log, 0, 15 ) as $entry ) {
@@ -736,7 +736,7 @@ class PixGoo_Admin_Page {
 		$roles = ( $user && is_array( $user->roles ) ) ? array_values( $user->roles ) : array();
 
 		if ( is_multisite() && is_super_admin( $user->ID ) ) {
-			$role = __( 'Super Admin', 'pixgoo-image-optimizer' );
+			$role = __( 'Super Admin', 'wpcodely-image-optimizer' );
 		} elseif ( ! empty( $roles ) ) {
 			$wp_roles = wp_roles();
 			$slug     = (string) $roles[0];

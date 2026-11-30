@@ -1,14 +1,14 @@
 <?php
 /**
- * PixGoo — Settings Controller
+ * WPCodely — Settings Controller
  *
- * Manages plugin settings and defaults for PixGoo. Stores settings as
+ * Manages plugin settings and defaults for WPCodely. Stores settings as
  * ONE serialized option row for performance.
  *
  * Requires PIXGOO_OPTION_KEY + PIXGOO_PLUGIN_DIR constants to already be defined
  * by the main plugin bootstrap file before this file is required.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -192,7 +192,7 @@ class PixGoo_Settings {
 			'cdnUrl'                            => '',
 			'logLevel'                          => 'info', // error | info | debug
 			'notificationEmail'                 => '', // Empty = WordPress admin email.
-			'notificationFromEmail'             => '', // Sender address of PixGoo emails. Empty = WordPress default sender.
+			'notificationFromEmail'             => '', // Sender address of WPCodely emails. Empty = WordPress default sender.
 
 			// Integrations
 			'customMetaKeys'                    => array(), // Extra post-meta keys that hold image IDs (one per entry).
@@ -337,7 +337,7 @@ class PixGoo_Settings {
 	}
 
 	/**
-	 * Send one of PixGoo's own emails (plain text), using the optional "From Email" setting as the sender.
+	 * Send one of WPCodely's own emails (plain text), using the optional "From Email" setting as the sender.
 	 *
 	 * The sender address is applied only to this one message: the filter is added right before wp_mail() and
 	 * removed right after, so emails from other plugins and from WordPress itself are never changed.
@@ -735,7 +735,7 @@ class PixGoo_Settings {
 			}
 		}
 
-		// From email of PixGoo's own emails: empty means "WordPress default sender"; an invalid address is ignored.
+		// From email of WPCodely's own emails: empty means "WordPress default sender"; an invalid address is ignored.
 		if ( isset( $input['notificationFromEmail'] ) ) {
 			$from_email = trim( (string) $input['notificationFromEmail'] );
 			if ( '' === $from_email ) {

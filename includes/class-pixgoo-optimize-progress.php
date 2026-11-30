@@ -7,7 +7,7 @@
  * stays in the database for long. Writing progress must never break an optimization: every
  * public method swallows its own errors.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -60,7 +60,7 @@ class PixGoo_Optimize_Progress {
 					'percent'       => 0,
 					'step'          => 1,
 					'steps_total'   => self::STEPS_TOTAL,
-					'label'         => __( 'Preparing and backing up', 'pixgoo-image-optimizer' ),
+					'label'         => __( 'Preparing and backing up', 'wpcodely-image-optimizer' ),
 					'current'       => 0,
 					'total'         => 0,
 					'message'       => '',

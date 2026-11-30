@@ -1,5 +1,5 @@
 /**
- * PixGoo Admin JavaScript
+ * WPCodely Admin JavaScript
  *
  * @package Media_Cleanup_Manager
  */

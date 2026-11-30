@@ -1,6 +1,6 @@
 <?php
 /**
- * Central Free / Pro gate for PixGoo.
+ * Central Free / Pro gate for WPCodely.
  *
  * Every Pro check in the Pro build goes through PixGoo_License::can_use__premium_only() (the free plugin has no such checks).
  *
@@ -8,7 +8,7 @@
  * PREMIUM build: a small block inside get_plan() asks a class that exists only in the premium zip
  * for the real plan. Freemius removes that block and that class when it generates the free zip.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,7 +20,7 @@ class PixGoo_License {
 	/**
 	 * Default "Upgrade" link: the pricing page on wpcodely.com. Change here (or via the pixgoo_upgrade_url filter).
 	 */
-	const UPGRADE_URL = 'https://wpcodely.com/plugin/pixgoo-image-optimizer/';
+	const UPGRADE_URL = 'https://wpcodely.com/plugin/wpcodely-image-optimizer/';
 
 	/**
 	 * Pro-only features. Keys MUST match window.pixgoo_data.features in the React app (ProLock.tsx).
@@ -29,14 +29,14 @@ class PixGoo_License {
 	 */
 	public static function get_pro_features() {
 		return array(
-			'trash_auto_purge'       => __( 'Scheduled auto-delete of Trash', 'pixgoo-image-optimizer' ),
-			'file_manager'           => __( 'File Manager', 'pixgoo-image-optimizer' ),
-			'scheduled_scan'         => __( 'Scheduled Scan', 'pixgoo-image-optimizer' ),
-			'auto_trash_unused'      => __( 'Auto-Trash Unused Files', 'pixgoo-image-optimizer' ),
-			'duplicate_replace_refs' => __( 'Replace references of duplicate images', 'pixgoo-image-optimizer' ),
-			'webhook'                => __( 'Scan webhook', 'pixgoo-image-optimizer' ),
-			'media_trends'           => __( 'Media Trends and daily snapshots', 'pixgoo-image-optimizer' ),
-			'local_fallback'         => __( 'Optimize on your own site when the server is unreachable', 'pixgoo-image-optimizer' ),
+			'trash_auto_purge'       => __( 'Scheduled auto-delete of Trash', 'wpcodely-image-optimizer' ),
+			'file_manager'           => __( 'File Manager', 'wpcodely-image-optimizer' ),
+			'scheduled_scan'         => __( 'Scheduled Scan', 'wpcodely-image-optimizer' ),
+			'auto_trash_unused'      => __( 'Auto-Trash Unused Files', 'wpcodely-image-optimizer' ),
+			'duplicate_replace_refs' => __( 'Replace references of duplicate images', 'wpcodely-image-optimizer' ),
+			'webhook'                => __( 'Scan webhook', 'wpcodely-image-optimizer' ),
+			'media_trends'           => __( 'Media Trends and daily snapshots', 'wpcodely-image-optimizer' ),
+			'local_fallback'         => __( 'Optimize on your own site when the server is unreachable', 'wpcodely-image-optimizer' ),
 		);
 	}
 
@@ -60,7 +60,7 @@ class PixGoo_License {
 	}
 
 	/**
-	 * Credentials for the PixGoo optimization server.
+	 * Credentials for the WPCodely optimization server.
 	 *
 	 * Paid plans send the license key. Everyone else (Starter) sends the Freemius install secret of this site.
 	 * The license-key part sits inside the premium-only block, so the free zip never contains it.
@@ -168,7 +168,7 @@ class PixGoo_License {
 			'connected'      => $connected,
 			'license_active' => $license_active,
 			'url'            => $url,
-			'label'          => $connected ? __( 'Account', 'pixgoo-image-optimizer' ) : __( 'Connect Account', 'pixgoo-image-optimizer' ),
+			'label'          => $connected ? __( 'Account', 'wpcodely-image-optimizer' ) : __( 'Connect Account', 'wpcodely-image-optimizer' ),
 		);
 	}
 
@@ -295,7 +295,7 @@ class PixGoo_License {
 			$label   = isset( $features[ $feature ] ) ? $features[ $feature ] : (string) $feature;
 			$message = sprintf(
 				/* translators: %s: feature name */
-				__( '%s requires PixGoo Pro.', 'pixgoo-image-optimizer' ),
+				__( '%s requires WPCodely Pro.', 'wpcodely-image-optimizer' ),
 				$label
 			);
 		}

@@ -11,7 +11,7 @@
  * (wp-smpro-smush-data), ShortPixel (table shortpixel_postmeta) and EWWW (table ewwwio_images).
  * More plugins can be added with the 'pixgoo_externally_optimized' filter.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

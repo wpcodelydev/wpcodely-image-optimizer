@@ -1,5 +1,5 @@
 /**
- * PixGoo - Media Library column.
+ * WPCodely - Media Library column.
  *
  * Handles the Optimize, Re-optimize, Restore original and Details buttons in the
  * Media Library list view. The server returns the finished cell HTML, which replaces the old cell.

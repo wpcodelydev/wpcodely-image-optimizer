@@ -1,8 +1,8 @@
 <?php
 /**
- * Abstract Base AJAX Controller Class for PixGoo.
+ * Abstract Base AJAX Controller Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -40,7 +40,7 @@ abstract class PixGoo_Ajax_Base {
 
 		if ( ! $allowed ) {
 			wp_send_json_error(
-				array( 'message' => __( 'Only administrators can perform this action.', 'pixgoo-image-optimizer' ) ),
+				array( 'message' => __( 'Only administrators can perform this action.', 'wpcodely-image-optimizer' ) ),
 				403
 			);
 			exit;
@@ -87,7 +87,7 @@ abstract class PixGoo_Ajax_Base {
 	 */
 	protected function require_permission( $caps ): void {
 		if ( ! $this->has_permission( $caps ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 	}
@@ -111,10 +111,10 @@ abstract class PixGoo_Ajax_Base {
 	 * @param array|string $details Additional detail key-value pairs or message.
 	 * @param string $level Log level ('info', 'success', 'warning', 'error', 'critical').
 	 * @param string $type Log type ('Scan', 'Delete', 'System', 'File', 'Optimize', 'Settings', etc.).
-	 * @param string $source Log source ('PixGoo', 'Media Scanner', 'Optimizer Engine', etc.).
+	 * @param string $source Log source ('WPCodely', 'Media Scanner', 'Optimizer Engine', etc.).
 	 * @param int $object_id Associated attachment ID or object ID.
 	 */
-	protected function log_action( $action, $details = array(), $level = 'info', $type = 'System', $source = 'PixGoo', $object_id = 0 ) {
+	protected function log_action( $action, $details = array(), $level = 'info', $type = 'System', $source = 'WPCodely', $object_id = 0 ) {
 		if ( class_exists( 'PixGoo_Logger' ) ) {
 			PixGoo_Logger::log(
 				$level,

@@ -1,4 +1,4 @@
-# PixGoo Image Optimizer & Media Cleaner
+# WPCodely Image Optimizer & Media Cleaner
 
 WordPress plugin: compress images, convert to WebP/AVIF, and find unused or duplicate media files to free up disk space.
 

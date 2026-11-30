@@ -3,14 +3,14 @@
  * Rewrite rules for Next-Gen images (Apache / LiteSpeed).
  *
  * When the owner chooses "Use rewrite rules" in Settings, a block of rules is written to the site's
- * .htaccess file between "# BEGIN PixGoo" and "# END PixGoo" with WordPress' own insert_with_markers().
+ * .htaccess file between "# BEGIN WPCodely" and "# END WPCodely" with WordPress' own insert_with_markers().
  * Nothing outside that block is changed. The block is removed again when the option is switched off,
  * when the plugin is deactivated and when it is deleted.
  *
  * With the rules, a browser that supports WebP / AVIF gets the WebP / AVIF copy when it asks for the
  * .jpg / .png address of an image, so no page code has to change.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,7 +22,7 @@ class PixGoo_Htaccess {
 	/**
 	 * Marker name used in the .htaccess file.
 	 */
-	const MARKER = 'PixGoo';
+	const MARKER = 'WPCodely';
 
 	/**
 	 * Option that remembers that the rules were written successfully.
@@ -114,7 +114,7 @@ class PixGoo_Htaccess {
 			delete_option( self::OPTION_ACTIVE );
 			return array(
 				'ok'      => false,
-				'message' => __( 'Rewrite rules need an Apache or LiteSpeed server. This server does not use .htaccess files, so please use the <picture> tags option instead.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Rewrite rules need an Apache or LiteSpeed server. This server does not use .htaccess files, so please use the <picture> tags option instead.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -126,7 +126,7 @@ class PixGoo_Htaccess {
 			delete_option( self::OPTION_ACTIVE );
 			return array(
 				'ok'      => false,
-				'message' => __( 'The .htaccess file of this site cannot be edited, so the rewrite rules were not added. Make the file writable or use the <picture> tags option instead.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'The .htaccess file of this site cannot be edited, so the rewrite rules were not added. Make the file writable or use the <picture> tags option instead.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -135,7 +135,7 @@ class PixGoo_Htaccess {
 			delete_option( self::OPTION_ACTIVE );
 			return array(
 				'ok'      => false,
-				'message' => __( 'The rewrite rules could not be written to the .htaccess file. Please use the <picture> tags option instead.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'The rewrite rules could not be written to the .htaccess file. Please use the <picture> tags option instead.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -174,7 +174,7 @@ class PixGoo_Htaccess {
 		if ( ! wp_is_writable( $file ) || ! insert_with_markers( $file, self::MARKER, array() ) ) {
 			return array(
 				'ok'      => false,
-				'message' => __( 'The PixGoo rewrite rules could not be removed from the .htaccess file. Please delete the lines between "# BEGIN PixGoo" and "# END PixGoo" by hand.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'The WPCodely rewrite rules could not be removed from the .htaccess file. Please delete the lines between "# BEGIN WPCodely" and "# END WPCodely" by hand.', 'wpcodely-image-optimizer' ),
 			);
 		}
 

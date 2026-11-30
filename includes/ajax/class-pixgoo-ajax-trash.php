@@ -1,8 +1,8 @@
 <?php
 /**
- * AJAX Trash Controller Class for PixGoo.
+ * AJAX Trash Controller Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,7 +32,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		add_action( 'wp_ajax_pixgoo_empty_trash', array( $this, 'empty_trash' ) );
 		add_action( 'wp_ajax_pixgoo_stream_quarantine_media', array( $this, 'pixgoo_ajax_stream_quarantine_media' ) );
 
-		// Global Interceptor Hooks: Capture native WP and third-party media deletions into PixGoo Trash
+		// Global Interceptor Hooks: Capture native WP and third-party media deletions into WPCodely Trash
 		add_action( 'wp_trash_post', array( __CLASS__, 'intercept_wp_trash_post' ), 5, 1 );
 		add_action( 'delete_attachment', array( __CLASS__, 'intercept_delete_attachment' ), 5, 1 );
 	}
@@ -53,7 +53,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 			return;
 		}
 
-		// Skip if this deletion is already being managed by PixGoo
+		// Skip if this deletion is already being managed by WPCodely
 		if ( ! empty( self::$processing_trash[ $post_id ] ) || get_post_meta( $post_id, '_pixgoo_trashed', true ) === '1' ) {
 			return;
 		}
@@ -65,7 +65,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 	 * Global Interceptor for permanent deletion events (delete_attachment).
 	 * Fired right before wp_delete_attachment physically unlinks files and deletes post records.
 	 *
-	 * If this was an external permanent delete (not initiated via PixGoo Permanent Delete),
+	 * If this was an external permanent delete (not initiated via WPCodely Permanent Delete),
 	 * we safely rescue/quarantine the files into pixgoo/trash/media/{attachment_id}/ and
 	 * preserve optimization backups before WordPress deletes everything.
 	 *
@@ -82,7 +82,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 			return;
 		}
 
-		// If attachment was already quarantined in PixGoo Trash, clean up quarantine directory
+		// If attachment was already quarantined in WPCodely Trash, clean up quarantine directory
 		$is_already_trashed = ( get_post_meta( $post_id, '_pixgoo_trashed', true ) === '1' );
 		if ( $is_already_trashed ) {
 			self::cleanup_optimization_backup( $post_id );
@@ -159,7 +159,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		$ids = array_values( array_unique( array_filter( $ids ) ) );
 
 		if ( empty( $ids ) ) {
-			wp_send_json_error( array( 'message' => __( 'No valid attachment IDs provided for usage check.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No valid attachment IDs provided for usage check.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is checked at the start of this handler.
@@ -189,7 +189,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'ID'          => $attachment_id,
 					'post_status' => 'trash',
 				) );
-				return array( 'success' => true, 'message' => __( 'Record marked as trashed.', 'pixgoo-image-optimizer' ) );
+				return array( 'success' => true, 'message' => __( 'Record marked as trashed.', 'wpcodely-image-optimizer' ) );
 			}
 
 			$upload_dir = wp_upload_dir();
@@ -200,7 +200,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 
 			if ( ! file_exists( $quarantine_dir ) ) {
 				if ( ! wp_mkdir_p( $quarantine_dir ) ) {
-					return array( 'success' => false, 'message' => __( 'Failed to create quarantine folder.', 'pixgoo-image-optimizer' ) );
+					return array( 'success' => false, 'message' => __( 'Failed to create quarantine folder.', 'wpcodely-image-optimizer' ) );
 				}
 				$trash_base = class_exists( 'PixGoo_Storage_Paths' ) ? PixGoo_Storage_Paths::get_trash_dir() : dirname( dirname( $quarantine_dir ) );
 				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- The filesystem call can fail on some hosts; the result is checked. Direct call on a plugin-owned path; WP_Filesystem is not available in cron or background requests.
@@ -252,7 +252,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- The filesystem call can fail on some hosts; the result is checked. Direct call on a plugin-owned path; WP_Filesystem is not available in cron or background requests.
 					@rename( $paths['dest'], $paths['source'] );
 				}
-				return array( 'success' => false, 'message' => __( 'Failed to quarantine files. Operation rolled back.', 'pixgoo-image-optimizer' ) );
+				return array( 'success' => false, 'message' => __( 'Failed to quarantine files. Operation rolled back.', 'wpcodely-image-optimizer' ) );
 			}
 
 			// Update database metadata
@@ -273,14 +273,14 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				delete_post_meta( $attachment_id, '_pixgoo_trashed' );
 				delete_post_meta( $attachment_id, '_pixgoo_trashed_date' );
 				delete_post_meta( $attachment_id, '_pixgoo_original_path' );
-				return array( 'success' => false, 'message' => __( 'Database update failed. Operation rolled back.', 'pixgoo-image-optimizer' ) );
+				return array( 'success' => false, 'message' => __( 'Database update failed. Operation rolled back.', 'wpcodely-image-optimizer' ) );
 			}
 
 			if ( class_exists( 'PixGoo_FM_Core' ) && method_exists( 'PixGoo_FM_Core', 'invalidate_folder_size_cache' ) ) {
 				PixGoo_FM_Core::invalidate_folder_size_cache( $file_path );
 			}
 
-			return array( 'success' => true, 'message' => __( 'Quarantined successfully.', 'pixgoo-image-optimizer' ) );
+			return array( 'success' => true, 'message' => __( 'Quarantined successfully.', 'wpcodely-image-optimizer' ) );
 		} finally {
 			unset( self::$processing_trash[ $attachment_id ] );
 		}
@@ -304,7 +304,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 	 * Send a 403 for an item the user may not modify.
 	 */
 	private function deny_item_permission() {
-		wp_send_json_error( array( 'message' => __( 'You do not have permission to modify this media item.', 'pixgoo-image-optimizer' ) ), 403 );
+		wp_send_json_error( array( 'message' => __( 'You do not have permission to modify this media item.', 'wpcodely-image-optimizer' ) ), 403 );
 		exit;
 	}
 
@@ -332,13 +332,13 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is checked at the start of this handler.
 		$id = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0;
 		if ( ! $id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'wpcodely-image-optimizer' ) ) );
 		}
 		if ( ! $this->user_can_manage_attachment( $id ) ) {
 			$this->deny_item_permission();
 		}
 		if ( $this->is_blocked_by_duplicate_ignore( $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'This file is on your ignore list. Use "Stop ignoring" first if you want to move it to Trash.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'This file is on your ignore list. Use "Stop ignoring" first if you want to move it to Trash.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// Real-time usage verification safety gate to close race condition window
@@ -369,7 +369,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 			) );
 
 			if ( $is_unverified && ! $is_used ) {
-				wp_send_json_error( array( 'message' => __( 'Usage is still being checked. Please wait for the scan to complete before trashing this item.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Usage is still being checked. Please wait for the scan to complete before trashing this item.', 'wpcodely-image-optimizer' ) ) );
 			}
 
 			if ( $is_used ) {
@@ -387,14 +387,14 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Skipped Trashing Used File',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => sprintf( 'Skipped trashing attachment "%s" (ID: #%d) because it is currently in use.', $title, $id ),
 							'object_id' => $id,
 						)
 					);
 				}
 				/* translators: %1$s: item title, %2$d: attachment ID */
-				$pixgoo_msg_1 = sprintf( __( 'Cannot move "%1$s" (ID: #%2$d) to trash because it is currently in use.', 'pixgoo-image-optimizer' ), $title, $id );
+				$pixgoo_msg_1 = sprintf( __( 'Cannot move "%1$s" (ID: #%2$d) to trash because it is currently in use.', 'wpcodely-image-optimizer' ), $title, $id );
 				wp_send_json_error( array(
 					'message'              => $pixgoo_msg_1,
 					'is_used'              => true,
@@ -413,7 +413,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'Failed to move media to trash',
 					array(
 						'type'      => 'Delete',
-						'source'    => 'PixGoo',
+						'source'    => 'WPCodely',
 						'details'   => sprintf( 'Failed to quarantine attachment #%d: %s', $id, $result['message'] ),
 						'object_id' => $id,
 					)
@@ -428,7 +428,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				'Moved to Trash',
 				array(
 					'type'      => 'Delete',
-					'source'    => 'PixGoo',
+					'source'    => 'WPCodely',
 					'details'   => sprintf( 'Moved "%s" (ID: #%d) to quarantine trash folder.', $title, $id ),
 					'object_id' => $id,
 				)
@@ -443,7 +443,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		}
 
 		/* translators: %s: item title */
-		$pixgoo_msg_2 = sprintf( __( '"%s" moved to trash.', 'pixgoo-image-optimizer' ), $title );
+		$pixgoo_msg_2 = sprintf( __( '"%s" moved to trash.', 'wpcodely-image-optimizer' ), $title );
 		wp_send_json_success( array(
 			'message' => $pixgoo_msg_2,
 			'stats'   => PixGoo_Scanner::get_total_stats(),
@@ -527,7 +527,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'dest'   => $dest_file,
 				);
 			} else {
-				return array( 'success' => false, 'message' => __( 'Failed to move main file from quarantine.', 'pixgoo-image-optimizer' ) );
+				return array( 'success' => false, 'message' => __( 'Failed to move main file from quarantine.', 'wpcodely-image-optimizer' ) );
 			}
 
 			// Handle metadata and thumbnail sizes
@@ -612,14 +612,14 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'Database update failed during restore',
 					array(
 						'type'      => 'Restore',
-						'source'    => 'PixGoo',
+						'source'    => 'WPCodely',
 						'details'   => sprintf( 'Database status update failed for attachment #%d during restore. Operation rolled back.', $attachment_id ),
 						'object_id' => $attachment_id,
 					)
 				);
 			}
 
-			return array( 'success' => false, 'message' => __( 'Database update failed during restore. Operation rolled back.', 'pixgoo-image-optimizer' ) );
+			return array( 'success' => false, 'message' => __( 'Database update failed during restore. Operation rolled back.', 'wpcodely-image-optimizer' ) );
 		}
 
 		// Clean up empty quarantine directory and prune empty parent buckets on confirmed DB success
@@ -636,7 +636,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		}
 		delete_transient( 'pixgoo_dashboard_stats_cache' );
 
-		return array( 'success' => true, 'message' => __( 'Restored successfully.', 'pixgoo-image-optimizer' ) );
+		return array( 'success' => true, 'message' => __( 'Restored successfully.', 'wpcodely-image-optimizer' ) );
 	}
 
 	/**
@@ -718,12 +718,12 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				}
 				wp_send_json_success(
 					array(
-						'message' => $res['message'] ?? __( 'Item restored successfully.', 'pixgoo-image-optimizer' ),
+						'message' => $res['message'] ?? __( 'Item restored successfully.', 'wpcodely-image-optimizer' ),
 						'stats'   => class_exists( 'PixGoo_Scanner' ) ? PixGoo_Scanner::get_total_stats() : array(),
 					)
 				);
 			}
-			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		if ( ! $this->user_can_manage_attachment( $id ) ) {
@@ -737,7 +737,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'Failed to restore media from trash',
 					array(
 						'type'      => 'Restore',
-						'source'    => 'PixGoo',
+						'source'    => 'WPCodely',
 						'details'   => sprintf( 'Failed to restore attachment #%d: %s', $id, $result['message'] ),
 						'object_id' => $id,
 					)
@@ -752,7 +752,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				'Restored from Trash',
 				array(
 					'type'      => 'Restore',
-					'source'    => 'PixGoo',
+					'source'    => 'WPCodely',
 					'details'   => sprintf( 'Restored "%s" (ID: #%d) back to media library.', $title, $id ),
 					'object_id' => $id,
 				)
@@ -767,7 +767,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		}
 
 		/* translators: %s: item title */
-		$pixgoo_msg_3 = sprintf( __( '"%s" restored successfully.', 'pixgoo-image-optimizer' ), $title );
+		$pixgoo_msg_3 = sprintf( __( '"%s" restored successfully.', 'wpcodely-image-optimizer' ), $title );
 		wp_send_json_success( array(
 			'message' => $pixgoo_msg_3,
 			'stats'   => PixGoo_Scanner::get_total_stats(),
@@ -861,12 +861,12 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				}
 				wp_send_json_success(
 					array(
-						'message' => $res['message'] ?? __( 'Item permanently deleted.', 'pixgoo-image-optimizer' ),
+						'message' => $res['message'] ?? __( 'Item permanently deleted.', 'wpcodely-image-optimizer' ),
 						'stats'   => class_exists( 'PixGoo_Scanner' ) ? PixGoo_Scanner::get_total_stats( true ) : array(),
 					)
 				);
 			}
-			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		if ( ! $this->user_can_manage_attachment( $id ) ) {
@@ -905,14 +905,14 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Skipped Permanent Deletion',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => sprintf( 'Skipped permanent deletion of "%s" (ID: #%d) because it is currently in use on the site.', $title, $id ),
 								'object_id' => $id,
 							)
 						);
 					}
 					/* translators: %s: item title */
-					$pixgoo_msg_4 = sprintf( __( 'Cannot permanently delete "%s" — it is now in use somewhere on the site. Please restore and review it first.', 'pixgoo-image-optimizer' ), $title );
+					$pixgoo_msg_4 = sprintf( __( 'Cannot permanently delete "%s" — it is now in use somewhere on the site. Please restore and review it first.', 'wpcodely-image-optimizer' ), $title );
 					wp_send_json_error( array( 'message' => $pixgoo_msg_4 ) );
 				}
 			}
@@ -929,14 +929,14 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Failed to delete file',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => sprintf( 'Could not delete "%s" (ID: #%d) - file in use or database error.', $title, $id ),
 							'object_id' => $id,
 						)
 					);
 				}
 				/* translators: %s: item title */
-				$pixgoo_msg_5 = sprintf( __( 'Failed to delete attachment "%s" from database.', 'pixgoo-image-optimizer' ), $title );
+				$pixgoo_msg_5 = sprintf( __( 'Failed to delete attachment "%s" from database.', 'wpcodely-image-optimizer' ), $title );
 				wp_send_json_error( array( 'message' => $pixgoo_msg_5 ) );
 			}
 
@@ -948,7 +948,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Failed to clean up quarantine directory',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => sprintf( 'Post record #%d deleted, but quarantine directory "%s" could not be removed from disk.', $id, $quarantine_dir ),
 							'object_id' => $id,
 						)
@@ -961,7 +961,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'Deleted Permanently',
 					array(
 						'type'      => 'Delete',
-						'source'    => 'PixGoo',
+						'source'    => 'WPCodely',
 						'details'   => sprintf( 'Permanently deleted file "%s" (ID: #%d) and associated thumbnails.', $title, $id ),
 						'object_id' => $id,
 					)
@@ -976,7 +976,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 			}
 
 			/* translators: %s: item title */
-			$pixgoo_msg_6 = sprintf( __( '"%s" permanently deleted.', 'pixgoo-image-optimizer' ), $title );
+			$pixgoo_msg_6 = sprintf( __( '"%s" permanently deleted.', 'wpcodely-image-optimizer' ), $title );
 			wp_send_json_success( array(
 				'message' => $pixgoo_msg_6,
 				'stats'   => PixGoo_Scanner::get_total_stats_after_mutation( 1, isset( $item_meta['size'] ) ? (int) $item_meta['size'] : 0, isset( $item_meta['category'] ) ? $item_meta['category'] : null ),
@@ -1046,7 +1046,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		}
 
 		if ( empty( $ids ) ) {
-			wp_send_json_error( array( 'message' => __( 'No items selected.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No items selected.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$total_ids = count( $ids );
@@ -1067,7 +1067,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				}
 			}
 			if ( empty( $permitted_ids ) ) {
-				wp_send_json_error( array( 'message' => __( 'You do not have permission to modify the selected media items.', 'pixgoo-image-optimizer' ) ), 403 );
+				wp_send_json_error( array( 'message' => __( 'You do not have permission to modify the selected media items.', 'wpcodely-image-optimizer' ) ), 403 );
 				exit;
 			}
 			$ids_to_process = $permitted_ids;
@@ -1121,7 +1121,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						if ( $is_unverified && ! $is_genuinely_used ) {
 							$skipped_now_used_ids[] = $id;
 							if ( class_exists( 'PixGoo_Logger' ) ) {
-								PixGoo_Logger::warning( 'Skipped Trashing Unverified File', array( 'type' => 'Delete', 'source' => 'PixGoo', 'details' => sprintf( 'Skipped trashing attachment #%d: Usage is still being checked.', $id ), 'object_id' => $id ) );
+								PixGoo_Logger::warning( 'Skipped Trashing Unverified File', array( 'type' => 'Delete', 'source' => 'WPCodely', 'details' => sprintf( 'Skipped trashing attachment #%d: Usage is still being checked.', $id ), 'object_id' => $id ) );
 							}
 							continue;
 						}
@@ -1152,7 +1152,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 									'Skipped Trashing File',
 									array(
 										'type'      => 'Delete',
-										'source'    => 'PixGoo',
+										'source'    => 'WPCodely',
 										'details'   => sprintf( 'Skipped trashing attachment "%s" (ID: #%d): %s.', $item_meta['title'], $id, $is_genuinely_used ? 'currently in use on site' : 'protected by settings' ),
 										'object_id' => $id,
 									)
@@ -1173,7 +1173,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 								'Failed to Move to Trash',
 								array(
 									'type'      => 'Delete',
-									'source'    => 'PixGoo',
+									'source'    => 'WPCodely',
 									'details'   => sprintf( 'Failed to quarantine attachment "%s" (ID: #%d): %s', $item_meta['title'], $id, isset( $res['message'] ) ? $res['message'] : 'Unknown error' ),
 									'object_id' => $id,
 								)
@@ -1187,10 +1187,10 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 
 				if ( $skipped_cnt > 0 ) {
 					/* translators: 1: trashed count, 2: skipped count */
-					$msg = sprintf( __( '%1$d items moved to trash, %2$d skipped (in use or protected by settings).', 'pixgoo-image-optimizer' ), $count, $skipped_cnt );
+					$msg = sprintf( __( '%1$d items moved to trash, %2$d skipped (in use or protected by settings).', 'wpcodely-image-optimizer' ), $count, $skipped_cnt );
 				} else {
 					/* translators: %d: trashed count */
-					$msg = sprintf( __( '%d items moved to trash.', 'pixgoo-image-optimizer' ), $count );
+					$msg = sprintf( __( '%d items moved to trash.', 'wpcodely-image-optimizer' ), $count );
 				}
 
 				if ( class_exists( 'PixGoo_Logger' ) ) {
@@ -1200,7 +1200,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Moved to Trash',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => sprintf( 'Moved "%s" (ID: #%d, %s) to quarantine trash folder.', $item['title'], $item['id'], $item['size_formatted'] ),
 								'object_id' => $item['id'],
 							)
@@ -1217,7 +1217,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Bulk Moved to Trash',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => array(
 									'summary'        => $details_str,
 									'count'          => $count,
@@ -1254,7 +1254,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 								'Failed to Restore from Trash',
 								array(
 									'type'      => 'Restore',
-									'source'    => 'PixGoo',
+									'source'    => 'WPCodely',
 									'details'   => sprintf( 'Failed to restore attachment "%s" (ID: #%d): %s', $item_meta['title'], $id, isset( $res['message'] ) ? $res['message'] : 'Unknown error' ),
 									'object_id' => $id,
 								)
@@ -1265,7 +1265,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				$count       = count( $processed_ids );
 				$total_bytes = array_sum( array_column( $processed_items, 'size' ) );
 				/* translators: %d: number of items */
-				$msg = sprintf( __( '%d items restored.', 'pixgoo-image-optimizer' ), $count );
+				$msg = sprintf( __( '%d items restored.', 'wpcodely-image-optimizer' ), $count );
 
 				if ( class_exists( 'PixGoo_Logger' ) ) {
 					if ( $count === 1 ) {
@@ -1274,7 +1274,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Restored from Trash',
 							array(
 								'type'      => 'Restore',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => sprintf( 'Restored "%s" (ID: #%d) back to active media library.', $item['title'], $item['id'] ),
 								'object_id' => $item['id'],
 							)
@@ -1288,7 +1288,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Bulk Restored from Trash',
 							array(
 								'type'      => 'Restore',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => array(
 									'summary'        => $details_str,
 									'count'          => $count,
@@ -1343,7 +1343,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 									'Skipped Permanent Deletion',
 									array(
 										'type'      => 'Delete',
-										'source'    => 'PixGoo',
+										'source'    => 'WPCodely',
 										'details'   => sprintf( 'Skipped permanent deletion of "%s" (ID: #%d) because it is currently in use on the site.', $item_meta['title'], $id ),
 										'object_id' => $id,
 									)
@@ -1368,7 +1368,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 								'Failed to Delete Permanently',
 								array(
 									'type'      => 'Delete',
-									'source'    => 'PixGoo',
+									'source'    => 'WPCodely',
 									'details'   => sprintf( 'Could not delete "%s" (ID: #%d) - file in use or database error.', $item_meta['title'], $id ),
 									'object_id' => $id,
 								)
@@ -1380,10 +1380,10 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				$total_bytes = array_sum( array_column( $processed_items, 'size' ) );
 				if ( count( $skipped_now_used_ids ) > 0 ) {
 					/* translators: %1$d: number of items deleted, %2$d: number of items skipped */
-					$msg = sprintf( __( '%1$d items permanently deleted, %2$d skipped (in use).', 'pixgoo-image-optimizer' ), $count, count( $skipped_now_used_ids ) );
+					$msg = sprintf( __( '%1$d items permanently deleted, %2$d skipped (in use).', 'wpcodely-image-optimizer' ), $count, count( $skipped_now_used_ids ) );
 				} else {
 					/* translators: %d: number of items */
-					$msg = sprintf( __( '%d items permanently deleted.', 'pixgoo-image-optimizer' ), $count );
+					$msg = sprintf( __( '%d items permanently deleted.', 'wpcodely-image-optimizer' ), $count );
 				}
 
 				if ( class_exists( 'PixGoo_Logger' ) ) {
@@ -1393,7 +1393,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Deleted Permanently',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => sprintf( 'Permanently deleted file "%s" (ID: #%d, %s) and associated thumbnails.', $item['title'], $item['id'], $item['size_formatted'] ),
 								'object_id' => $item['id'],
 							)
@@ -1407,7 +1407,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Bulk Permanently Deleted',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => array(
 									'summary'        => $details_str,
 									'count'          => $count,
@@ -1430,7 +1430,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 				break;
 
 			default:
-				wp_send_json_error( array( 'message' => __( 'Invalid bulk action.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Invalid bulk action.', 'wpcodely-image-optimizer' ) ) );
 				return;
 		}
 
@@ -1469,12 +1469,12 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		$status_scope = isset( $_POST['status_scope'] ) ? sanitize_text_field( wp_unslash( $_POST['status_scope'] ) ) : 'active';
 
 		if ( 'DELETE' !== $confirm_text ) {
-			wp_send_json_error( array( 'message' => __( 'Verification string mismatch. Please type "DELETE" to confirm.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Verification string mismatch. Please type "DELETE" to confirm.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// Acting on the whole library is Administrator-only; Trash-wide actions need WordPress-level rights over others' media.
 		if ( ! PixGoo_Permissions::is_administrator() && ( 'trash' !== $status_scope || ! current_user_can( 'delete_others_posts' ) ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this bulk action.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this bulk action.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 
@@ -1513,7 +1513,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Failed to Move to Trash',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => sprintf( 'Failed to quarantine attachment "%s" (ID: #%d): %s', $item_meta['title'], $id, isset( $res['message'] ) ? $res['message'] : 'Unknown error' ),
 								'object_id' => $id,
 							)
@@ -1524,7 +1524,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 			$count       = count( $processed_ids );
 			$total_bytes = array_sum( array_column( $processed_items, 'size' ) );
 			/* translators: %d: number of items */
-			$msg = sprintf( __( 'Successfully moved %d media items to Trash.', 'pixgoo-image-optimizer' ), $count );
+			$msg = sprintf( __( 'Successfully moved %d media items to Trash.', 'wpcodely-image-optimizer' ), $count );
 			if ( class_exists( 'PixGoo_Logger' ) ) {
 				if ( $count === 1 ) {
 					$item = $processed_items[0];
@@ -1532,7 +1532,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Moved to Trash',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => sprintf( 'Moved "%s" (ID: #%d, %s) to quarantine trash folder.', $item['title'], $item['id'], $item['size_formatted'] ),
 							'object_id' => $item['id'],
 						)
@@ -1546,7 +1546,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Delete All -> Trashed',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => array(
 								'summary'        => $details_str,
 								'count'          => $count,
@@ -1596,7 +1596,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Failed to Delete Permanently',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => sprintf( 'Could not delete "%s" (ID: #%d) - file in use or database error.', $item_meta['title'], $id ),
 								'object_id' => $id,
 							)
@@ -1607,7 +1607,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 			$count       = count( $processed_ids );
 			$total_bytes = array_sum( array_column( $processed_items, 'size' ) );
 			/* translators: %d: number of items */
-			$msg = sprintf( __( 'Successfully permanently deleted %d media items.', 'pixgoo-image-optimizer' ), $count );
+			$msg = sprintf( __( 'Successfully permanently deleted %d media items.', 'wpcodely-image-optimizer' ), $count );
 			if ( class_exists( 'PixGoo_Logger' ) ) {
 				if ( $count === 1 ) {
 					$item = $processed_items[0];
@@ -1615,7 +1615,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Deleted Permanently',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => sprintf( 'Permanently deleted file "%s" (ID: #%d, %s) and associated thumbnails.', $item['title'], $item['id'], $item['size_formatted'] ),
 							'object_id' => $item['id'],
 						)
@@ -1629,7 +1629,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Delete All -> Permanently Deleted',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => array(
 								'summary'        => $details_str,
 								'count'          => $count,
@@ -1671,7 +1671,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 
 		// Emptying the whole Trash touches other users' media: Administrator, or WordPress-level rights over others' posts.
 		if ( ! PixGoo_Permissions::is_administrator() && ! current_user_can( 'delete_others_posts' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to empty the Trash.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to empty the Trash.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 
@@ -1695,7 +1695,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 
 		if ( 0 === $total_trashed ) {
 			wp_send_json_success( array(
-				'message'         => __( 'Trash is already empty.', 'pixgoo-image-optimizer' ),
+				'message'         => __( 'Trash is already empty.', 'wpcodely-image-optimizer' ),
 				'count'           => 0,
 				'processed_count' => 0,
 				'failed_count'    => 0,
@@ -1766,7 +1766,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 							'Skipped Permanent Deletion',
 							array(
 								'type'      => 'Delete',
-								'source'    => 'PixGoo',
+								'source'    => 'WPCodely',
 								'details'   => sprintf( 'Skipped permanent deletion of "%s" (ID: #%d) because it is currently in use on the site.', $item_meta['title'], $id ),
 								'object_id' => $id,
 							)
@@ -1791,7 +1791,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 						'Failed to Empty Trash Item',
 						array(
 							'type'      => 'Delete',
-							'source'    => 'PixGoo',
+							'source'    => 'WPCodely',
 							'details'   => sprintf( 'Could not delete quarantined item "%s" (ID: #%d) from trash.', $item_meta['title'], $id ),
 							'object_id' => $id,
 						)
@@ -1823,7 +1823,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'Emptied Trash Item',
 					array(
 						'type'      => 'Delete',
-						'source'    => 'PixGoo',
+						'source'    => 'WPCodely',
 						'details'   => sprintf( 'Permanently purged "%s" (ID: #%d, %s) from trash.', $item['title'], $item['id'], $item['size_formatted'] ),
 						'object_id' => $item['id'],
 					)
@@ -1837,7 +1837,7 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 					'Emptied Trash Batch',
 					array(
 						'type'      => 'Delete',
-						'source'    => 'PixGoo',
+						'source'    => 'WPCodely',
 						'details'   => array(
 							'summary'         => $details_str,
 							'count'           => $count,
@@ -1863,10 +1863,10 @@ class PixGoo_Ajax_Trash extends PixGoo_Ajax_Base {
 		$has_more = ( $remaining_count > 0 && ! empty( $attachment_ids ) && count( $failed_ids ) < count( $attachment_ids ) );
 
 		/* translators: %1$d: number of items processed, %2$d: number of items remaining */
-		$msg = sprintf( __( 'Processed %1$d items (%2$d remaining).', 'pixgoo-image-optimizer' ), $count, $remaining_count );
+		$msg = sprintf( __( 'Processed %1$d items (%2$d remaining).', 'wpcodely-image-optimizer' ), $count, $remaining_count );
 		if ( count( $skipped_now_used_ids ) > 0 ) {
 			/* translators: %d: number of items skipped */
-			$msg .= sprintf( __( ', %d skipped (in use)', 'pixgoo-image-optimizer' ), count( $skipped_now_used_ids ) );
+			$msg .= sprintf( __( ', %d skipped (in use)', 'wpcodely-image-optimizer' ), count( $skipped_now_used_ids ) );
 		}
 
 		wp_send_json_success( array(

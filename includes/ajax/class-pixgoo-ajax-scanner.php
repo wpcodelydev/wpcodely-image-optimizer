@@ -1,8 +1,8 @@
 <?php
 /**
- * AJAX Scanner Controller Class for PixGoo.
+ * AJAX Scanner Controller Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -53,7 +53,7 @@ class PixGoo_Ajax_Scanner extends PixGoo_Ajax_Base {
 		add_action( 'wp_ajax_pixgoo_fm_empty_trash', array( 'PixGoo_Scanner', 'invalidate_dashboard_cache' ), 5 );
 		add_action( 'wp_ajax_pixgoo_fm_clear_thumb_cache', array( 'PixGoo_Scanner', 'invalidate_dashboard_cache' ), 5 );
 
-		// PixGoo Trash & Bulk Actions
+		// WPCodely Trash & Bulk Actions
 		add_action( 'wp_ajax_pixgoo_move_to_trash', array( 'PixGoo_Scanner', 'invalidate_dashboard_cache' ), 5 );
 		add_action( 'wp_ajax_pixgoo_restore_media', array( 'PixGoo_Scanner', 'invalidate_dashboard_cache' ), 5 );
 		add_action( 'wp_ajax_pixgoo_delete_permanently', array( 'PixGoo_Scanner', 'invalidate_dashboard_cache' ), 5 );
@@ -77,7 +77,7 @@ class PixGoo_Ajax_Scanner extends PixGoo_Ajax_Base {
 		$this->verify_permission( 'scanner', 'pixgoo_admin_nonce' );
 
 		if ( ! PixGoo_Usage_Indexer::is_usage_tracking_enabled() ) {
-			wp_send_json_error( array( 'message' => __( 'Usage tracking is turned off in Settings. Turn it on to scan your media library.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Usage tracking is turned off in Settings. Turn it on to scan your media library.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is checked at the start of this handler (verify_request / verify_admin_request / verify_permission).
@@ -104,7 +104,7 @@ class PixGoo_Ajax_Scanner extends PixGoo_Ajax_Base {
 
 		wp_send_json_success(
 			array(
-				'message'         => $started ? __( 'Scan started.', 'pixgoo-image-optimizer' ) : __( 'A scan is already running.', 'pixgoo-image-optimizer' ),
+				'message'         => $started ? __( 'Scan started.', 'wpcodely-image-optimizer' ) : __( 'A scan is already running.', 'wpcodely-image-optimizer' ),
 				'already_running' => ! $started,
 				'scan_type'       => isset( $status['scan_type'] ) ? $status['scan_type'] : $scan_type,
 				'queued'          => isset( $status['queued'] ) ? (int) $status['queued'] : 0,
@@ -235,7 +235,7 @@ class PixGoo_Ajax_Scanner extends PixGoo_Ajax_Base {
 		$batch_ids = isset( $_POST['batch_ids'] ) && is_array( $_POST['batch_ids'] ) ? array_map( 'intval', $_POST['batch_ids'] ) : array();
 
 		if ( empty( $batch_ids ) ) {
-			wp_send_json_error( array( 'message' => __( 'No IDs provided for deep scan batch.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No IDs provided for deep scan batch.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$updated_items = array();
@@ -263,12 +263,12 @@ class PixGoo_Ajax_Scanner extends PixGoo_Ajax_Base {
 		$item_id = isset( $_POST['item_id'] ) ? intval( $_POST['item_id'] ) : 0;
 
 		if ( ! $item_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid item ID provided.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid item ID provided.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$post = get_post( $item_id );
 		if ( ! $post || 'attachment' !== $post->post_type ) {
-			wp_send_json_error( array( 'message' => __( 'Attachment not found.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Attachment not found.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		PixGoo_Usage_Indexer::mark_dirty( $item_id );
@@ -279,7 +279,7 @@ class PixGoo_Ajax_Scanner extends PixGoo_Ajax_Base {
 
 		wp_send_json_success( array(
 			'item'    => $formatted,
-			'message' => __( 'Attachment scanned successfully.', 'pixgoo-image-optimizer' ),
+			'message' => __( 'Attachment scanned successfully.', 'wpcodely-image-optimizer' ),
 		) );
 	}
 
@@ -905,13 +905,13 @@ class PixGoo_Ajax_Scanner extends PixGoo_Ajax_Base {
 			$all_snapshots = PixGoo_Scanner::get_daily_snapshots__premium_only();
 
 			wp_send_json_success( array(
-				'message'   => __( 'Daily snapshot captured successfully.', 'pixgoo-image-optimizer' ),
+				'message'   => __( 'Daily snapshot captured successfully.', 'wpcodely-image-optimizer' ),
 				'snapshot'  => $snapshot,
 				'snapshots' => $all_snapshots,
 			) );
 		} else {
 			wp_send_json_error( array(
-				'message' => __( 'Scanner class is unavailable.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Scanner class is unavailable.', 'wpcodely-image-optimizer' ),
 			) );
 		}
 	}

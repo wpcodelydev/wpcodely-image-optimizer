@@ -1,11 +1,11 @@
 <?php
 /**
- * PixGoo - Usage Indexer & Incremental Scanner Engine.
+ * WPCodely - Usage Indexer & Incremental Scanner Engine.
  *
  * Provides custom table management, WP hooks for incremental invalidation,
  * post-centric attachment indexing, background batch scanning, and dashboard queries.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -124,7 +124,7 @@ class PixGoo_Usage_Indexer {
 		if ( ! isset( $schedules['weekly'] ) ) {
 			$schedules['weekly'] = array(
 				'interval' => 7 * DAY_IN_SECONDS,
-				'display'  => __( 'Once Weekly', 'pixgoo-image-optimizer' ),
+				'display'  => __( 'Once Weekly', 'wpcodely-image-optimizer' ),
 			);
 		}
 		return $schedules;
@@ -2878,12 +2878,12 @@ class PixGoo_Usage_Indexer {
 			}
 		}
 
-		$scan_indicator = __( 'Never scanned', 'pixgoo-image-optimizer' );
+		$scan_indicator = __( 'Never scanned', 'wpcodely-image-optimizer' );
 		if ( ! empty( $last_scan ) ) {
 			$timestamp = strtotime( $last_scan . ' UTC' );
 			if ( $timestamp ) {
 				/* translators: %s: how long ago the last scan ran, e.g. 2 hours */
-				$scan_indicator = sprintf( __( 'Last scanned %s ago', 'pixgoo-image-optimizer' ), human_time_diff( $timestamp, time() ) );
+				$scan_indicator = sprintf( __( 'Last scanned %s ago', 'wpcodely-image-optimizer' ), human_time_diff( $timestamp, time() ) );
 			}
 		}
 
@@ -3036,7 +3036,7 @@ class PixGoo_Usage_Indexer {
 			return array(
 				'items'               => array(),
 				'last_scan_time'      => null,
-				'last_scan_formatted' => __( 'Never scanned', 'pixgoo-image-optimizer' ),
+				'last_scan_formatted' => __( 'Never scanned', 'wpcodely-image-optimizer' ),
 				'total_checked'       => 0,
 				'used_count'          => 0,
 				'unused_count'        => 0,
@@ -3064,7 +3064,7 @@ class PixGoo_Usage_Indexer {
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name comes from $wpdb->prefix and cannot be a placeholder; no user input.
 		$latest_scan_raw     = $wpdb->get_var( "SELECT MAX(last_scanned_at) FROM {$table_name}" );
 		$last_scan_utc       = null;
-		$last_scan_formatted = __( 'Never scanned', 'pixgoo-image-optimizer' );
+		$last_scan_formatted = __( 'Never scanned', 'wpcodely-image-optimizer' );
 
 		if ( ! empty( $latest_scan_raw ) ) {
 			$ts = strtotime( $latest_scan_raw . ' UTC' );

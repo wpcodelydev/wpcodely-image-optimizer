@@ -1,6 +1,6 @@
 <?php
 /**
- * PixGoo Image Optimizer Engine
+ * WPCodely Image Optimizer Engine
  *
  * Real image compression, resizing, EXIF stripping, format conversion (WebP/AVIF),
  * and automatic original backups for WordPress Media Library attachments.
@@ -8,7 +8,7 @@
  * Hardened with per-attachment concurrency locking, strict option clamping,
  * path traversal guards, memory-safety heuristics, and automated cache invalidation.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -140,7 +140,7 @@ class PixGoo_Optimizer_Engine {
 					'success'       => true,
 					'skipped'       => true,
 					'attachment_id' => $attachment_id,
-					'message'       => __( 'Attachment is already optimized. Use force option to re-optimize.', 'pixgoo-image-optimizer' ),
+					'message'       => __( 'Attachment is already optimized. Use force option to re-optimize.', 'wpcodely-image-optimizer' ),
 				);
 			}
 
@@ -151,7 +151,7 @@ class PixGoo_Optimizer_Engine {
 					'success'       => true,
 					'skipped'       => true,
 					'attachment_id' => $attachment_id,
-					'message'       => __( 'This media file is already optimized, no further optimization is required.', 'pixgoo-image-optimizer' ),
+					'message'       => __( 'This media file is already optimized, no further optimization is required.', 'wpcodely-image-optimizer' ),
 				);
 			}
 
@@ -201,7 +201,7 @@ class PixGoo_Optimizer_Engine {
 					'success'       => true,
 					'skipped'       => true,
 					'attachment_id' => $attachment_id,
-					'message'       => __( 'Animated images are skipped so that their animation is not lost.', 'pixgoo-image-optimizer' ),
+					'message'       => __( 'Animated images are skipped so that their animation is not lost.', 'wpcodely-image-optimizer' ),
 				);
 			}
 
@@ -305,7 +305,7 @@ class PixGoo_Optimizer_Engine {
 				return self::format_error( $attachment_id, 'unsupported_format', "Unsupported image format or MIME type: {$source_mime} ({$source_ext})." );
 			}
 
-			PixGoo_Optimize_Progress::update( $attachment_id, 15, 1, __( 'Preparing and backing up', 'pixgoo-image-optimizer' ) );
+			PixGoo_Optimize_Progress::update( $attachment_id, 15, 1, __( 'Preparing and backing up', 'wpcodely-image-optimizer' ) );
 
 			// 7. Memory safety check: estimate pixel memory requirements vs available memory_limit
 			$memory_check = self::check_memory_safety( $source_path );
@@ -356,9 +356,9 @@ class PixGoo_Optimizer_Engine {
 			$primary_dest_path = trailingslashit( $dest_dir ) . $filename_base . '.' . $source_ext;
 
 			// Step 2 (15-45%): the main image.
-			PixGoo_Optimize_Progress::update( $attachment_id, 15, 2, __( 'Optimizing the main image', 'pixgoo-image-optimizer' ), 0, 0, 300 );
+			PixGoo_Optimize_Progress::update( $attachment_id, 15, 2, __( 'Optimizing the main image', 'wpcodely-image-optimizer' ), 0, 0, 300 );
 
-			// CLOUD ROUTE: every plan optimizes on the PixGoo server. The local engine below is the fallback.
+			// CLOUD ROUTE: every plan optimizes on the WPCodely server. The local engine below is the fallback.
 			$cloud_used           = false;
 			$cloud_fallback       = false;
 			$cloud_process_result = null;
@@ -502,7 +502,7 @@ class PixGoo_Optimizer_Engine {
 				return self::format_error( $attachment_id, 'output_empty', 'Optimized primary image generated a 0-byte file.' );
 			}
 
-			PixGoo_Optimize_Progress::update( $attachment_id, 45, 2, __( 'Main image optimized', 'pixgoo-image-optimizer' ) );
+			PixGoo_Optimize_Progress::update( $attachment_id, 45, 2, __( 'Main image optimized', 'wpcodely-image-optimizer' ) );
 
 			$new_ext       = strtolower( pathinfo( $new_file_path, PATHINFO_EXTENSION ) );
 			$new_mime_type = self::get_mime_from_extension( $new_ext, $source_mime );
@@ -591,10 +591,10 @@ class PixGoo_Optimizer_Engine {
 					}
 				}
 				// Every other size (thumbnails etc.) is optimized on the server too; each file counts as one image.
-				PixGoo_Optimize_Progress::update( $attachment_id, 45, 3, __( 'Optimizing sizes on the PixGoo server', 'pixgoo-image-optimizer' ), 0, 0, 300 );
+				PixGoo_Optimize_Progress::update( $attachment_id, 45, 3, __( 'Optimizing sizes on the WPCodely server', 'wpcodely-image-optimizer' ), 0, 0, 300 );
 				$cloud_sub     = self::cloud_optimize_subsizes( $attachment_id, $new_file_path, $metadata, $options, $quality, $output_format );
 				$cloud_partial = ! empty( $cloud_sub['partial'] );
-				PixGoo_Optimize_Progress::update( $attachment_id, 85, 3, __( 'Sizes optimized', 'pixgoo-image-optimizer' ) );
+				PixGoo_Optimize_Progress::update( $attachment_id, 85, 3, __( 'Sizes optimized', 'wpcodely-image-optimizer' ) );
 				foreach ( $cloud_sub['generated'] as $fmt_done ) {
 					if ( ! in_array( $fmt_done, $nextgen_generated, true ) ) {
 						$nextgen_generated[] = $fmt_done;
@@ -615,7 +615,7 @@ class PixGoo_Optimizer_Engine {
 						}
 					}
 				}
-				PixGoo_Optimize_Progress::update( $attachment_id, 45, 3, __( 'Creating WebP / AVIF copies', 'pixgoo-image-optimizer' ), 0, $sub_total );
+				PixGoo_Optimize_Progress::update( $attachment_id, 45, 3, __( 'Creating WebP / AVIF copies', 'wpcodely-image-optimizer' ), 0, $sub_total );
 
 				// 1. Generate Next-Gen siblings for the main full-size image
 				foreach ( $nextgen_formats as $fmt ) {
@@ -711,7 +711,7 @@ class PixGoo_Optimizer_Engine {
 							}
 						}
 						$sub_done++;
-						PixGoo_Optimize_Progress::update( $attachment_id, 45 + ( 40 * $sub_done / max( 1, $sub_total ) ), 3, __( 'Creating WebP / AVIF copies', 'pixgoo-image-optimizer' ), $sub_done, $sub_total );
+						PixGoo_Optimize_Progress::update( $attachment_id, 45 + ( 40 * $sub_done / max( 1, $sub_total ) ), 3, __( 'Creating WebP / AVIF copies', 'wpcodely-image-optimizer' ), $sub_done, $sub_total );
 					}
 				}
 			}
@@ -746,7 +746,7 @@ class PixGoo_Optimizer_Engine {
 			}
 
 			// Step 4 (85-99%): saving results.
-			PixGoo_Optimize_Progress::update( $attachment_id, 85, 4, __( 'Saving WebP / AVIF copies and results', 'pixgoo-image-optimizer' ) );
+			PixGoo_Optimize_Progress::update( $attachment_id, 85, 4, __( 'Saving WebP / AVIF copies and results', 'wpcodely-image-optimizer' ) );
 
 			// 13. The size that counts is the size of the main image file: it is the file people get when they
 			// download the image, and it is the same size the Media Library shows. The WebP / AVIF copies are
@@ -833,7 +833,7 @@ class PixGoo_Optimizer_Engine {
 				PixGoo_NextGen_Delivery::clear_sibling_cache( $attachment_id );
 			}
 
-			PixGoo_Optimize_Progress::update( $attachment_id, 98, 4, __( 'Saving WebP / AVIF copies and results', 'pixgoo-image-optimizer' ) );
+			PixGoo_Optimize_Progress::update( $attachment_id, 98, 4, __( 'Saving WebP / AVIF copies and results', 'wpcodely-image-optimizer' ) );
 			PixGoo_Optimize_Progress::finish( $attachment_id, 'done' );
 
 			return array(
@@ -863,7 +863,7 @@ class PixGoo_Optimizer_Engine {
 
 		} finally {
 			// An optimization that ended without a result (for example an uncaught error) must not stay "running".
-			PixGoo_Optimize_Progress::finish( $attachment_id, 'failed', __( 'The optimization stopped unexpectedly.', 'pixgoo-image-optimizer' ) );
+			PixGoo_Optimize_Progress::finish( $attachment_id, 'failed', __( 'The optimization stopped unexpectedly.', 'wpcodely-image-optimizer' ) );
 			// Guarantee per-attachment transient lock release
 			delete_transient( $lock_key );
 		}
@@ -1025,21 +1025,21 @@ class PixGoo_Optimizer_Engine {
 				return array(
 					'status'  => 'error',
 					'code'    => 'cloud_retry',
-					'message' => __( 'The PixGoo server is not reachable right now. PixGoo will try again in a few minutes.', 'pixgoo-image-optimizer' ),
+					'message' => __( 'The WPCodely server is not reachable right now. WPCodely will try again in a few minutes.', 'wpcodely-image-optimizer' ),
 				);
 			}
 			if ( 'cap' === $what ) {
 				return array(
 					'status'  => 'error',
 					'code'    => 'cloud_fallback_cap',
-					'message' => __( 'The PixGoo server is not reachable and today\'s limit for optimizing on your site is reached. Try again later.', 'pixgoo-image-optimizer' ),
+					'message' => __( 'The WPCodely server is not reachable and today\'s limit for optimizing on your site is reached. Try again later.', 'wpcodely-image-optimizer' ),
 				);
 			}
-			$unreachable_message = __( 'The PixGoo server is not reachable. Please try again later.', 'pixgoo-image-optimizer' );
+			$unreachable_message = __( 'The WPCodely server is not reachable. Please try again later.', 'wpcodely-image-optimizer' );
 			// Business / Professional (Premium build) can switch on the local fallback. Freemius removes this block from the Free zip.
 			if ( pixgoo_fs()->is__premium_only() ) {
 				if ( PixGoo_License::is_pro() ) {
-					$unreachable_message = __( 'The PixGoo server is not reachable. Turn on "Optimize on my site when the server is unreachable" in Settings, or try again later.', 'pixgoo-image-optimizer' );
+					$unreachable_message = __( 'The WPCodely server is not reachable. Turn on "Optimize on my site when the server is unreachable" in Settings, or try again later.', 'wpcodely-image-optimizer' );
 				}
 			}
 			return array(
@@ -1058,7 +1058,7 @@ class PixGoo_Optimizer_Engine {
 		return array(
 			'status'  => 'error',
 			'code'    => isset( $r['code'] ) ? $r['code'] : 'cloud_error',
-			'message' => isset( $r['message'] ) ? $r['message'] : __( 'The optimization server returned an error.', 'pixgoo-image-optimizer' ),
+			'message' => isset( $r['message'] ) ? $r['message'] : __( 'The optimization server returned an error.', 'wpcodely-image-optimizer' ),
 		);
 	}
 
@@ -1163,7 +1163,7 @@ class PixGoo_Optimizer_Engine {
 				'success'       => false,
 				'attachment_id' => 0,
 				'error_code'    => 'invalid_attachment_id',
-				'error'         => __( 'Invalid attachment ID provided.', 'pixgoo-image-optimizer' ),
+				'error'         => __( 'Invalid attachment ID provided.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -1175,7 +1175,7 @@ class PixGoo_Optimizer_Engine {
 				'success'       => false,
 				'attachment_id' => $attachment_id,
 				'error_code'    => 'attachment_locked',
-				'error'         => __( 'Attachment is currently locked by another operation.', 'pixgoo-image-optimizer' ),
+				'error'         => __( 'Attachment is currently locked by another operation.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -1197,7 +1197,7 @@ class PixGoo_Optimizer_Engine {
 				'success'       => false,
 				'attachment_id' => $attachment_id,
 				'error_code'    => 'not_optimized',
-				'error'         => __( 'Attachment has not been optimized. No valid optimization backup exists.', 'pixgoo-image-optimizer' ),
+				'error'         => __( 'Attachment has not been optimized. No valid optimization backup exists.', 'wpcodely-image-optimizer' ),
 				'has_backup'    => false,
 			);
 		}
@@ -1258,7 +1258,7 @@ class PixGoo_Optimizer_Engine {
 					'success'       => false,
 					'attachment_id' => $attachment_id,
 					'error_code'    => 'path_traversal_blocked',
-					'error'         => __( 'Security violation: Backup path resolves outside allowed storage directories.', 'pixgoo-image-optimizer' ),
+					'error'         => __( 'Security violation: Backup path resolves outside allowed storage directories.', 'wpcodely-image-optimizer' ),
 				);
 			}
 
@@ -1298,7 +1298,7 @@ class PixGoo_Optimizer_Engine {
 					'success'       => false,
 					'attachment_id' => $attachment_id,
 					'error_code'    => 'dest_path_traversal_blocked',
-					'error'         => __( 'Security violation: Destination path resolves outside allowed upload directory.', 'pixgoo-image-optimizer' ),
+					'error'         => __( 'Security violation: Destination path resolves outside allowed upload directory.', 'wpcodely-image-optimizer' ),
 				);
 			}
 
@@ -2512,7 +2512,7 @@ class PixGoo_Optimizer_Engine {
 	}
 
 	/**
-	 * Ensure the dedicated PixGoo parent and backups subfolder exist and are protected.
+	 * Ensure the dedicated WPCodely parent and backups subfolder exist and are protected.
 	 *
 	 * Automatically writes:
 	 * - An .htaccess file at wp-content/uploads/pixgoo/.htaccess and backups/.htaccess denying direct web access.

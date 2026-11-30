@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name:       PixGoo Image Optimizer & Media Cleaner
+ * Plugin Name:       WPCodely Image Optimizer & Media Cleaner
  * Description:       Compress image size and convert images to WebP/AVIF. And use the Media Cleaner to remove unused and duplicate files that waste disk space.
  * Version:           1.0.0
  * Author:            WPCodely
  * Author URI:        https://wpcodely.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       pixgoo-image-optimizer
+ * Text Domain:       wpcodely-image-optimizer
  * Requires at least: 5.8
  * Requires PHP:      7.4
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( function_exists( 'pixgoo_fs' ) ) {
-	// The other version (Free or Premium) of PixGoo is already loaded, for example while the Premium zip
+	// The other version (Free or Premium) of WPCodely is already loaded, for example while the Premium zip
 	// is being activated over the Free version. Tell the SDK about this file and stop here, so nothing
 	// (constants, classes, hooks) is declared twice. The Freemius deploy sets the first argument to false in the Free zip.
 	pixgoo_fs()->set_basename( true, __FILE__ );
@@ -37,7 +37,7 @@ if ( ! function_exists( 'pixgoo_fs' ) ) {
 
 			$pixgoo_fs = fs_dynamic_init( array(
 				'id'                  => '42060',
-				'slug'                => 'pixgoo-image-optimizer',
+				'slug'                => 'wpcodely-image-optimizer',
 				'type'                => 'plugin',
 				'public_key'          => 'pk_7cc06741047ae19f7145419e74629',
 				'is_premium'          => false,
@@ -313,7 +313,7 @@ final class PixGoo_Plugin {
 	 * Plugin Deactivation Handler.
 	 */
 	public static function deactivate() {
-		// Take the PixGoo rewrite rules out of .htaccess (only the block that belongs to this plugin).
+		// Take the WPCodely rewrite rules out of .htaccess (only the block that belongs to this plugin).
 		PixGoo_Htaccess::disable();
 
 		// Clear every recurring / chained cron event this plugin registers so nothing is left behind.
@@ -347,7 +347,7 @@ register_activation_hook( __FILE__, array( 'PixGoo_Plugin', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'PixGoo_Plugin', 'deactivate' ) );
 
 /**
- * Instantiate PixGoo.
+ * Instantiate WPCodely.
  */
 function pixgoo_init() {
 	return PixGoo_Plugin::get_instance();
@@ -377,10 +377,10 @@ function pixgoo_premium_install_notice() {
 
 	$account_url = method_exists( $fs, 'get_account_url' ) ? $fs->get_account_url() : '';
 
-	echo '<div class="notice notice-info"><p><strong>' . esc_html__( 'PixGoo:', 'pixgoo-image-optimizer' ) . '</strong> ';
-	echo esc_html__( 'Your license is active, but the Premium version is not installed yet. Install it from the PixGoo Account page, or upload the Premium zip from your purchase email (Plugins > Add New > Upload Plugin).', 'pixgoo-image-optimizer' );
+	echo '<div class="notice notice-info"><p><strong>' . esc_html__( 'WPCodely:', 'wpcodely-image-optimizer' ) . '</strong> ';
+	echo esc_html__( 'Your license is active, but the Premium version is not installed yet. Install it from the WPCodely Account page, or upload the Premium zip from your purchase email (Plugins > Add New > Upload Plugin).', 'wpcodely-image-optimizer' );
 	if ( is_string( $account_url ) && '' !== $account_url ) {
-		echo ' <a href="' . esc_url( $account_url ) . '">' . esc_html__( 'Open Account page', 'pixgoo-image-optimizer' ) . '</a>';
+		echo ' <a href="' . esc_url( $account_url ) . '">' . esc_html__( 'Open Account page', 'wpcodely-image-optimizer' ) . '</a>';
 	}
 	echo '</p></div>';
 }
@@ -396,7 +396,7 @@ function pixgoo_add_plugin_action_links( $links ) {
 	$settings_link = sprintf(
 		'<a href="%s">%s</a>',
 		esc_url( admin_url( 'admin.php?page=pixgoo-settings' ) ),
-		__( 'Settings', 'pixgoo-image-optimizer' )
+		__( 'Settings', 'wpcodely-image-optimizer' )
 	);
 	array_unshift( $links, $settings_link );
 	return $links;
@@ -411,7 +411,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pixgoo_add_pl
 function pixgoo_fs_uninstall_cleanup() {
 	global $wpdb;
 
-	// Take the PixGoo rewrite rules out of .htaccess (only the block that belongs to this plugin).
+	// Take the WPCodely rewrite rules out of .htaccess (only the block that belongs to this plugin).
 	PixGoo_Htaccess::disable();
 
 	$settings = get_option( 'pixgoo_settings', array() );
@@ -495,7 +495,7 @@ function pixgoo_fs_uninstall_cleanup() {
 		delete_option( 'pixgoo_replace_lock' );
 		delete_option( 'pixgoo_usage_table_db_version' );
 
-		// Every remaining option that starts with "pixgoo_" (undo-operation options, scan finalize guards and any option added in a later version) and every PixGoo transient with its timeout row.
+		// Every remaining option that starts with "pixgoo_" (undo-operation options, scan finalize guards and any option added in a later version) and every WPCodely transient with its timeout row.
 		$wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
@@ -522,7 +522,7 @@ function pixgoo_fs_uninstall_cleanup() {
 			$wpdb->query( "DROP TABLE IF EXISTS {$table_name}" );
 		}
 
-		// Remove only PixGoo's own Action Scheduler jobs (group 'pixgoo_fm_jobs').
+		// Remove only WPCodely's own Action Scheduler jobs (group 'pixgoo_fm_jobs').
 		// The Action Scheduler tables themselves are shared with other plugins and are never dropped.
 		$pixgoo_as_groups  = $wpdb->prefix . 'actionscheduler_groups';
 		$pixgoo_as_actions = $wpdb->prefix . 'actionscheduler_actions';
@@ -542,7 +542,7 @@ function pixgoo_fs_uninstall_cleanup() {
 			}
 		}
 
-		// Remove every PixGoo post meta key (they all start with "_pixgoo_"), including keys added in later versions.
+		// Remove every WPCodely post meta key (they all start with "_pixgoo_"), including keys added in later versions.
 		$wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s",
@@ -581,7 +581,7 @@ function pixgoo_fs_uninstall_cleanup() {
 		$pixgoo_backups = wp_normalize_path( trailingslashit( $upload_dir['basedir'] ) . 'PixGooBackups' );
 		$pixgoo_delete_dir_recursive( $pixgoo_backups );
 
-		// Remove consolidated PixGoo directory (wp-content/uploads/pixgoo/)
+		// Remove consolidated WPCodely directory (wp-content/uploads/pixgoo/)
 		$pixgoo_dir = wp_normalize_path( trailingslashit( $upload_dir['basedir'] ) . 'pixgoo' );
 		if ( 0 === strpos( $pixgoo_dir, $normalized_basedir ) ) {
 			$pixgoo_delete_dir_recursive( $pixgoo_dir );
@@ -711,8 +711,8 @@ function pixgoo_plugin_row_upgrade_link( $links ) {
 	}
 
 	$label = ( 'business' === PixGoo_License::get_plan() )
-		? __( 'Upgrade to Professional', 'pixgoo-image-optimizer' )
-		: __( 'Upgrade', 'pixgoo-image-optimizer' );
+		? __( 'Upgrade to Professional', 'wpcodely-image-optimizer' )
+		: __( 'Upgrade', 'wpcodely-image-optimizer' );
 
 	$links['pixgoo_upgrade'] = '<a href="' . esc_url( PixGoo_License::get_upgrade_url( 'plugins_list' ) ) . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;color:#A61E69;">' . esc_html( $label ) . '</a>';
 
@@ -721,7 +721,7 @@ function pixgoo_plugin_row_upgrade_link( $links ) {
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pixgoo_plugin_row_upgrade_link' );
 
 /**
- * "Connect Account" item in the PixGoo admin menu.
+ * "Connect Account" item in the WPCodely admin menu.
  *
  * The Freemius SDK adds its own "Account" item only when the site is registered. When the user skipped the
  * opt-in, is waiting for the e-mail confirmation or disconnected, this item gives a way back.
@@ -803,7 +803,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pixgoo_plugin
 /**
  * Premium build: the site is connected but the license is not active (for example after "Deactivate License").
  * Show a clear notice with a button to the Account page so the license can be activated again.
- * Shown on the Dashboard, the Plugins list and PixGoo screens only.
+ * Shown on the Dashboard, the Plugins list and WPCodely screens only.
  */
 function pixgoo_license_inactive_notice() {
 	if ( ! current_user_can( 'manage_options' ) || ! class_exists( 'PixGoo_License' ) || ! function_exists( 'get_current_screen' ) ) {
@@ -820,9 +820,9 @@ function pixgoo_license_inactive_notice() {
 		return;
 	}
 
-	echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'PixGoo: Your license is inactive.', 'pixgoo-image-optimizer' ) . '</strong> ';
-	echo esc_html__( 'Please open your account settings to reactivate it.', 'pixgoo-image-optimizer' );
-	echo ' <a class="button button-primary" style="margin-left:8px;" href="' . esc_url( $account['url'] ) . '">' . esc_html__( 'Manage account', 'pixgoo-image-optimizer' ) . '</a></p></div>';
+	echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'WPCodely: Your license is inactive.', 'wpcodely-image-optimizer' ) . '</strong> ';
+	echo esc_html__( 'Please open your account settings to reactivate it.', 'wpcodely-image-optimizer' );
+	echo ' <a class="button button-primary" style="margin-left:8px;" href="' . esc_url( $account['url'] ) . '">' . esc_html__( 'Manage account', 'wpcodely-image-optimizer' ) . '</a></p></div>';
 }
 add_action( 'admin_notices', 'pixgoo_license_inactive_notice' );
 
@@ -836,11 +836,11 @@ add_action( 'admin_notices', 'pixgoo_license_inactive_notice' );
 function pixgoo_upgrade_menu_label() {
 	$crown = '<svg class="pixgoo-upgrade-ico" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 7.2c-.3-.8.6-1.5 1.3-1l4.1 3 3.4-5.1c.4-.6 1.3-.6 1.7 0l3.4 5.1 4.1-3c.7-.5 1.6.2 1.3 1l-2.4 8.3c-.1.4-.5.7-.9.7H5.8c-.4 0-.8-.3-.9-.7L2.5 7.2z"/><rect x="5" y="18.2" width="14" height="2.3" rx="1.1"/></svg>';
 
-	return '<span class="pixgoo-upgrade-pill">' . $crown . '<span class="pixgoo-upgrade-text">' . esc_html__( 'Upgrade to Pro', 'pixgoo-image-optimizer' ) . '</span></span>';
+	return '<span class="pixgoo-upgrade-pill">' . $crown . '<span class="pixgoo-upgrade-text">' . esc_html__( 'Upgrade to Pro', 'wpcodely-image-optimizer' ) . '</span></span>';
 }
 
 /**
- * "Upgrade" item in the PixGoo admin menu (not shown to Professional sites).
+ * "Upgrade" item in the WPCodely admin menu (not shown to Professional sites).
  */
 function pixgoo_add_upgrade_menu_item() {
 	global $submenu;
@@ -854,7 +854,7 @@ function pixgoo_add_upgrade_menu_item() {
 
 	add_submenu_page(
 		'pixgoo',
-		__( 'Upgrade to Pro', 'pixgoo-image-optimizer' ),
+		__( 'Upgrade to Pro', 'wpcodely-image-optimizer' ),
 		pixgoo_upgrade_menu_label(),
 		'manage_options',
 		'pixgoo-upgrade-link',
@@ -864,7 +864,7 @@ function pixgoo_add_upgrade_menu_item() {
 add_action( 'admin_menu', 'pixgoo_add_upgrade_menu_item', 99 );
 
 /**
- * Keep the Upgrade item at the very bottom of the PixGoo menu.
+ * Keep the Upgrade item at the very bottom of the WPCodely menu.
  *
  * The Freemius SDK adds its "Account" item very late (priority 999999999), so the Upgrade item would end
  * up above it. This runs after everything else and moves Upgrade to the end of the list.
@@ -899,7 +899,7 @@ function pixgoo_render_upgrade_link_page() {
 	if ( ! class_exists( 'PixGoo_License' ) ) {
 		return;
 	}
-	echo '<div class="wrap"><p><a href="' . esc_url( PixGoo_License::get_upgrade_url( 'admin_menu' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open the PixGoo pricing page', 'pixgoo-image-optimizer' ) . '</a></p></div>';
+	echo '<div class="wrap"><p><a href="' . esc_url( PixGoo_License::get_upgrade_url( 'admin_menu' ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open the WPCodely pricing page', 'wpcodely-image-optimizer' ) . '</a></p></div>';
 }
 
 /**

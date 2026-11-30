@@ -1,8 +1,8 @@
 <?php
 /**
- * AJAX Optimizer Controller Class for PixGoo.
+ * AJAX Optimizer Controller Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -117,7 +117,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 
 		$input_raw = PixGoo_Request::json_post( 'settings' );
 		if ( ! is_array( $input_raw ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid settings payload received.', 'pixgoo-image-optimizer' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid settings payload received.', 'wpcodely-image-optimizer' ) ), 400 );
 			exit;
 		}
 
@@ -128,7 +128,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 			}
 		}
 		if ( empty( $input ) ) {
-			wp_send_json_error( array( 'message' => __( 'No valid optimization settings were sent.', 'pixgoo-image-optimizer' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'No valid optimization settings were sent.', 'wpcodely-image-optimizer' ) ), 400 );
 			exit;
 		}
 
@@ -153,7 +153,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 
 		wp_send_json_success(
 			array(
-				'message'  => __( 'Optimization settings saved.', 'pixgoo-image-optimizer' ),
+				'message'  => __( 'Optimization settings saved.', 'wpcodely-image-optimizer' ),
 				'settings' => $changed,
 			)
 		);
@@ -308,7 +308,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 		$options_raw        = PixGoo_Request::json_post( 'options' );
 
 		if ( ! is_array( $attachment_ids_raw ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid attachment IDs payload.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid attachment IDs payload.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// Do not queue work that cannot run (quota used up / local or staging site).
@@ -339,7 +339,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 				}
 			}
 			if ( ! empty( $attachment_ids ) && empty( $editable_ids ) ) {
-				wp_send_json_error( array( 'message' => __( 'You do not have permission to optimize the selected media items.', 'pixgoo-image-optimizer' ) ), 403 );
+				wp_send_json_error( array( 'message' => __( 'You do not have permission to optimize the selected media items.', 'wpcodely-image-optimizer' ) ), 403 );
 				exit;
 			}
 			$attachment_ids = $editable_ids;
@@ -354,14 +354,14 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 		if ( ! empty( $result['skipped'] ) && $result['skipped'] > 0 ) {
 			$message = sprintf(
 				/* translators: 1: number of selected images, 2: number of images skipped because they are already optimized, 3: number of images queued. */
-				__( '%1$d selected, %2$d already optimized and skipped, %3$d queued for background processing.', 'pixgoo-image-optimizer' ),
+				__( '%1$d selected, %2$d already optimized and skipped, %3$d queued for background processing.', 'wpcodely-image-optimizer' ),
 				$result['total'],
 				$result['skipped'],
 				$result['enqueued']
 			);
 		} else {
 			/* translators: %d: number of images queued. */
-			$message = sprintf( __( 'Enqueued %d image(s) for background processing.', 'pixgoo-image-optimizer' ), $result['enqueued'] );
+			$message = sprintf( __( 'Enqueued %d image(s) for background processing.', 'wpcodely-image-optimizer' ), $result['enqueued'] );
 		}
 
 		wp_send_json_success( array(
@@ -386,7 +386,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 		PixGoo_Optimization_Queue::cancel_queue();
 
 		wp_send_json_success( array(
-			'message' => __( 'Background queue processing cancelled successfully.', 'pixgoo-image-optimizer' ),
+			'message' => __( 'Background queue processing cancelled successfully.', 'wpcodely-image-optimizer' ),
 			'status'  => PixGoo_Optimization_Queue::get_status_counts(),
 		) );
 	}
@@ -404,7 +404,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 		PixGoo_Optimization_Queue::clear_queue();
 
 		wp_send_json_success( array(
-			'message' => __( 'Cleared completed background queue history successfully.', 'pixgoo-image-optimizer' ),
+			'message' => __( 'Cleared completed background queue history successfully.', 'wpcodely-image-optimizer' ),
 			'status'  => PixGoo_Optimization_Queue::get_status_counts(),
 		) );
 	}
@@ -421,7 +421,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 		$options       = is_array( $options_raw ) ? $options_raw : array();
 
 		if ( ! PixGoo_Permissions::is_administrator() && ( $attachment_id <= 0 || ! current_user_can( 'edit_post', $attachment_id ) ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to optimize this media item.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to optimize this media item.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 
@@ -451,7 +451,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 		$attachment_id = isset( $_POST['attachment_id'] ) ? intval( $_POST['attachment_id'] ) : 0;
 
 		if ( ! PixGoo_Permissions::is_administrator() && ( $attachment_id <= 0 || ! current_user_can( 'edit_post', $attachment_id ) ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to restore this media item.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to restore this media item.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 
@@ -501,13 +501,13 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 
 		if ( empty( $expected ) ) {
 			$this->log_queue_tick_failure_throttled( 'secret_missing', 'Queue worker tick failed: pixgoo_queue_worker_secret not configured in options.' );
-			wp_send_json_error( array( 'message' => __( 'Queue worker secret not configured.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Queue worker secret not configured.', 'wpcodely-image-optimizer' ) ) );
 			exit;
 		}
 
 		if ( empty( $secret ) || ! hash_equals( $expected, $secret ) ) {
 			$this->log_queue_tick_failure_throttled( 'secret_mismatch', 'Queue worker tick failed: Unauthorized queue process trigger (secret mismatch).' );
-			wp_send_json_error( array( 'message' => __( 'Unauthorized queue process trigger.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized queue process trigger.', 'wpcodely-image-optimizer' ) ) );
 			exit;
 		}
 
@@ -566,7 +566,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 	public function get_backup_usage() {
 		$this->verify_request( 'pixgoo_admin_nonce' );
 		if ( ! PixGoo_Permissions::is_administrator() ) {
-			wp_send_json_error( array( 'message' => __( 'Only administrators can see backup usage.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Only administrators can see backup usage.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 		if ( ! class_exists( 'PixGoo_Optimizer_Engine' ) ) {
@@ -581,7 +581,7 @@ class PixGoo_Ajax_Optimizer extends PixGoo_Ajax_Base {
 	public function delete_all_backups() {
 		$this->verify_request( 'pixgoo_admin_nonce' );
 		if ( ! PixGoo_Permissions::is_administrator() ) {
-			wp_send_json_error( array( 'message' => __( 'Only administrators can delete backups.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Only administrators can delete backups.', 'wpcodely-image-optimizer' ) ), 403 );
 			exit;
 		}
 		if ( ! class_exists( 'PixGoo_Optimizer_Engine' ) ) {

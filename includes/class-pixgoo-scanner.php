@@ -2,7 +2,7 @@
 /**
  * Media Scanner Engine Class.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -490,7 +490,7 @@ class PixGoo_Scanner {
 			// and flag file_missing = true. Never fall back to cached database sizes for missing files.
 			if ( ! $file_exists ) {
 				$file_size      = 0;
-				$formatted_size = __( 'Missing on disk', 'pixgoo-image-optimizer' );
+				$formatted_size = __( 'Missing on disk', 'wpcodely-image-optimizer' );
 			} else {
 				// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- The filesystem call can fail on some hosts; the result is checked.
 				$disk_size = @filesize( $file_path );
@@ -686,7 +686,7 @@ class PixGoo_Scanner {
 
 		// Optimization metadata via batched lookup
 		$is_optimized = (bool) $get_meta_val( '_pixgoo_optimized' );
-		// Optimized by another plugin (Imagify, Smush, ShortPixel ...): PixGoo leaves it alone, so the list must not offer it as "not optimized".
+		// Optimized by another plugin (Imagify, Smush, ShortPixel ...): WPCodely leaves it alone, so the list must not offer it as "not optimized".
 		$externally_optimized = ( ! $is_optimized && class_exists( 'PixGoo_External_Optimizers' ) ) ? PixGoo_External_Optimizers::is_optimized( $post->ID ) : false;
 		$bytes_saved          = (int) $get_meta_val( '_pixgoo_bytes_saved' );
 		$optimized_date       = $get_meta_val( '_pixgoo_optimized_date' );

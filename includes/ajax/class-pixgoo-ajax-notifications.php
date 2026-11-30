@@ -13,7 +13,7 @@
  *   anyway. A user who may open nothing of the plugin gets a 403.
  * - Read-only: nothing is changed in the database except a short-lived cache of one count.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -68,7 +68,7 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 		$fm_user   = class_exists( 'PixGoo_FM_Security' ) && PixGoo_FM_Security::can_user_manage();
 
 		if ( ! $can_dash && ! $fm_user && ! $is_admin ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'wpcodely-image-optimizer' ) ), 403 );
 		}
 
 		$items = array();
@@ -123,12 +123,12 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 		check_ajax_referer( 'pixgoo_admin_nonce', 'nonce' );
 
 		if ( ! $this->user_can_use_bell() ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'pixgoo-image-optimizer' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'wpcodely-image-optimizer' ) ), 403 );
 		}
 
 		$ids = PixGoo_Request::json_post( 'ids' );
 		if ( ! is_array( $ids ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid request.', 'pixgoo-image-optimizer' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid request.', 'wpcodely-image-optimizer' ) ), 400 );
 		}
 
 		$clean = array();
@@ -212,15 +212,15 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 		// whether the daily task is overdue, so a site with a correct server cron never gets a false alarm.
 		$next = wp_next_scheduled( 'pixgoo_daily_trash_purge' );
 		if ( $next && (int) $next < ( time() - ( 3 * HOUR_IN_SECONDS ) ) ) {
-			$detail = __( 'Scheduled scans, Trash auto-delete and cleanup tasks are running late. Check that WP-Cron can run, or that a server cron job calls wp-cron.php.', 'pixgoo-image-optimizer' );
+			$detail = __( 'Scheduled scans, Trash auto-delete and cleanup tasks are running late. Check that WP-Cron can run, or that a server cron job calls wp-cron.php.', 'wpcodely-image-optimizer' );
 			if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-				$detail = __( 'WP-Cron is switched off on this site, and the scheduled tasks are running late. Make sure a server cron job calls wp-cron.php regularly.', 'pixgoo-image-optimizer' );
+				$detail = __( 'WP-Cron is switched off on this site, and the scheduled tasks are running late. Make sure a server cron job calls wp-cron.php regularly.', 'wpcodely-image-optimizer' );
 			}
 			$items[] = $this->make_item(
 				'cron-late-' . (int) floor( (int) $next / DAY_IN_SECONDS ),
 				'warning',
 				'system',
-				__( 'Scheduled tasks are not running on time', 'pixgoo-image-optimizer' ),
+				__( 'Scheduled tasks are not running on time', 'wpcodely-image-optimizer' ),
 				$detail,
 				'scheduled_actions',
 				(int) $next
@@ -234,8 +234,8 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 				'uploads-not-writable',
 				'error',
 				'system',
-				__( 'The uploads folder is not writable', 'pixgoo-image-optimizer' ),
-				__( 'PixGoo cannot save backups, Trash files or optimized images until WordPress can write to the uploads folder. Ask your host to fix the folder permissions.', 'pixgoo-image-optimizer' ),
+				__( 'The uploads folder is not writable', 'wpcodely-image-optimizer' ),
+				__( 'WPCodely cannot save backups, Trash files or optimized images until WordPress can write to the uploads folder. Ask your host to fix the folder permissions.', 'wpcodely-image-optimizer' ),
 				'settings',
 				0
 			);
@@ -281,12 +281,12 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 					'optimize',
 					sprintf(
 						/* translators: %d: number of images */
-						_n( '%d image could not be optimized', '%d images could not be optimized', $failed, 'pixgoo-image-optimizer' ),
+						_n( '%d image could not be optimized', '%d images could not be optimized', $failed, 'wpcodely-image-optimizer' ),
 						$failed
 					),
 					sprintf(
 						/* translators: %d: number of images that were optimized */
-						_n( '%d image was optimized. Open Image Optimization to see the reasons for the others.', '%d images were optimized. Open Image Optimization to see the reasons for the others.', $optimized, 'pixgoo-image-optimizer' ),
+						_n( '%d image was optimized. Open Image Optimization to see the reasons for the others.', '%d images were optimized. Open Image Optimization to see the reasons for the others.', $optimized, 'wpcodely-image-optimizer' ),
 						$optimized
 					),
 					'image_optimization',
@@ -301,7 +301,7 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 					$id,
 					'warning',
 					'optimize',
-					__( 'Image optimization stopped', 'pixgoo-image-optimizer' ),
+					__( 'Image optimization stopped', 'wpcodely-image-optimizer' ),
 					wp_strip_all_tags( (string) $q['stop_message'] ),
 					'image_optimization',
 					$finished
@@ -316,17 +316,17 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 					$id,
 					'success',
 					'optimize',
-					__( 'Image optimization finished', 'pixgoo-image-optimizer' ),
+					__( 'Image optimization finished', 'wpcodely-image-optimizer' ),
 					$size_text
 						? sprintf(
 							/* translators: 1: number of images, 2: saved space, e.g. 2.4 MB */
-							_n( '%1$d image optimized, %2$s saved.', '%1$d images optimized, %2$s saved.', $optimized, 'pixgoo-image-optimizer' ),
+							_n( '%1$d image optimized, %2$s saved.', '%1$d images optimized, %2$s saved.', $optimized, 'wpcodely-image-optimizer' ),
 							$optimized,
 							$size_text
 						)
 						: sprintf(
 							/* translators: %d: number of images */
-							_n( '%d image optimized.', '%d images optimized.', $optimized, 'pixgoo-image-optimizer' ),
+							_n( '%d image optimized.', '%d images optimized.', $optimized, 'wpcodely-image-optimizer' ),
 							$optimized
 						),
 					'image_optimization',
@@ -378,10 +378,10 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 				'trash',
 				sprintf(
 					/* translators: %d: number of files */
-					_n( '%d file was deleted from Trash automatically', '%d files were deleted from Trash automatically', $count, 'pixgoo-image-optimizer' ),
+					_n( '%d file was deleted from Trash automatically', '%d files were deleted from Trash automatically', $count, 'wpcodely-image-optimizer' ),
 					$count
 				),
-				__( 'They reached the Trash retention period set in Settings.', 'pixgoo-image-optimizer' ),
+				__( 'They reached the Trash retention period set in Settings.', 'wpcodely-image-optimizer' ),
 				'trash',
 				(int) $last['time']
 			);
@@ -401,10 +401,10 @@ class PixGoo_Ajax_Notifications extends PixGoo_Ajax_Base {
 						'trash',
 						sprintf(
 							/* translators: %d: number of files */
-							_n( '%d file in Trash will be deleted soon', '%d files in Trash will be deleted soon', $soon, 'pixgoo-image-optimizer' ),
+							_n( '%d file in Trash will be deleted soon', '%d files in Trash will be deleted soon', $soon, 'wpcodely-image-optimizer' ),
 							$soon
 						),
-						__( 'They will be deleted permanently within about a day. Restore the ones you still need.', 'pixgoo-image-optimizer' ),
+						__( 'They will be deleted permanently within about a day. Restore the ones you still need.', 'wpcodely-image-optimizer' ),
 						'trash',
 						time()
 					);

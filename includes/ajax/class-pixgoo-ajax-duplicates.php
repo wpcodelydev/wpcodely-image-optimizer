@@ -1,8 +1,8 @@
 <?php
 /**
- * AJAX Duplicates Controller Class for PixGoo.
+ * AJAX Duplicates Controller Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -72,7 +72,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		} catch ( \Throwable $e ) {
 			self::log_failure( 'get_duplicate_groups', $e );
 			wp_send_json_error( array(
-				'message' => __( 'Could not load duplicate groups. Please try again.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Could not load duplicate groups. Please try again.', 'wpcodely-image-optimizer' ),
 				'groups'  => array(),
 			) );
 		}
@@ -168,7 +168,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		} catch ( \Throwable $e ) {
 			self::log_failure( 'hash_scan_batch', $e );
 			wp_send_json_error( array(
-				'message'     => __( 'The scan step failed. Please try again.', 'pixgoo-image-optimizer' ),
+				'message'     => __( 'The scan step failed. Please try again.', 'wpcodely-image-optimizer' ),
 				'done'        => true,
 				'is_complete' => true,
 				'last_id'     => $last_id,
@@ -234,7 +234,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		$id  = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
 		$ids = $this->validate_attachment_ids( array( $id ), 1 );
 		if ( empty( $ids ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid media ID.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		update_post_meta( $id, '_pixgoo_excluded', '1' );
@@ -254,7 +254,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		}
 
 		/* translators: 1: file title, 2: attachment ID */
-		$pixgoo_msg_1 = sprintf( __( '"%1$s" (ID: #%2$d) will be ignored.', 'pixgoo-image-optimizer' ), $title, $id );
+		$pixgoo_msg_1 = sprintf( __( '"%1$s" (ID: #%2$d) will be ignored.', 'wpcodely-image-optimizer' ), $title, $id );
 		wp_send_json_success( array(
 			'message' => $pixgoo_msg_1,
 			'id'      => $id,
@@ -269,7 +269,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 
 		$ids = $this->validate_attachment_ids( $this->post_list( 'ids' ) );
 		if ( empty( $ids ) ) {
-			wp_send_json_error( array( 'message' => __( 'No valid media IDs provided.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No valid media IDs provided.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		foreach ( $ids as $id ) {
@@ -290,7 +290,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		}
 
 		/* translators: %d: number of files */
-		$pixgoo_msg_2 = sprintf( __( '%d file(s) will be ignored.', 'pixgoo-image-optimizer' ), count( $ids ) );
+		$pixgoo_msg_2 = sprintf( __( '%d file(s) will be ignored.', 'wpcodely-image-optimizer' ), count( $ids ) );
 		wp_send_json_success( array(
 			'message' => $pixgoo_msg_2,
 			'count'   => count( $ids ),
@@ -306,7 +306,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 
 		$ids = $this->validate_attachment_ids( $this->post_list( 'ids' ) );
 		if ( empty( $ids ) ) {
-			wp_send_json_error( array( 'message' => __( 'No valid media IDs provided.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No valid media IDs provided.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		foreach ( $ids as $id ) {
@@ -327,7 +327,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		}
 
 		/* translators: %d: number of files */
-		$pixgoo_msg_3 = sprintf( __( '%d file(s) are no longer ignored.', 'pixgoo-image-optimizer' ), count( $ids ) );
+		$pixgoo_msg_3 = sprintf( __( '%d file(s) are no longer ignored.', 'wpcodely-image-optimizer' ), count( $ids ) );
 		wp_send_json_success( array(
 			'message' => $pixgoo_msg_3,
 			'count'   => count( $ids ),
@@ -345,7 +345,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : ( isset( $_POST['attachment_id'] ) ? absint( $_POST['attachment_id'] ) : 0 );
 		if ( ! $id || 1 !== count( $this->validate_attachment_ids( array( $id ), 1 ) ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid attachment ID.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid attachment ID.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$group_ids = $this->validate_attachment_ids( $this->post_list( 'group_ids' ), 200 );
@@ -372,7 +372,7 @@ class PixGoo_Ajax_Duplicates extends PixGoo_Ajax_Base {
 		}
 
 		/* translators: 1: file title, 2: attachment ID */
-		$pixgoo_msg_4 = sprintf( __( '"%1$s" (ID: #%2$d) is now the original.', 'pixgoo-image-optimizer' ), $title, $id );
+		$pixgoo_msg_4 = sprintf( __( '"%1$s" (ID: #%2$d) is now the original.', 'wpcodely-image-optimizer' ), $title, $id );
 		wp_send_json_success( array(
 			'message' => $pixgoo_msg_4,
 			'id'      => $id,

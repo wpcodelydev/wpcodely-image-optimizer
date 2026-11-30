@@ -7,7 +7,7 @@
  * Available on every plan, with the CDN address too. This is the "Use <picture> tags" method; with the
  * "Use rewrite rules" method (see PixGoo_Htaccess) the page code is left as it is.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -63,7 +63,7 @@ class PixGoo_NextGen_Delivery {
 	}
 
 	/**
-	 * Check if displayNextGenFormat is enabled in PixGoo settings (all plans) with the <picture> tags method
+	 * Check if displayNextGenFormat is enabled in WPCodely settings (all plans) with the <picture> tags method
 	 * and that the current request is one that shows pages to visitors.
 	 * @return bool
 	 */

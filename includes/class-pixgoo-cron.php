@@ -2,7 +2,7 @@
 /**
  * Cron and Scheduled Purge Manager Class.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -141,7 +141,7 @@ class PixGoo_Cron {
 		if ( ! isset( $schedules['weekly'] ) ) {
 			$schedules['weekly'] = array(
 				'interval' => 7 * DAY_IN_SECONDS,
-				'display'  => did_action( 'init' ) ? esc_html__( 'Once Weekly', 'pixgoo-image-optimizer' ) : 'Once Weekly',
+				'display'  => did_action( 'init' ) ? esc_html__( 'Once Weekly', 'wpcodely-image-optimizer' ) : 'Once Weekly',
 			);
 		}
 		return $schedules;
@@ -728,7 +728,7 @@ class PixGoo_Cron {
 				$deleted = wp_delete_attachment( $id, true );
 
 				if ( false === $deleted || null === $deleted ) {
-					$error_message = sprintf( 'PixGoo Cron Purge: Failed to delete attachment ID %d from database.', $id );
+					$error_message = sprintf( 'WPCodely Cron Purge: Failed to delete attachment ID %d from database.', $id );
 					if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 						// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 						error_log( $error_message );
@@ -1002,7 +1002,7 @@ class PixGoo_Cron {
 			} else {
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-					error_log( '[PixGoo] ' . $details );
+					error_log( '[WPCodely] ' . $details );
 				}
 			}
 		}

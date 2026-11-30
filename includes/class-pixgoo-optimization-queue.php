@@ -2,7 +2,7 @@
 /**
  * Background Optimization Queue & Worker Class.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -130,7 +130,7 @@ class PixGoo_Optimization_Queue {
 			return $metadata;
 		}
 
-		// 3. Never twice: already optimized by PixGoo or by another plugin.
+		// 3. Never twice: already optimized by WPCodely or by another plugin.
 		if ( get_post_meta( $attachment_id, '_pixgoo_optimized', true ) ) {
 			return $metadata;
 		}
@@ -598,7 +598,7 @@ class PixGoo_Optimization_Queue {
 		if ( ! self::acquire_lock( $lock_duration ) ) {
 			return array(
 				'status'  => 'locked',
-				'message' => __( 'Another worker is currently processing the queue.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Another worker is currently processing the queue.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -623,7 +623,7 @@ class PixGoo_Optimization_Queue {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-				error_log( sprintf( '[PixGoo Queue] process_batch START: %d items pending, batch_size=%d, budget=%ds, max_items=%d', $initial_pending, $batch_size, $time_budget_seconds, $max_items ) );
+				error_log( sprintf( '[WPCodely Queue] process_batch START: %d items pending, batch_size=%d, budget=%ds, max_items=%d', $initial_pending, $batch_size, $time_budget_seconds, $max_items ) );
 			}
 		}
 		if ( class_exists( 'PixGoo_Logger' ) ) {
@@ -823,7 +823,7 @@ class PixGoo_Optimization_Queue {
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-				error_log( sprintf( '[PixGoo Queue] process_batch END: %d processed, %d errors, %d remaining in queue (elapsed: %fs)', $processed, $errors, $pending_count, $elapsed ) );
+				error_log( sprintf( '[WPCodely Queue] process_batch END: %d processed, %d errors, %d remaining in queue (elapsed: %fs)', $processed, $errors, $pending_count, $elapsed ) );
 			}
 		}
 		if ( class_exists( 'PixGoo_Logger' ) ) {

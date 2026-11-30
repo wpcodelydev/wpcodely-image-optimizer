@@ -1,6 +1,6 @@
 <?php
 /**
- * Central optimization quota for PixGoo.
+ * Central optimization quota for WPCodely.
  *
  * ALL quota logic lives in this one class (limits, domain rules, billing cycle, usage counter).
  * The real counter now lives on the wpcodely.com server. This class shows the numbers the server last
@@ -17,7 +17,7 @@
  * - Optimization is blocked on localhost, *.local, *.test, *.localhost, private IPs and "staging" hosts.
  * - Only successful optimizations are counted.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -322,7 +322,7 @@ class PixGoo_Quota {
 		if ( self::is_blocked_domain() ) {
 			return array(
 				'code'    => self::CODE_DOMAIN,
-				'message' => __( 'Image optimization is turned off on local, test and staging sites. Use it on your live domain.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Image optimization is turned off on local, test and staging sites. Use it on your live domain.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -337,7 +337,7 @@ class PixGoo_Quota {
 		if ( ! $skip_account_check && function_exists( 'pixgoo_fs' ) && ! pixgoo_fs()->is_registered() ) {
 			return array(
 				'code'    => self::CODE_ACCOUNT,
-				'message' => __( 'Connect your free PixGoo account to start optimizing images.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Connect your free WPCodely account to start optimizing images.', 'wpcodely-image-optimizer' ),
 			);
 		}
 
@@ -347,7 +347,7 @@ class PixGoo_Quota {
 				'code'    => self::CODE_QUOTA,
 				'message' => sprintf(
 					/* translators: %s: date when the quota renews */
-					__( 'Your monthly optimization quota is used up. It renews on %s (UTC), or upgrade to Pro for unlimited optimization.', 'pixgoo-image-optimizer' ),
+					__( 'Your monthly optimization quota is used up. It renews on %s (UTC), or upgrade to Pro for unlimited optimization.', 'wpcodely-image-optimizer' ),
 					gmdate( 'M j, Y H:i', (int) $cycle['end'] )
 				),
 			);

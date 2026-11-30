@@ -1,12 +1,12 @@
 <?php
 /**
- * Centralized Storage Paths Resolver for PixGoo & PixGoo.
+ * Centralized Storage Paths Resolver for WPCodely & WPCodely.
  *
  * Provides a single source of truth for all plugin storage locations:
  * parent folder, backups, thumbnail cache, temporary processing scratchpads,
  * and quarantine trash folders.
  *
- * @package    PixGoo
+ * @package    WPCodely
  * @subpackage Storage
  * @since      1.0.0
  */

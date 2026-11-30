@@ -1,11 +1,11 @@
 <?php
 /**
- * AJAX Permissions Controller Class for PixGoo.
+ * AJAX Permissions Controller Class for WPCodely.
  *
  * Provides endpoints for retrieving, saving, and searching user permissions
  * for plugin capabilities.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -118,7 +118,7 @@ class PixGoo_Ajax_Permissions extends PixGoo_Ajax_Base {
 		$decoded = PixGoo_Request::json_post( 'rules' );
 
 		if ( ! is_array( $decoded ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid permissions data.', 'pixgoo-image-optimizer' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid permissions data.', 'wpcodely-image-optimizer' ) ), 400 );
 			exit;
 		}
 
@@ -143,7 +143,7 @@ class PixGoo_Ajax_Permissions extends PixGoo_Ajax_Base {
 		wp_send_json_success(
 			array(
 				'rules'   => $clean,
-				'message' => __( 'Permissions saved.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Permissions saved.', 'wpcodely-image-optimizer' ),
 			)
 		);
 	}

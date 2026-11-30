@@ -1,6 +1,6 @@
 <?php
 /**
- * PixGoo cloud optimizer client.
+ * WPCodely cloud optimizer client.
  *
  * Talks to the wpcodely.com optimization server (API v1). Every plan (Free, Business, Professional)
  * optimizes there. This class only does the network work and the "what to do when the server is
@@ -15,7 +15,7 @@
  * - Images optimized locally during an outage are reported to the server later (POST /v1/quota/consume).
  * - Quota numbers shown in the admin come from GET /v1/license/status (cached snapshot, no network on page load).
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -176,7 +176,7 @@ class PixGoo_Cloud_Client {
 			return array(
 				'ok'          => false,
 				'code'        => 'cloud_unavailable',
-				'message'     => __( 'The PixGoo optimization server is not reachable.', 'pixgoo-image-optimizer' ),
+				'message'     => __( 'The WPCodely optimization server is not reachable.', 'wpcodely-image-optimizer' ),
 				'unavailable' => true,
 				'stop'        => false,
 				'local_ok'    => false,
@@ -188,7 +188,7 @@ class PixGoo_Cloud_Client {
 			return array(
 				'ok'          => false,
 				'code'        => 'cloud_busy',
-				'message'     => __( 'The optimization server asked to slow down. PixGoo will try again shortly.', 'pixgoo-image-optimizer' ),
+				'message'     => __( 'The optimization server asked to slow down. WPCodely will try again shortly.', 'wpcodely-image-optimizer' ),
 				'unavailable' => false,
 				'stop'        => false,
 				'busy'        => true,
@@ -204,7 +204,7 @@ class PixGoo_Cloud_Client {
 			return array(
 				'ok'          => false,
 				'code'        => 'quota_exceeded',
-				'message'     => __( 'Your optimization quota is used up. It renews at the start of your next cycle, or upgrade your plan for more.', 'pixgoo-image-optimizer' ),
+				'message'     => __( 'Your optimization quota is used up. It renews at the start of your next cycle, or upgrade your plan for more.', 'wpcodely-image-optimizer' ),
 				'unavailable' => false,
 				'stop'        => true,
 				'local_ok'    => false,
@@ -214,18 +214,18 @@ class PixGoo_Cloud_Client {
 
 		if ( in_array( $code, array( 'invalid_license', 'license_inactive', 'plan_not_allowed', 'site_mismatch', 'site_limit_reached' ), true ) ) {
 			if ( 'invalid_license' === $code ) {
-				$msg = __( 'Your PixGoo account could not be verified. Open the Account page to check it, or disconnect and connect it again.', 'pixgoo-image-optimizer' );
+				$msg = __( 'Your WPCodely account could not be verified. Open the Account page to check it, or disconnect and connect it again.', 'wpcodely-image-optimizer' );
 			} elseif ( 'site_mismatch' === $code ) {
 				// The address of this site differs from the address registered with the connected account.
-				$msg = __( 'The address of this site does not match the connected PixGoo account. Open the Account page and connect the account again.', 'pixgoo-image-optimizer' );
+				$msg = __( 'The address of this site does not match the connected WPCodely account. Open the Account page and connect the account again.', 'wpcodely-image-optimizer' );
 			} elseif ( 'site_limit_reached' === $code ) {
 				// The connected account already uses the Free plan on the maximum number of websites.
-				$msg = __( 'This PixGoo account already uses the Free plan on the maximum number of websites. Upgrade to Business or Professional to add more websites.', 'pixgoo-image-optimizer' );
+				$msg = __( 'This WPCodely account already uses the Free plan on the maximum number of websites. Upgrade to Business or Professional to add more websites.', 'wpcodely-image-optimizer' );
 			} elseif ( 'plan_not_allowed' === $code ) {
 				// The server sends this for free sites on local, test or IP-address hosts. It is not about a license.
-				$msg = __( 'Image optimization is not available for local, test or IP-address sites. Use it on your live domain.', 'pixgoo-image-optimizer' );
+				$msg = __( 'Image optimization is not available for local, test or IP-address sites. Use it on your live domain.', 'wpcodely-image-optimizer' );
 			} else {
-				$msg = __( 'Your PixGoo license is not active. Renew it to keep optimizing images.', 'pixgoo-image-optimizer' );
+				$msg = __( 'Your WPCodely license is not active. Renew it to keep optimizing images.', 'wpcodely-image-optimizer' );
 			}
 			return array(
 				'ok'          => false,
@@ -243,7 +243,7 @@ class PixGoo_Cloud_Client {
 			return array(
 				'ok'          => false,
 				'code'        => $code,
-				'message'     => '' !== $message ? $message : __( 'The optimization server cannot process this file.', 'pixgoo-image-optimizer' ),
+				'message'     => '' !== $message ? $message : __( 'The optimization server cannot process this file.', 'wpcodely-image-optimizer' ),
 				'unavailable' => false,
 				'stop'        => false,
 				'local_ok'    => true,
@@ -254,7 +254,7 @@ class PixGoo_Cloud_Client {
 		return array(
 			'ok'          => false,
 			'code'        => '' !== $code ? $code : 'cloud_error',
-			'message'     => '' !== $message ? $message : __( 'The optimization server returned an error.', 'pixgoo-image-optimizer' ),
+			'message'     => '' !== $message ? $message : __( 'The optimization server returned an error.', 'wpcodely-image-optimizer' ),
 			'unavailable' => false,
 			'stop'        => false,
 			'local_ok'    => false,
@@ -427,7 +427,7 @@ class PixGoo_Cloud_Client {
 			return array(
 				'ok'          => false,
 				'code'        => 'file_unreadable',
-				'message'     => __( 'The image file could not be read.', 'pixgoo-image-optimizer' ),
+				'message'     => __( 'The image file could not be read.', 'wpcodely-image-optimizer' ),
 				'unavailable' => false,
 				'stop'        => false,
 				'local_ok'    => false,
@@ -526,7 +526,7 @@ class PixGoo_Cloud_Client {
 					$out[ $key ] = array(
 						'ok'          => false,
 						'code'        => isset( $r['data']['error_code'] ) ? (string) $r['data']['error_code'] : 'cloud_job_failed',
-						'message'     => __( 'The server could not optimize this image.', 'pixgoo-image-optimizer' ),
+						'message'     => __( 'The server could not optimize this image.', 'wpcodely-image-optimizer' ),
 						'unavailable' => false,
 						'stop'        => false,
 						'local_ok'    => true,

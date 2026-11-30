@@ -1,8 +1,8 @@
 <?php
 /**
- * AJAX Settings Controller Class for PixGoo.
+ * AJAX Settings Controller Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -55,7 +55,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is checked at the start of this handler (verify_request / verify_admin_request / verify_permission).
 		$url_raw = isset( $_POST['url'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['url'] ) ) ) : '';
 		if ( '' === $url_raw ) {
-			wp_send_json_error( array( 'message' => __( 'Enter a webhook URL first.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Enter a webhook URL first.', 'wpcodely-image-optimizer' ) ) );
 		}
 		$check = PixGoo_Webhook::validate_webhook_url( $url_raw );
 		if ( ! $check['ok'] ) {
@@ -88,7 +88,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 
 		$throttle_key = 'pixgoo_test_email_' . get_current_user_id();
 		if ( get_transient( $throttle_key ) ) {
-			wp_send_json_error( array( 'message' => __( 'Please wait a few seconds before sending another test email.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Please wait a few seconds before sending another test email.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce is checked in verify_admin_request() above.
@@ -96,7 +96,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		if ( '' !== $typed ) {
 			$to = sanitize_email( $typed );
 			if ( ! is_email( $to ) ) {
-				wp_send_json_error( array( 'message' => __( 'The Notification Email is not a valid email address.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'The Notification Email is not a valid email address.', 'wpcodely-image-optimizer' ) ) );
 			}
 		} else {
 			$stored = PixGoo_Settings::instance()->get_settings();
@@ -105,7 +105,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 				$to = sanitize_email( (string) get_option( 'admin_email' ) );
 			}
 			if ( ! is_email( $to ) ) {
-				wp_send_json_error( array( 'message' => __( 'No valid email address was found. Enter a Notification Email first.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'No valid email address was found. Enter a Notification Email first.', 'wpcodely-image-optimizer' ) ) );
 			}
 		}
 
@@ -114,18 +114,18 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		$from = isset( $_POST['from'] ) ? sanitize_email( trim( sanitize_text_field( wp_unslash( $_POST['from'] ) ) ) ) : null;
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce is checked in verify_admin_request() above.
 		if ( isset( $_POST['from'] ) && '' !== trim( sanitize_text_field( wp_unslash( $_POST['from'] ) ) ) && ! is_email( (string) $from ) ) {
-			wp_send_json_error( array( 'message' => __( 'The From Email is not a valid email address.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The From Email is not a valid email address.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		set_transient( $throttle_key, 1, 10 );
 
 		$site_name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		/* translators: %s: site name */
-		$subject  = sprintf( __( '[%s] PixGoo test email', 'pixgoo-image-optimizer' ), $site_name );
-		$message  = __( 'This is a test email from PixGoo.', 'pixgoo-image-optimizer' ) . "\n\n";
-		$message .= __( 'If you can read this message, emails from this site reach this address.', 'pixgoo-image-optimizer' ) . "\n\n";
+		$subject  = sprintf( __( '[%s] WPCodely test email', 'wpcodely-image-optimizer' ), $site_name );
+		$message  = __( 'This is a test email from WPCodely.', 'wpcodely-image-optimizer' ) . "\n\n";
+		$message .= __( 'If you can read this message, emails from this site reach this address.', 'wpcodely-image-optimizer' ) . "\n\n";
 		/* translators: %s: site address (URL) */
-		$pixgoo_msg_1 = sprintf( __( 'Site: %s', 'pixgoo-image-optimizer' ), home_url() );
+		$pixgoo_msg_1 = sprintf( __( 'Site: %s', 'wpcodely-image-optimizer' ), home_url() );
 		$message     .= $pixgoo_msg_1 . "\n";
 
 		// Remember the reason if WordPress reports that the message could not be sent.
@@ -141,7 +141,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 
 		if ( $sent ) {
 			/* translators: %s: email address that received the test message */
-			$pixgoo_msg_2 = sprintf( __( 'Test email sent to %s. Check your inbox and the spam folder.', 'pixgoo-image-optimizer' ), $to );
+			$pixgoo_msg_2 = sprintf( __( 'Test email sent to %s. Check your inbox and the spam folder.', 'wpcodely-image-optimizer' ), $to );
 			wp_send_json_success(
 				array(
 					'message' => $pixgoo_msg_2,
@@ -152,7 +152,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		$reason = '' !== $failure ? ' ' . mb_substr( $failure, 0, 200 ) : '';
 		wp_send_json_error(
 			array(
-				'message' => __( 'Could not send the email.', 'pixgoo-image-optimizer' ) . $reason . ' ' . __( 'Check your mail or SMTP plugin settings.', 'pixgoo-image-optimizer' ),
+				'message' => __( 'Could not send the email.', 'wpcodely-image-optimizer' ) . $reason . ' ' . __( 'Check your mail or SMTP plugin settings.', 'wpcodely-image-optimizer' ),
 			)
 		);
 	}
@@ -165,7 +165,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 
 		$settings_raw = PixGoo_Request::json_post( 'settings' );
 		if ( ! is_array( $settings_raw ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid settings payload received.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid settings payload received.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$settings_instance = PixGoo_Settings::instance();
@@ -182,17 +182,17 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 			}
 		}
 		if ( ! $any_file_type ) {
-			wp_send_json_error( array( 'message' => __( 'Select at least one file type in Settings > Scan Settings > Scan File Types before saving.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Select at least one file type in Settings > Scan Settings > Scan File Types before saving.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// The notification email, when given, must be a valid address.
 		if ( isset( $settings_raw['notificationEmail'] ) && '' !== trim( (string) $settings_raw['notificationEmail'] ) && ! is_email( sanitize_email( trim( (string) $settings_raw['notificationEmail'] ) ) ) ) {
-			wp_send_json_error( array( 'message' => __( 'The Notification Email is not a valid email address.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The Notification Email is not a valid email address.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// The From Email, when given, must be a valid address.
 		if ( isset( $settings_raw['notificationFromEmail'] ) && '' !== trim( (string) $settings_raw['notificationFromEmail'] ) && ! is_email( sanitize_email( trim( (string) $settings_raw['notificationFromEmail'] ) ) ) ) {
-			wp_send_json_error( array( 'message' => __( 'The From Email is not a valid email address.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The From Email is not a valid email address.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// Premium build only: the webhook URL, when given, must be a valid https address (Business / Professional feature).
@@ -208,7 +208,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		// The File Manager private folder, when given, must exist inside the allowed area.
 		$private_folder = isset( $sanitized['fileManagerPrivateFolderAccess'] ) ? trim( (string) $sanitized['fileManagerPrivateFolderAccess'] ) : '';
 		if ( '' !== $private_folder && class_exists( 'PixGoo_FM_Security' ) && '' === PixGoo_FM_Security::resolve_private_folder( $private_folder, (string) get_option( 'pixgoo_fm_root_scope', 'wp-content' ) ) ) {
-			wp_send_json_error( array( 'message' => __( 'The Separate or Private Folder was not found or is outside the allowed area. Use a folder inside wp-content, for example wp-content/uploads/clients.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The Separate or Private Folder was not found or is outside the allowed area. Use a folder inside wp-content, for example wp-content/uploads/clients.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// Pro-only: auto-delete of Trash stays OFF unless the Pro build allows it. Keep the previously stored raw value in the
@@ -284,7 +284,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 						'code'    => 'backup_directory_rejected',
 						'message' => sprintf(
 							/* translators: %s: The applied backup folder path */
-							__( 'The backup folder was rejected and reset to "%s". Backups must be inside the uploads directory.', 'pixgoo-image-optimizer' ),
+							__( 'The backup folder was rejected and reset to "%s". Backups must be inside the uploads directory.', 'wpcodely-image-optimizer' ),
 							$applied_backup
 						),
 						'applied' => $applied_backup,
@@ -319,7 +319,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 					'code'    => 'excluded_folder_missing',
 					'message' => sprintf(
 						/* translators: %s: comma separated folder paths */
-						__( 'Saved, but these excluded folders were not found on the server: %s. Check the spelling.', 'pixgoo-image-optimizer' ),
+						__( 'Saved, but these excluded folders were not found on the server: %s. Check the spelling.', 'wpcodely-image-optimizer' ),
 						implode( ', ', $missing_folders )
 					),
 				);
@@ -333,13 +333,13 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 			if ( count( array_unique( $raw_keys ) ) > count( $sanitized['customMetaKeys'] ) ) {
 				$warnings[] = array(
 					'code'    => 'custom_meta_keys_ignored',
-					'message' => __( 'Some custom image fields were ignored (invalid characters, too long, or more than 50).', 'pixgoo-image-optimizer' ),
+					'message' => __( 'Some custom image fields were ignored (invalid characters, too long, or more than 50).', 'wpcodely-image-optimizer' ),
 				);
 			}
 		}
 
 		wp_send_json_success( array(
-			'message'  => __( 'Settings saved successfully.', 'pixgoo-image-optimizer' ),
+			'message'  => __( 'Settings saved successfully.', 'wpcodely-image-optimizer' ),
 			'settings' => PixGoo_Integrations::prepare_settings_for_browser( $sanitized ),
 			'warnings' => $warnings,
 		) );
@@ -355,7 +355,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		$this->log_action( 'Cron job executed manually', sprintf( 'Manual auto-cleanup executed. %d expired items purged.', $count ), 'Success', 'System', 'System' );
 
 		/* translators: %d: number of expired items that were purged */
-		$pixgoo_msg_3 = sprintf( __( 'Auto-purge cron executed. %d expired items purged.', 'pixgoo-image-optimizer' ), $count );
+		$pixgoo_msg_3 = sprintf( __( 'Auto-purge cron executed. %d expired items purged.', 'wpcodely-image-optimizer' ), $count );
 		wp_send_json_success( array(
 			'message' => $pixgoo_msg_3,
 			'stats'   => PixGoo_Scanner::get_total_stats(),
@@ -371,7 +371,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 
 		$options_raw = PixGoo_Request::json_post( 'options' );
 		if ( ! is_array( $options_raw ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid cleanup options received.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid cleanup options received.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$clean_orph_scans = ! empty( $options_raw['cleanOrphanedScans'] );
@@ -383,7 +383,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 
 		// Never reset or purge scan data while a scan (manual or scheduled) is running.
 		if ( ( $clean_scans || $clean_orph_scans ) && class_exists( 'PixGoo_FM_Media_Sync' ) && PixGoo_FM_Media_Sync::is_locked() ) {
-			wp_send_json_error( array( 'message' => __( 'A scan is currently running. Please wait for it to finish before cleaning scan data.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'A scan is currently running. Please wait for it to finish before cleaning scan data.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$freed_orph_scans  = 0;
@@ -441,7 +441,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 			}
 		}
 
-		// 4. Clean orphaned PixGoo postmeta (only rows whose post no longer exists).
+		// 4. Clean orphaned WPCodely postmeta (only rows whose post no longer exists).
 		if ( $clean_orphmeta ) {
 			$result = $wpdb->query(
 				$wpdb->prepare(
@@ -492,7 +492,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		);
 
 		wp_send_json_success( array(
-			'message' => __( 'Plugin database and cache cleaned successfully.', 'pixgoo-image-optimizer' ),
+			'message' => __( 'Plugin database and cache cleaned successfully.', 'wpcodely-image-optimizer' ),
 			'freed'   => array(
 				'orphaned_scans' => $freed_orph_scans,
 				'scans'          => $freed_scans,
@@ -569,7 +569,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 
 		$full = $this->resolve_upload_subfolder( $base, $parent );
 		if ( '' === $full ) {
-			wp_send_json_error( array( 'message' => __( 'This folder was not found inside the uploads folder.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'This folder was not found inside the uploads folder.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$truncated = false;
@@ -616,14 +616,14 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 		$max_nodes = 1000;
 
 		$recommended = array(
-			'cache'           => __( 'General cache output', 'pixgoo-image-optimizer' ),
-			'backup'          => __( 'Common backup output', 'pixgoo-image-optimizer' ),
-			'backups'         => __( 'Backup plugin output', 'pixgoo-image-optimizer' ),
-			'wc-logs'         => __( 'WooCommerce log files', 'pixgoo-image-optimizer' ),
-			'elementor/css'   => __( 'Compiled page CSS', 'pixgoo-image-optimizer' ),
-			'wpo-cache'       => __( 'WP-Optimize cache', 'pixgoo-image-optimizer' ),
-			'wp-rocket-cache' => __( 'WP Rocket cache output', 'pixgoo-image-optimizer' ),
-			'wpforms'         => __( 'Form submission attachments', 'pixgoo-image-optimizer' ),
+			'cache'           => __( 'General cache output', 'wpcodely-image-optimizer' ),
+			'backup'          => __( 'Common backup output', 'wpcodely-image-optimizer' ),
+			'backups'         => __( 'Backup plugin output', 'wpcodely-image-optimizer' ),
+			'wc-logs'         => __( 'WooCommerce log files', 'wpcodely-image-optimizer' ),
+			'elementor/css'   => __( 'Compiled page CSS', 'wpcodely-image-optimizer' ),
+			'wpo-cache'       => __( 'WP-Optimize cache', 'wpcodely-image-optimizer' ),
+			'wp-rocket-cache' => __( 'WP Rocket cache output', 'wpcodely-image-optimizer' ),
+			'wpforms'         => __( 'Form submission attachments', 'wpcodely-image-optimizer' ),
 		);
 
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
@@ -638,7 +638,7 @@ class PixGoo_Ajax_Settings extends PixGoo_Ajax_Base {
 				continue; // ".", ".." and hidden folders.
 			}
 			if ( '' === $relative && 'pixgoo' === strtolower( $name ) ) {
-				continue; // PixGoo's own backups/trash are always protected.
+				continue; // WPCodely's own backups/trash are always protected.
 			}
 			$full = $base . $relative . $name;
 			if ( is_link( $full ) || ! is_dir( $full ) ) {

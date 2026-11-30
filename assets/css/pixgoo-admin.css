@@ -1,7 +1,7 @@
 /**
- * PixGoo Admin CSS
+ * WPCodely Admin CSS
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 .pixgoo-wrap {
@@ -639,49 +639,49 @@
 	background: #d63638;
 }
 
-/* Fallback Notice Suppression for all PixGoo screens */
+/* Fallback Notice Suppression for all WPCodely screens */
 body.toplevel_page_pixgoo #wpbody-content > .notice,
 body.toplevel_page_pixgoo #wpbody-content > .updated,
 body.toplevel_page_pixgoo #wpbody-content > .error,
 body.toplevel_page_pixgoo #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-scanner #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-scanner #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-scanner #wpbody-content > .error,
-body.pixgoo_page_pixgoo-scanner #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-unused #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-unused #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-unused #wpbody-content > .error,
-body.pixgoo_page_pixgoo-unused #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-used #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-used #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-used #wpbody-content > .error,
-body.pixgoo_page_pixgoo-used #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-duplicate #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-duplicate #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-duplicate #wpbody-content > .error,
-body.pixgoo_page_pixgoo-duplicate #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-image_optimization #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-image_optimization #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-image_optimization #wpbody-content > .error,
-body.pixgoo_page_pixgoo-image_optimization #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-trash #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-trash #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-trash #wpbody-content > .error,
-body.pixgoo_page_pixgoo-trash #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-reports #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-reports #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-reports #wpbody-content > .error,
-body.pixgoo_page_pixgoo-reports #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-settings #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-settings #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-settings #wpbody-content > .error,
-body.pixgoo_page_pixgoo-settings #wpbody-content > .is-dismissible,
-body.pixgoo_page_pixgoo-help #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-help #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-help #wpbody-content > .error,
-body.pixgoo_page_pixgoo-about #wpbody-content > .notice,
-body.pixgoo_page_pixgoo-about #wpbody-content > .updated,
-body.pixgoo_page_pixgoo-about #wpbody-content > .error,
+body.wpcodely_page_pixgoo-scanner #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-scanner #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-scanner #wpbody-content > .error,
+body.wpcodely_page_pixgoo-scanner #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-unused #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-unused #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-unused #wpbody-content > .error,
+body.wpcodely_page_pixgoo-unused #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-used #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-used #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-used #wpbody-content > .error,
+body.wpcodely_page_pixgoo-used #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-duplicate #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-duplicate #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-duplicate #wpbody-content > .error,
+body.wpcodely_page_pixgoo-duplicate #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-image_optimization #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-image_optimization #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-image_optimization #wpbody-content > .error,
+body.wpcodely_page_pixgoo-image_optimization #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-trash #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-trash #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-trash #wpbody-content > .error,
+body.wpcodely_page_pixgoo-trash #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-reports #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-reports #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-reports #wpbody-content > .error,
+body.wpcodely_page_pixgoo-reports #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-settings #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-settings #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-settings #wpbody-content > .error,
+body.wpcodely_page_pixgoo-settings #wpbody-content > .is-dismissible,
+body.wpcodely_page_pixgoo-help #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-help #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-help #wpbody-content > .error,
+body.wpcodely_page_pixgoo-about #wpbody-content > .notice,
+body.wpcodely_page_pixgoo-about #wpbody-content > .updated,
+body.wpcodely_page_pixgoo-about #wpbody-content > .error,
 div[class*="media-cleanup"] #wpbody-content > .notice,
 div[class*="media-cleanup"] #wpbody-content > .updated,
 div[class*="media-cleanup"] #wpbody-content > .error {
@@ -689,7 +689,7 @@ div[class*="media-cleanup"] #wpbody-content > .error {
 }
 
 /* ==========================================================================
-   PixGoo File Manager - Fullscreen Display Mode
+   WPCodely File Manager - Fullscreen Display Mode
    Exclusively display plugin workspace: <main class="p-8 flex-1 space-y-6"><div class="pixgoo-fm-wrapper w-full">
    Completely hide WordPress admin bar (top menu), admin sidebar (all side menu), footer, and notices.
    ========================================================================== */

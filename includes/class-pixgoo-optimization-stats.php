@@ -1,10 +1,10 @@
 <?php
 /**
- * PixGoo Image Optimization Stats Single Source of Truth Class.
+ * WPCodely Image Optimization Stats Single Source of Truth Class.
  *
  * High-performance, cached statistics calculator optimized for massive media libraries.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * AJAX Scheduled Actions Controller Class for PixGoo.
+ * AJAX Scheduled Actions Controller Class for WPCodely.
  * Handles fetching real WP-Cron events and Action Scheduler queue actions,
  * executing actions, canceling / re-enabling scheduled jobs, and retrieving execution logs.
  *
@@ -8,10 +8,10 @@
  * - Every endpoint requires a valid nonce AND the plugin-level admin capability
  *   (PixGoo_Settings::can_user_access_pixgoo(), i.e. manage_options and, when
  *   "restrictToAdmins" is on, the administrator role).
- * - Only PixGoo hooks are ever run / canceled. Arbitrary hook names (WordPress core or
+ * - Only WPCodely hooks are ever run / canceled. Arbitrary hook names (WordPress core or
  *   other plugins) are rejected, and run-now never takes arguments from the browser.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -219,21 +219,21 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 	}
 
 	/**
-	 * Resolve and validate an PixGoo Action Scheduler job.
+	 * Resolve and validate an WPCodely Action Scheduler job.
 	 *
 	 * @param string $id Action ID.
 	 * @return array{store:object,action:object,status:string}|string Array on success, error message string otherwise.
 	 */
 	private function resolve_as_action( $id ) {
 		if ( ! is_numeric( $id ) || ! class_exists( 'ActionScheduler' ) || ! method_exists( 'ActionScheduler', 'store' ) ) {
-			return __( 'Action Scheduler is not available or the job id is invalid.', 'pixgoo-image-optimizer' );
+			return __( 'Action Scheduler is not available or the job id is invalid.', 'wpcodely-image-optimizer' );
 		}
 
 		$store  = ActionScheduler::store();
 		$action = $store->fetch_action( (int) $id );
 
 		if ( ! $action || ! method_exists( $action, 'get_group' ) || self::AS_GROUP !== $action->get_group() ) {
-			return __( 'This job does not belong to PixGoo.', 'pixgoo-image-optimizer' );
+			return __( 'This job does not belong to WPCodely.', 'wpcodely-image-optimizer' );
 		}
 
 		$status = (string) $store->get_status( (int) $id );
@@ -302,7 +302,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 						$can_run      = $this->is_runnable_hook( $hook );
 
 						/* translators: %s: date and time of the next run */
-						$pixgoo_fmt_1 = __( 'Registered with WP-Cron scheduler. Next run at %s', 'pixgoo-image-optimizer' );
+						$pixgoo_fmt_1 = __( 'Registered with WP-Cron scheduler. Next run at %s', 'wpcodely-image-optimizer' );
 						$pixgoo_msg_1 = sprintf( $pixgoo_fmt_1, $date_str );
 						$actions[]    = array(
 							'id'            => $this->make_cron_id( $hook, (int) $timestamp, (string) $key ),
@@ -492,12 +492,12 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		$id = isset( $_POST['action_id'] ) ? sanitize_text_field( wp_unslash( $_POST['action_id'] ) ) : '';
 
 		if ( empty( $hook ) ) {
-			wp_send_json_error( array( 'message' => __( 'Missing hook name.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Missing hook name.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		if ( 'wp_cron' === $source ) {
 			if ( ! $this->is_runnable_hook( $hook ) ) {
-				wp_send_json_error( array( 'message' => __( 'This task cannot be run manually.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'This task cannot be run manually.', 'wpcodely-image-optimizer' ) ) );
 			}
 
 			$this->log_action(
@@ -518,7 +518,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 			if ( false === $queued || is_wp_error( $queued ) ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'This task is already queued or due to run within the next few minutes, so a second run was not added. Please wait a moment and refresh.', 'pixgoo-image-optimizer' ),
+						'message' => __( 'This task is already queued or due to run within the next few minutes, so a second run was not added. Please wait a moment and refresh.', 'wpcodely-image-optimizer' ),
 					)
 				);
 			}
@@ -528,10 +528,10 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 			}
 
 			/* translators: %s: name of the scheduled task */
-			$pixgoo_fmt_2 = __( 'Queued "%s" for immediate background execution.', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_2 = __( 'Queued "%s" for immediate background execution.', 'wpcodely-image-optimizer' );
 			$msg          = sprintf( $pixgoo_fmt_2, $hook );
 			if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) {
-				$msg .= ' ' . __( 'WP-Cron is disabled on this site (DISABLE_WP_CRON), so it will run on your server cron\'s next tick.', 'pixgoo-image-optimizer' );
+				$msg .= ' ' . __( 'WP-Cron is disabled on this site (DISABLE_WP_CRON), so it will run on your server cron\'s next tick.', 'wpcodely-image-optimizer' );
 			}
 
 			wp_send_json_success(
@@ -550,7 +550,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		}
 		if ( 'pending' !== $resolved['status'] ) {
 			/* translators: %s: current status of the job */
-			$pixgoo_fmt_3 = __( 'Only pending jobs can be run (current status: %s).', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_3 = __( 'Only pending jobs can be run (current status: %s).', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_2 = sprintf( $pixgoo_fmt_3, $resolved['status'] );
 			wp_send_json_error(
 				array(
@@ -559,7 +559,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 			);
 		}
 		if ( ! class_exists( 'ActionScheduler_QueueRunner' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Action Scheduler queue runner is not available.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Action Scheduler queue runner is not available.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$this->log_action(
@@ -578,7 +578,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 			ActionScheduler_QueueRunner::instance()->process_action( (int) $id, 'pixgoo_admin' );
 		} catch ( \Throwable $e ) {
 			/* translators: %1$s: task name, %2$s: job ID, %3$s: error message */
-			$pixgoo_fmt_4 = __( 'Job "%1$s" (#%2$s) failed: %3$s', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_4 = __( 'Job "%1$s" (#%2$s) failed: %3$s', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_3 = sprintf( $pixgoo_fmt_4, $hook, $id, $e->getMessage() );
 			wp_send_json_error(
 				array(
@@ -591,7 +591,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 
 		if ( 'failed' === $new_status ) {
 			/* translators: %1$s: task name, %2$s: job ID */
-			$pixgoo_fmt_5 = __( 'Job "%1$s" (#%2$s) ran but ended in a failed state. Open its logs for details.', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_5 = __( 'Job "%1$s" (#%2$s) ran but ended in a failed state. Open its logs for details.', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_4 = sprintf( $pixgoo_fmt_5, $hook, $id );
 			wp_send_json_error(
 				array(
@@ -601,7 +601,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		}
 
 		/* translators: %1$s: task name, %2$s: job ID, %3$s: resulting status */
-		$pixgoo_fmt_6 = __( 'Job "%1$s" (#%2$s) processed. Status: %3$s.', 'pixgoo-image-optimizer' );
+		$pixgoo_fmt_6 = __( 'Job "%1$s" (#%2$s) processed. Status: %3$s.', 'wpcodely-image-optimizer' );
 		$pixgoo_msg_5 = sprintf( $pixgoo_fmt_6, $hook, $id, $new_status ? $new_status : 'complete' );
 		wp_send_json_success(
 			array(
@@ -629,14 +629,14 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		$id = isset( $_POST['action_id'] ) ? sanitize_text_field( wp_unslash( $_POST['action_id'] ) ) : '';
 
 		if ( empty( $hook ) ) {
-			wp_send_json_error( array( 'message' => __( 'Missing hook name.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Missing hook name.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		if ( 'wp_cron' === $source ) {
 			$catalog = $this->get_managed_catalog();
 
 			if ( 0 !== strpos( $hook, 'pixgoo_' ) ) {
-				wp_send_json_error( array( 'message' => __( 'Only PixGoo tasks can be canceled here.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Only WPCodely tasks can be canceled here.', 'wpcodely-image-optimizer' ) ) );
 			}
 
 			// A one-time run queued with "Run" (or any other one-time event of a managed task): remove only that
@@ -658,14 +658,14 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 				);
 
 				/* translators: %s: name of the scheduled task */
-				$pixgoo_fmt_7 = __( 'One-time run of "%s" was removed.', 'pixgoo-image-optimizer' );
+				$pixgoo_fmt_7 = __( 'One-time run of "%s" was removed.', 'wpcodely-image-optimizer' );
 				$pixgoo_msg_6 = sprintf( $pixgoo_fmt_7, $hook );
 				wp_send_json_success(
 					array(
 						'message'       => $pixgoo_msg_6,
 						'action_id'     => $id,
 						'status'        => 'canceled',
-						'reenable_hint' => __( 'The recurring task is unchanged.', 'pixgoo-image-optimizer' ),
+						'reenable_hint' => __( 'The recurring task is unchanged.', 'wpcodely-image-optimizer' ),
 					)
 				);
 			}
@@ -676,11 +676,11 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 					$this->set_scheduled_scan_enabled__premium_only( false );
 				}
 				wp_clear_scheduled_hook( $hook );
-				$hint = __( 'Scheduled scanning is now turned off in Settings too. Use Re-enable to turn it back on.', 'pixgoo-image-optimizer' );
+				$hint = __( 'Scheduled scanning is now turned off in Settings too. Use Re-enable to turn it back on.', 'wpcodely-image-optimizer' );
 			} elseif ( isset( $catalog[ $hook ] ) ) {
 				PixGoo_Cron::set_hook_disabled( $hook, true );
 				wp_clear_scheduled_hook( $hook );
-				$hint = __( 'The task stays disabled until you click Re-enable.', 'pixgoo-image-optimizer' );
+				$hint = __( 'The task stays disabled until you click Re-enable.', 'wpcodely-image-optimizer' );
 				if ( ! empty( $catalog[ $hook ]['note'] ) ) {
 					$hint .= ' ' . $catalog[ $hook ]['note'];
 				}
@@ -688,13 +688,13 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 				$args  = $this->read_posted_args();
 				$event = $this->find_cron_event( $hook, $args );
 				if ( null === $event ) {
-					wp_send_json_error( array( 'message' => __( 'This task is no longer scheduled.', 'pixgoo-image-optimizer' ) ) );
+					wp_send_json_error( array( 'message' => __( 'This task is no longer scheduled.', 'wpcodely-image-optimizer' ) ) );
 				}
 				if ( ! empty( $event['schedule'] ) ) {
-					wp_send_json_error( array( 'message' => __( 'This is a system maintenance task that the plugin registers automatically, so it cannot be disabled.', 'pixgoo-image-optimizer' ) ) );
+					wp_send_json_error( array( 'message' => __( 'This is a system maintenance task that the plugin registers automatically, so it cannot be disabled.', 'wpcodely-image-optimizer' ) ) );
 				}
 				wp_clear_scheduled_hook( $hook, $args );
-				$hint = __( 'This one-time background step was removed. It is created again only when the related operation is started.', 'pixgoo-image-optimizer' );
+				$hint = __( 'This one-time background step was removed. It is created again only when the related operation is started.', 'wpcodely-image-optimizer' );
 			}
 
 			$this->log_action(
@@ -710,7 +710,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 			);
 
 			/* translators: %s: name of the scheduled task */
-			$pixgoo_fmt_8 = __( 'WP-Cron task "%s" has been canceled.', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_8 = __( 'WP-Cron task "%s" has been canceled.', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_7 = sprintf( $pixgoo_fmt_8, $hook );
 			wp_send_json_success(
 				array(
@@ -729,7 +729,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		}
 		if ( 'pending' !== $resolved['status'] ) {
 			/* translators: %s: current status of the job */
-			$pixgoo_fmt_9 = __( 'Only pending jobs can be canceled (current status: %s).', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_9 = __( 'Only pending jobs can be canceled (current status: %s).', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_8 = sprintf( $pixgoo_fmt_9, $resolved['status'] );
 			wp_send_json_error(
 				array(
@@ -742,13 +742,13 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 			$resolved['store']->cancel_action( (int) $id );
 		} catch ( \Throwable $e ) {
 			/* translators: %s: error message */
-			$pixgoo_fmt_10 = __( 'Could not cancel the job: %s', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_10 = __( 'Could not cancel the job: %s', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_9  = sprintf( $pixgoo_fmt_10, $e->getMessage() );
 			wp_send_json_error( array( 'message' => $pixgoo_msg_9 ) );
 		}
 
 		if ( 'canceled' !== (string) $resolved['store']->get_status( (int) $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'The job could not be canceled (it may have just started running).', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The job could not be canceled (it may have just started running).', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$this->log_action(
@@ -764,14 +764,14 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		);
 
 		/* translators: %1$s: task name, %2$s: job ID */
-		$pixgoo_fmt_11 = __( 'Action Scheduler job "%1$s" (#%2$s) canceled.', 'pixgoo-image-optimizer' );
+		$pixgoo_fmt_11 = __( 'Action Scheduler job "%1$s" (#%2$s) canceled.', 'wpcodely-image-optimizer' );
 		$pixgoo_msg_10 = sprintf( $pixgoo_fmt_11, $hook, $id );
 		wp_send_json_success(
 			array(
 				'message'       => $pixgoo_msg_10,
 				'action_id'     => $id,
 				'status'        => 'canceled',
-				'reenable_hint' => __( 'Action Scheduler jobs are created again automatically when a new background operation is started.', 'pixgoo-image-optimizer' ),
+				'reenable_hint' => __( 'Action Scheduler jobs are created again automatically when a new background operation is started.', 'wpcodely-image-optimizer' ),
 			)
 		);
 	}
@@ -787,7 +787,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		$catalog = $this->get_managed_catalog();
 
 		if ( empty( $hook ) || ! isset( $catalog[ $hook ] ) ) {
-			wp_send_json_error( array( 'message' => __( 'This task cannot be enabled from here.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'This task cannot be enabled from here.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		if ( self::SCAN_HOOK === $hook ) {
@@ -797,25 +797,25 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 					array(
 						'code'    => 'pro_required',
 						'feature' => 'scheduled_scan',
-						'message' => __( 'Scheduled Scan is available in PixGoo Pro.', 'pixgoo-image-optimizer' ),
+						'message' => __( 'Scheduled Scan is available in WPCodely Pro.', 'wpcodely-image-optimizer' ),
 					),
 					403
 				);
 			}
 			if ( ! PixGoo_Cron::is_plugin_enabled() ) {
-				wp_send_json_error( array( 'message' => __( 'The plugin is switched off in Settings. Enable the plugin first, then re-enable the scheduled scan.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'The plugin is switched off in Settings. Enable the plugin first, then re-enable the scheduled scan.', 'wpcodely-image-optimizer' ) ) );
 			}
 			// Premium build only: turn the setting on. Freemius removes this block from the free zip.
 			if ( pixgoo_fs()->is__premium_only() ) {
 				$this->set_scheduled_scan_enabled__premium_only( true );
 			}
 			if ( ! wp_next_scheduled( self::SCAN_HOOK ) ) {
-				wp_send_json_error( array( 'message' => __( 'Could not schedule the scan. Check the scan frequency and time in Settings > Scheduled Scan.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Could not schedule the scan. Check the scan frequency and time in Settings > Scheduled Scan.', 'wpcodely-image-optimizer' ) ) );
 			}
 		} else {
 			PixGoo_Cron::set_hook_disabled( $hook, false );
 			if ( ! PixGoo_Cron::schedule_managed_hook( $hook ) ) {
-				wp_send_json_error( array( 'message' => __( 'Could not schedule this task. WP-Cron may be unavailable.', 'pixgoo-image-optimizer' ) ) );
+				wp_send_json_error( array( 'message' => __( 'Could not schedule this task. WP-Cron may be unavailable.', 'wpcodely-image-optimizer' ) ) );
 			}
 		}
 
@@ -828,7 +828,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		);
 
 		/* translators: %s: name of the scheduled task */
-		$pixgoo_fmt_12 = __( 'Task "%s" has been re-enabled and scheduled.', 'pixgoo-image-optimizer' );
+		$pixgoo_fmt_12 = __( 'Task "%s" has been re-enabled and scheduled.', 'wpcodely-image-optimizer' );
 		$pixgoo_msg_11 = sprintf( $pixgoo_fmt_12, $hook );
 		wp_send_json_success(
 			array(
@@ -853,7 +853,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 
 		$logs = array();
 
-		// 1. If Action Scheduler, attempt to fetch from ActionScheduler_Logger (only for PixGoo jobs)
+		// 1. If Action Scheduler, attempt to fetch from ActionScheduler_Logger (only for WPCodely jobs)
 		if ( 'action_scheduler' === $source && class_exists( 'ActionScheduler_Logger' ) && is_numeric( $id ) ) {
 			try {
 				$resolved = $this->resolve_as_action( $id );
@@ -899,10 +899,10 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		$used_fallback = empty( $logs );
 		if ( $used_fallback ) {
 			/* translators: %s: name of the scheduler that tracks the action */
-			$pixgoo_fmt_13 = __( 'Action registered and tracked by %s', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_13 = __( 'Action registered and tracked by %s', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_12 = sprintf( $pixgoo_fmt_13, ( 'wp_cron' === $source ? 'WP-Cron Manager' : 'ActionScheduler_QueueRunner' ) );
 			/* translators: %s: WordPress hook name */
-			$pixgoo_fmt_14 = __( 'Status: Active and monitoring hook "%s"', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_14 = __( 'Status: Active and monitoring hook "%s"', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_13 = sprintf( $pixgoo_fmt_14, $hook );
 			$logs          = array(
 				array(
@@ -931,7 +931,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		$this->verify_admin_request( 'pixgoo_admin_nonce' );
 
 		if ( ! class_exists( 'ActionScheduler' ) || ! method_exists( 'ActionScheduler', 'store' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Action Scheduler is not active.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Action Scheduler is not active.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is checked at the start of this handler (verify_admin_request).
@@ -948,7 +948,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		} elseif ( in_array( $status_param, $allowed_statuses, true ) ) {
 			$target_statuses = array( $status_param );
 		} else {
-			wp_send_json_error( array( 'message' => __( 'Invalid status parameter.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid status parameter.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$deleted_count = 0;
@@ -988,7 +988,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 			}
 		} catch ( \Throwable $e ) {
 			/* translators: %s: error message */
-			$pixgoo_fmt_15 = __( 'Error clearing scheduled actions: %s', 'pixgoo-image-optimizer' );
+			$pixgoo_fmt_15 = __( 'Error clearing scheduled actions: %s', 'wpcodely-image-optimizer' );
 			$pixgoo_msg_14 = sprintf( $pixgoo_fmt_15, $e->getMessage() );
 			wp_send_json_error( array( 'message' => $pixgoo_msg_14 ) );
 		}
@@ -1006,7 +1006,7 @@ class PixGoo_Ajax_Scheduled_Actions extends PixGoo_Ajax_Base {
 		);
 
 		/* translators: %d: number of cleared actions */
-		$pixgoo_fmt_16 = _n( 'Cleared %d old action.', 'Cleared %d old actions.', $deleted_count, 'pixgoo-image-optimizer' );
+		$pixgoo_fmt_16 = _n( 'Cleared %d old action.', 'Cleared %d old actions.', $deleted_count, 'wpcodely-image-optimizer' );
 		$pixgoo_msg_15 = sprintf( $pixgoo_fmt_16, $deleted_count );
 		wp_send_json_success(
 			array(

@@ -1,11 +1,11 @@
 <?php
 /**
- * Database-Backed Central Logger Class for PixGoo.
+ * Database-Backed Central Logger Class for WPCodely.
  *
  * Provides structured, queryable, database-persisted event auditing,
  * performance tracking, error telemetry, retention pruning, and export capabilities.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

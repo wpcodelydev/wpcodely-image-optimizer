@@ -1,11 +1,11 @@
 <?php
 /**
- * AJAX Logs Controller Class for PixGoo.
+ * AJAX Logs Controller Class for WPCodely.
  *
  * Provides endpoints for retrieving, filtering, searching, exporting,
  * and managing database-backed activity and audit logs.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -107,13 +107,13 @@ class PixGoo_Ajax_Logs extends PixGoo_Ajax_Base {
 		$cleared = PixGoo_Logger::clear_all();
 
 		if ( ! $cleared ) {
-			wp_send_json_error( array( 'message' => __( 'Failed to clear logs database.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Failed to clear logs database.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$stats = PixGoo_Logger::get_stats();
 
 		wp_send_json_success( array(
-			'message' => __( 'Logs cleared successfully.', 'pixgoo-image-optimizer' ),
+			'message' => __( 'Logs cleared successfully.', 'wpcodely-image-optimizer' ),
 			'stats'   => $stats,
 		) );
 	}
@@ -236,7 +236,7 @@ class PixGoo_Ajax_Logs extends PixGoo_Ajax_Base {
 		}
 
 		if ( ! $raw_id ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid log ID.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid log ID.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		global $wpdb;
@@ -244,13 +244,13 @@ class PixGoo_Ajax_Logs extends PixGoo_Ajax_Base {
 		$deleted    = $wpdb->delete( $table_name, array( 'id' => $raw_id ), array( '%d' ) );
 
 		if ( false === $deleted || 0 === $deleted ) {
-			wp_send_json_error( array( 'message' => __( 'Log item not found or could not be deleted.', 'pixgoo-image-optimizer' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Log item not found or could not be deleted.', 'wpcodely-image-optimizer' ) ) );
 		}
 
 		$stats = PixGoo_Logger::get_stats();
 
 		wp_send_json_success( array(
-			'message' => __( 'Log item deleted successfully.', 'pixgoo-image-optimizer' ),
+			'message' => __( 'Log item deleted successfully.', 'wpcodely-image-optimizer' ),
 			'stats'   => $stats,
 		) );
 	}

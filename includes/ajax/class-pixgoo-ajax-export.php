@@ -1,8 +1,8 @@
 <?php
 /**
- * AJAX Export Controller Class for PixGoo.
+ * AJAX Export Controller Class for WPCodely.
  *
- * @package PixGoo
+ * @package WPCodely
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

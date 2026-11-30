@@ -3,9 +3,9 @@ it under the terms of the GNU General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 
-PixGoo is licensed under the GNU General Public License v3.0 or later. The third-party
+WPCodely is licensed under the GNU General Public License v3.0 or later. The third-party
 components below are included in the plugin and keep their own licenses. All of them are
-compatible with GPL-3.0-or-later. Where a package offers a choice of licenses, PixGoo
+compatible with GPL-3.0-or-later. Where a package offers a choice of licenses, WPCodely
 uses it under the GPL-compatible option: dompurify under Apache-2.0 and rgbcolor under MIT.
 
 ==============================================================================
