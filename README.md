@@ -1,10 +1,19 @@
-# WPCodely Image Optimizer & Media Cleaner
+# WPCodely
 
-WordPress plugin: compress images, convert to WebP/AVIF, and find unused or duplicate media files to free up disk space.
+Optimize and compress images, convert to WebP/AVIF, and organize your WordPress media library — all in one plugin.
 
-- Requires WordPress 5.8+ and PHP 7.4+
-- License: GPL-3.0-or-later
+## Requirements
+
+Node.js 18+, npm
+
+## Build
+
+Run `npm ci` then `npm run build`. The build writes the compiled files to wpcodely-image-optimizer/build/ ; the WordPress plugin is the wpcodely-image-optimizer/ folder.
 
 ## Install
 
-Copy the plugin folder into `wp-content/plugins/` and activate it from the WordPress admin.
+Zip the wpcodely-image-optimizer/ folder including build/ and upload it, or copy it to wp-content/plugins/.
+
+## License
+
+GPL-3.0-or-later, see LICENSE.

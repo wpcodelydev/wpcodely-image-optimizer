@@ -1,0 +1,843 @@
+/**
+ * WPCodely Admin CSS
+ *
+ * @package WPCodely
+ */
+
+.pixgoo-wrap {
+	margin: 20px 20px 0 0;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: #1d2327;
+}
+
+/* Header & Stats Cards */
+.pixgoo-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 20px;
+	background: #ffffff;
+	padding: 20px 24px;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.pixgoo-header-title h1 {
+	font-size: 24px;
+	font-weight: 600;
+	margin: 0 0 4px 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #1d2327;
+}
+
+.pixgoo-header-title h1 .dashicons {
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+	color: #2271b1;
+}
+
+.pixgoo-subtitle {
+	margin: 0;
+	color: #646970;
+	font-size: 13px;
+}
+
+.pixgoo-stats-cards {
+	display: flex;
+	gap: 16px;
+}
+
+.pixgoo-stat-card {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px 18px;
+	min-width: 130px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+
+.pixgoo-stat-trash {
+	background: #fcf0f1;
+	border-color: #f8cbad;
+}
+
+.pixgoo-stat-label {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: #646970;
+	font-weight: 600;
+}
+
+.pixgoo-stat-value {
+	font-size: 22px;
+	font-weight: 700;
+	color: #1d2327;
+	line-height: 1.2;
+}
+
+.pixgoo-stat-trash .pixgoo-stat-value {
+	color: #d63638;
+}
+
+.pixgoo-stat-sub {
+	font-size: 12px;
+	color: #50575e;
+}
+
+/* Notice Info Banner */
+.pixgoo-notice-info {
+	background: #f0f6fc;
+	border-left: 4px solid #2271b1;
+	padding: 10px 16px;
+	margin-bottom: 20px;
+	border-radius: 0 4px 4px 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+/* Tabs */
+.pixgoo-nav-tabs {
+	margin-bottom: 20px;
+}
+
+.pixgoo-nav-tabs .nav-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 500;
+}
+
+.pixgoo-badge {
+	background: #646970;
+	color: #ffffff;
+	font-size: 11px;
+	padding: 2px 7px;
+	border-radius: 10px;
+	font-weight: 600;
+}
+
+.pixgoo-badge-red {
+	background: #d63638;
+}
+
+/* Filter Bar */
+.pixgoo-filter-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: #ffffff;
+	padding: 14px 18px;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+	margin-bottom: 16px;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.pixgoo-filter-group {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.pixgoo-select,
+.pixgoo-input {
+	padding: 4px 10px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	font-size: 13px;
+	background: #ffffff;
+}
+
+.pixgoo-view-toggle {
+	display: flex;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.pixgoo-view-btn {
+	background: #ffffff;
+	border: none;
+	padding: 6px 10px;
+	cursor: pointer;
+	color: #50575e;
+	display: flex;
+	align-items: center;
+}
+
+.pixgoo-view-btn.active {
+	background: #2271b1;
+	color: #ffffff;
+}
+
+/* Toolbar */
+.pixgoo-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 16px;
+}
+
+.pixgoo-toolbar-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.pixgoo-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.pixgoo-btn-danger {
+	color: #d63638 !important;
+	border-color: #d63638 !important;
+}
+
+.pixgoo-btn-danger:hover {
+	background: #d63638 !important;
+	color: #ffffff !important;
+}
+
+/* Media Grid Container */
+#pixgoo-media-container.pixgoo-grid-view {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+/* Media Card Item */
+.pixgoo-card-item {
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	overflow: hidden;
+	position: relative;
+	transition: box-shadow 0.2s ease, border-color 0.2s ease;
+	display: flex;
+	flex-direction: column;
+}
+
+.pixgoo-card-item:hover {
+	border-color: #2271b1;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.pixgoo-item-select {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 10;
+	background: rgba(255, 255, 255, 0.9);
+	padding: 2px 6px;
+	border-radius: 4px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pixgoo-item-preview {
+	height: 140px;
+	background: #f0f0f1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	overflow: hidden;
+}
+
+.pixgoo-item-preview img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pixgoo-file-icon {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	color: #2271b1;
+}
+
+.pixgoo-file-icon .dashicons {
+	font-size: 48px;
+	width: 48px;
+	height: 48px;
+}
+
+.pixgoo-ext {
+	font-size: 11px;
+	font-weight: 700;
+	background: #2271b1;
+	color: #ffffff;
+	padding: 1px 6px;
+	border-radius: 3px;
+	text-transform: uppercase;
+}
+
+.pixgoo-badges-container {
+	position: absolute;
+	bottom: 8px;
+	right: 8px;
+	display: flex;
+	gap: 4px;
+}
+
+.pixgoo-badge-tag {
+	font-size: 10px;
+	font-weight: 700;
+	padding: 2px 6px;
+	border-radius: 3px;
+	text-transform: uppercase;
+}
+
+.pixgoo-badge-use {
+	background: #f0f6fc;
+	color: #0969da;
+	border: 1px solid #54a3ff;
+}
+
+.pixgoo-badge-unattached {
+	background: #f6f7f7;
+	color: #646970;
+	border: 1px solid #dcdcde;
+}
+
+.pixgoo-item-details {
+	padding: 12px;
+	flex-grow: 1;
+}
+
+.pixgoo-item-title {
+	margin: 0 0 6px 0;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: #1d2327;
+}
+
+.pixgoo-item-meta {
+	margin: 0 0 4px 0;
+	font-size: 11px;
+	color: #646970;
+}
+
+.pixgoo-item-date {
+	margin: 0;
+	font-size: 11px;
+	color: #8c8f94;
+}
+
+.pixgoo-trashed-info {
+	margin: 4px 0 0 0;
+	font-size: 11px;
+	color: #d63638;
+	font-weight: 600;
+}
+
+.pixgoo-item-actions {
+	padding: 8px 12px;
+	background: #f6f7f7;
+	border-top: 1px solid #f0f0f1;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+/* Empty Notice & Loading */
+.pixgoo-empty-notice {
+	background: #ffffff;
+	border: 1px dashed #c3c4c7;
+	padding: 40px;
+	text-align: center;
+	border-radius: 8px;
+	grid-column: 1 / -1;
+}
+
+.pixgoo-empty-notice .dashicons {
+	font-size: 40px;
+	width: 40px;
+	height: 40px;
+	color: #8c8f94;
+}
+
+.pixgoo-loading-spinner {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 40px;
+	background: #ffffff;
+	border-radius: 8px;
+}
+
+/* Pagination */
+.pixgoo-pagination-wrapper {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #dcdcde;
+}
+
+.pixgoo-pagination-info {
+	font-size: 13px;
+	color: #646970;
+}
+
+.pixgoo-page-current {
+	display: inline-block;
+	padding: 4px 10px;
+	background: #2271b1;
+	color: #ffffff;
+	border-radius: 4px;
+	font-weight: 600;
+	font-size: 13px;
+}
+
+/* Settings & Audit Log Cards */
+.pixgoo-settings-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+}
+
+.pixgoo-card {
+	background: #ffffff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	padding: 20px;
+}
+
+.pixgoo-card h2 {
+	margin-top: 0;
+	font-size: 18px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* Modals */
+.pixgoo-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(0, 0, 0, 0.5);
+	backdrop-filter: blur(2px);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	z-index: 99999;
+}
+
+.pixgoo-modal.active {
+	display: flex;
+}
+
+.pixgoo-modal-content {
+	background: #ffffff;
+	border-radius: 8px;
+	width: 100%;
+	max-width: 480px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	overflow: hidden;
+}
+
+.pixgoo-modal-header {
+	background: #f6f7f7;
+	padding: 16px 20px;
+	border-bottom: 1px solid #dcdcde;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.pixgoo-modal-header h3 {
+	margin: 0;
+	font-size: 16px;
+	color: #d63638;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.pixgoo-modal-close {
+	background: none;
+	border: none;
+	font-size: 20px;
+	cursor: pointer;
+	color: #646970;
+}
+
+.pixgoo-modal-body {
+	padding: 20px;
+}
+
+.pixgoo-warning-text {
+	color: #d63638;
+	font-weight: 700;
+	font-size: 14px;
+}
+
+.pixgoo-radio-group {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 16px 0;
+	background: #f6f7f7;
+	padding: 12px;
+	border-radius: 6px;
+}
+
+.pixgoo-modal-footer {
+	background: #f6f7f7;
+	padding: 12px 20px;
+	border-top: 1px solid #dcdcde;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+/* Safety Checklist Modal Styles */
+.pixgoo-safety-modal-content {
+	max-width: 680px;
+	border-radius: 12px;
+}
+
+.pixgoo-safety-modal-content .pixgoo-modal-header h3 {
+	color: #1d2327;
+	font-weight: 700;
+	font-size: 20px;
+}
+
+.pixgoo-safety-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.pixgoo-safety-card {
+	padding: 16px;
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.pixgoo-safety-card p {
+	margin: 0;
+	color: #475569;
+}
+
+.pixgoo-safety-card-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	margin-bottom: 8px;
+}
+
+.pixgoo-safety-blue {
+	background: #f0f6fc;
+	border: 1px solid #c8e1ff;
+}
+
+.pixgoo-safety-blue .pixgoo-safety-card-title {
+	color: #2271b1;
+}
+
+.pixgoo-safety-purple {
+	background: #f8f5ff;
+	border: 1px solid #e1d5f5;
+}
+
+.pixgoo-safety-purple .pixgoo-safety-card-title {
+	color: #8250df;
+}
+
+.pixgoo-safety-green {
+	background: #f0fdf4;
+	border: 1px solid #bbf7d0;
+	margin-bottom: 16px;
+}
+
+.pixgoo-safety-green .pixgoo-safety-card-title {
+	color: #15803d;
+}
+
+.pixgoo-safety-checkboxes {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.pixgoo-safety-checkboxes label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 12px;
+	color: #1d2327;
+	cursor: pointer;
+}
+
+.pixgoo-safety-note {
+	font-size: 11px;
+	color: #8c8f94;
+	margin: 0;
+}
+
+/* Toast */
+.pixgoo-toast {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	padding: 12px 20px;
+	border-radius: 6px;
+	color: #ffffff;
+	font-weight: 500;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+	opacity: 0;
+	transform: translateY(20px);
+	transition: all 0.3s ease;
+	z-index: 100000;
+	pointer-events: none;
+}
+
+.pixgoo-toast.show {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.pixgoo-toast-success {
+	background: #008a20;
+}
+
+.pixgoo-toast-error {
+	background: #d63638;
+}
+
+/* Custom Dark Confirmation Modal (Mockup Replica) */
+.pixgoo-fm-confirm-backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.65);
+	backdrop-filter: blur(4px);
+	z-index: 100000200 !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	animation: fmConfirmFadeIn 0.15s ease forwards;
+}
+
+@keyframes fmConfirmFadeIn {
+	from { opacity: 0; transform: scale(0.97); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+.pixgoo-fm-confirm-card {
+	background: #1c1c1e;
+	border: 1px solid #333336;
+	border-radius: 12px;
+	width: 100%;
+	max-width: 440px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+	padding: 24px;
+	box-sizing: border-box;
+	color: #ffffff;
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.pixgoo-fm-confirm-content {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.pixgoo-fm-confirm-icon-badge {
+	width: 42px;
+	height: 42px;
+	min-width: 42px;
+	border-radius: 50%;
+	background: #3a1914;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #e05d43;
+	flex-shrink: 0;
+}
+
+.pixgoo-fm-confirm-icon-badge svg {
+	width: 22px;
+	height: 22px;
+	display: block;
+}
+
+.pixgoo-fm-confirm-text-group {
+	flex: 1;
+}
+
+.pixgoo-fm-confirm-title {
+	margin: 0 0 8px 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #f5f5f5;
+	line-height: 1.3;
+	word-break: break-word;
+}
+
+.pixgoo-fm-confirm-desc {
+	margin: 0;
+	font-size: 13.5px;
+	color: #a0a0a0;
+	line-height: 1.45;
+}
+
+.pixgoo-fm-confirm-actions {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 12px;
+}
+
+.pixgoo-fm-confirm-btn-cancel {
+	background: transparent !important;
+	border: 1px solid #444446 !important;
+	color: #d1d1d6 !important;
+	border-radius: 8px !important;
+	padding: 9px 18px !important;
+	font-size: 13.5px !important;
+	font-weight: 500 !important;
+	cursor: pointer;
+	line-height: 1.2 !important;
+	transition: background 0.15s ease, border-color 0.15s ease;
+	box-shadow: none !important;
+}
+
+.pixgoo-fm-confirm-btn-cancel:hover {
+	background: rgba(255, 255, 255, 0.08) !important;
+	border-color: #555558 !important;
+	color: #ffffff !important;
+}
+
+.pixgoo-fm-confirm-btn-destructive {
+	background: #a61e69 !important;
+	border: none !important;
+	color: #ffffff !important;
+	border-radius: 8px !important;
+	padding: 9px 20px !important;
+	font-size: 13.5px !important;
+	font-weight: 600 !important;
+	cursor: pointer;
+	line-height: 1.2 !important;
+	transition: opacity 0.15s ease, transform 0.1s ease;
+	box-shadow: 0 2px 8px rgba(166, 30, 105, 0.35) !important;
+}
+
+.pixgoo-fm-confirm-btn-destructive:hover {
+	opacity: 0.92;
+	color: #ffffff !important;
+}
+
+.pixgoo-fm-confirm-btn-destructive:active {
+	transform: scale(0.98);
+}
+
+/* Folder Filter & Leading Search Icon */
+.pixgoo-fm-folder-browser-modal .fm-folder-filter-wrap,
+.pixgoo-folder-browser-modal .fm-folder-filter-wrap,
+#pixgoo-plugin-root .fm-folder-filter-wrap,
+.fm-folder-filter-wrap {
+	position: relative !important;
+	display: flex !important;
+	align-items: center !important;
+	height: 32px !important;
+	width: 100% !important;
+	max-width: 320px !important;
+}
+
+.pixgoo-fm-folder-browser-modal .fm-folder-filter-icon-slot,
+.pixgoo-folder-browser-modal .fm-folder-filter-icon-slot,
+#pixgoo-plugin-root .fm-folder-filter-icon-slot,
+.fm-folder-filter-icon-slot {
+	position: absolute !important;
+	left: 10px !important;
+	top: 0 !important;
+	bottom: 0 !important;
+	height: 100% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	pointer-events: none !important;
+	z-index: 5 !important;
+}
+
+.pixgoo-fm-folder-browser-modal .fm-folder-filter-icon,
+.pixgoo-folder-browser-modal .fm-folder-filter-icon,
+#pixgoo-plugin-root .fm-folder-filter-icon,
+.fm-folder-filter-icon {
+	width: 14px !important;
+	height: 14px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: block !important;
+	pointer-events: none !important;
+	color: #94a3b8 !important;
+}
+
+.pixgoo-fm-folder-browser-modal input.fm-folder-filter-input,
+.pixgoo-folder-browser-modal input.fm-folder-filter-input,
+#pixgoo-plugin-root input.fm-folder-filter-input,
+input.fm-folder-filter-input {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	height: 32px !important;
+	min-height: 32px !important;
+	max-height: 32px !important;
+	line-height: 32px !important;
+	padding: 0 12px 0 32px !important;
+	font-size: 12px !important;
+	margin: 0 !important;
+	vertical-align: middle !important;
+}
+
+
+
+
+/* Admin notices (from WordPress or other plugins) sit above the WPCodely app, outside its layout. */
+.pixgoo-wrap > .wp-header-end {
+	display: none;
+}
+
+.pixgoo-wrap > .notice,
+.pixgoo-wrap > div.updated,
+.pixgoo-wrap > div.error {
+	margin: 0 0 16px;
+}

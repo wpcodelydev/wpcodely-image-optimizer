@@ -1,0 +1,2013 @@
+@import "tailwindcss";
+
+/* Dark mode follows the plugin's own toggle (body.dark), not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+@source not "./data";
+
+body, #pixgoo-plugin-root, button, input, select, textarea, optgroup {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+}
+
+:where(#pixgoo-plugin-root) :is(p, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+.page-title {
+  font-family: "Red Hat Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+  font-size: 24px !important;
+  color: #A61E69 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.09em !important;
+}
+
+.react-datepicker {
+  @apply !rounded-xl !border !border-gray-200 dark:!border-slate-700 !bg-white dark:!bg-slate-800 !shadow-xl;
+}
+.react-datepicker__header {
+  @apply !bg-transparent !border-b !border-gray-100 dark:!border-slate-700;
+}
+.react-datepicker__day--selected, .react-datepicker__day--in-range {
+  @apply !bg-gradient-to-r !from-purple-500 !to-blue-500 !text-white;
+}
+.react-datepicker__day--keyboard-selected {
+  @apply !bg-purple-100 !text-purple-900;
+}
+
+:root {
+  --fm-z-dropdown: 1000;
+  --fm-z-modal-backdrop: 100000100;      /* 100,000,100 - Modals, Lightbox, Code editor, Activity Log drawer */
+  --fm-z-context-menu: 100000300;        /* 100,000,300 - Right-click context menu */
+  --fm-z-context-submenu: 100000350;     /* 100,000,350 - Context menu flyout submenus */
+  --fm-z-toast: 100000400;               /* 100,000,400 - Toast notifications */
+}
+
+/* Fix z-index stacking context for WP File Manager toolbar and dropdowns */
+.pixgoo-fm-wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+/* WP File Manager Normal Layout & Scroll Constraints */
+.pixgoo-fm-container {
+  display: flex;
+  gap: 16px;
+  margin-top: 0;
+  height: calc(100vh - 210px);
+  min-height: 560px;
+  background: #0b1220;
+  border: 1px solid #243044;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+.pixgoo-fm-tree-panel {
+  width: 280px;
+  min-width: 240px;
+  height: 100%;
+  min-height: 0;
+  background: #0f172a;
+  border-right: 1px solid #243044;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  transition: width 0.2s ease, min-width 0.2s ease, flex-basis 0.2s ease, opacity 0.15s ease;
+}
+
+.pixgoo-fm-tree-panel.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  flex-basis: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-right: none !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.pixgoo-fm-tree-header {
+  flex-shrink: 0;
+}
+
+.pixgoo-fm-tree-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.pixgoo-fm-workspace-panel {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  min-width: 0;
+  position: relative;
+}
+
+.pixgoo-fm-toolbar {
+  position: relative;
+  z-index: 5 !important;
+  flex-shrink: 0;
+}
+
+.pixgoo-fm-toolbar-meta {
+  flex-shrink: 0;
+}
+
+.pixgoo-fm-table-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 0;
+}
+
+.pixgoo-fm-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.fm-dropdown-menu {
+  z-index: 10 !important;
+}
+
+/* WordPress admin-bar offsets for the React app.
+   WP core: bar = 32px; <=782px bar = 46px; <=600px the bar scrolls away (not fixed). */
+:root {
+  --pixgoo-adminbar-h: 32px;
+  --pixgoo-html-pad: 32px;
+}
+@media (max-width: 782px) {
+  :root {
+    --pixgoo-adminbar-h: 46px;
+    --pixgoo-html-pad: 46px;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --pixgoo-adminbar-h: 0px;
+  }
+}
+html:not(.wp-toolbar) {
+  --pixgoo-adminbar-h: 0px;
+  --pixgoo-html-pad: 0px;
+}
+
+/* ==========================================
+   Visual Media Thumbnails & PDF Styling
+   ========================================== */
+
+/* Grid / Icon View Container & Icon Box */
+.pixgoo-fm-icon-grid .fm-grid-icon {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 8px;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pixgoo-fm-icon-grid .fm-grid-icon .dashicons {
+  font-size: 38px;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixgoo-fm-icon-grid .fm-grid-item[data-type="folder"] .fm-grid-icon {
+  color: #f59e0b;
+}
+
+/* List View Small Thumbnail */
+.pixgoo-fm-table .fm-file-thumb-list {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+/* Icon / Grid View Large Thumbnail */
+.pixgoo-fm-icon-grid .fm-file-thumb-grid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pixgoo-fm-icon-grid .fm-grid-item:hover .fm-file-thumb-grid {
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================
+   Comprehensive File Type Color-Coded Icons
+   (cPanel / OS Explorer Style)
+   ========================================== */
+
+/* Folder */
+.pixgoo-fm-wrapper .fm-icon-folder,
+.pixgoo-fm-table .fm-icon-folder {
+  color: #f59e0b !important; /* Rich amber folder */
+}
+
+/* Documents */
+.pixgoo-fm-wrapper .fm-icon-pdf,
+.pixgoo-fm-table .fm-icon-pdf {
+  color: #ef4444 !important; /* Acrobat Red */
+}
+
+.pixgoo-fm-wrapper .fm-icon-doc,
+.pixgoo-fm-table .fm-icon-doc {
+  color: #3b82f6 !important; /* Word Blue */
+}
+
+.pixgoo-fm-wrapper .fm-icon-spreadsheet,
+.pixgoo-fm-table .fm-icon-spreadsheet {
+  color: #10b981 !important; /* Excel / Sheets Emerald Green */
+}
+
+.pixgoo-fm-wrapper .fm-icon-presentation,
+.pixgoo-fm-table .fm-icon-presentation {
+  color: #f97316 !important; /* PowerPoint Orange */
+}
+
+.pixgoo-fm-wrapper .fm-icon-text,
+.pixgoo-fm-table .fm-icon-text {
+  color: #94a3b8 !important; /* Slate / Notepad Text */
+}
+
+/* Code & Developer Files */
+.pixgoo-fm-wrapper .fm-icon-php,
+.pixgoo-fm-table .fm-icon-php {
+  color: #818cf8 !important; /* PHP Indigo / Purple */
+}
+
+.pixgoo-fm-wrapper .fm-icon-js,
+.pixgoo-fm-table .fm-icon-js {
+  color: #facc15 !important; /* JavaScript Warm Gold / Yellow */
+}
+
+.pixgoo-fm-wrapper .fm-icon-ts,
+.pixgoo-fm-table .fm-icon-ts {
+  color: #38bdf8 !important; /* TypeScript Sky Blue */
+}
+
+.pixgoo-fm-wrapper .fm-icon-css,
+.pixgoo-fm-table .fm-icon-css {
+  color: #38bdf8 !important; /* CSS3 Cyan / Blue */
+}
+
+.pixgoo-fm-wrapper .fm-icon-html,
+.pixgoo-fm-table .fm-icon-html {
+  color: #fb923c !important; /* HTML5 Vibrant Orange */
+}
+
+.pixgoo-fm-wrapper .fm-icon-json,
+.pixgoo-fm-table .fm-icon-json {
+  color: #a3e635 !important; /* JSON Lime Green */
+}
+
+.pixgoo-fm-wrapper .fm-icon-xml,
+.pixgoo-fm-table .fm-icon-xml {
+  color: #2dd4bf !important; /* XML Teal */
+}
+
+.pixgoo-fm-wrapper .fm-icon-sql,
+.pixgoo-fm-table .fm-icon-sql {
+  color: #06b6d4 !important; /* Database Cyan / Blue */
+}
+
+.pixgoo-fm-wrapper .fm-icon-python,
+.pixgoo-fm-table .fm-icon-python {
+  color: #38bdf8 !important; /* Python Blue */
+}
+
+.pixgoo-fm-wrapper .fm-icon-shell,
+.pixgoo-fm-table .fm-icon-shell {
+  color: #4ade80 !important; /* Terminal Green */
+}
+
+.pixgoo-fm-wrapper .fm-icon-config,
+.pixgoo-fm-table .fm-icon-config {
+  color: #e879f9 !important; /* Config / .env Fuchsia */
+}
+
+/* Archives & Packages */
+.pixgoo-fm-wrapper .fm-icon-archive,
+.pixgoo-fm-table .fm-icon-archive {
+  color: #fbbf24 !important; /* Zip / Tar Gold Amber */
+}
+
+/* Media: Audio & Video */
+.pixgoo-fm-wrapper .fm-icon-audio,
+.pixgoo-fm-table .fm-icon-audio {
+  color: #c084fc !important; /* Audio Violet / Purple */
+}
+
+.pixgoo-fm-wrapper .fm-icon-video,
+.pixgoo-fm-table .fm-icon-video {
+  color: #f43f5e !important; /* Video Rose / Crimson */
+}
+
+/* Images & Vectors */
+.pixgoo-fm-wrapper .fm-icon-svg,
+.pixgoo-fm-table .fm-icon-svg {
+  color: #fb7185 !important; /* SVG Vector Coral */
+}
+
+.pixgoo-fm-wrapper .fm-icon-image,
+.pixgoo-fm-table .fm-icon-image {
+  color: #ec4899 !important; /* Image Pink */
+}
+
+/* Fonts */
+.pixgoo-fm-wrapper .fm-icon-font,
+.pixgoo-fm-table .fm-icon-font {
+  color: #a78bfa !important; /* Font Purple */
+}
+
+/* Generic / Unknown */
+.pixgoo-fm-wrapper .fm-icon-generic,
+.pixgoo-fm-table .fm-icon-generic {
+  color: #64748b !important; /* Slate Blue */
+}
+
+/* ==========================================
+   Image Preview Dialog / Popup Box
+   ========================================== */
+
+.pixgoo-fm-lightbox-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 9, 18, 0.82);
+  backdrop-filter: blur(8px);
+  z-index: var(--fm-z-modal-backdrop, 100000100) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fmFadeIn 0.2s ease forwards;
+  user-select: none;
+}
+
+.pixgoo-fm-lightbox-dialog {
+  width: 92vw;
+  max-width: 960px;
+  height: 84vh;
+  max-height: 720px;
+  min-height: 480px;
+  background: #0B111E;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: fmSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pixgoo-fm-lightbox-header {
+  padding: 20px 24px 16px 24px;
+  background: #0D1527;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+  flex-shrink: 0;
+}
+
+.pixgoo-fm-lightbox-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pixgoo-fm-lightbox-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pixgoo-fm-lightbox-icon {
+  font-size: 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  line-height: 22px !important;
+  color: #38bdf8;
+}
+
+.pixgoo-fm-lightbox-main-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.pixgoo-fm-lightbox-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Unified 32px Icon-Only Action Buttons (Zoom Toggle, Download, Close) */
+.pixgoo-fm-lightbox-btn {
+  background: #1B283D;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.pixgoo-fm-lightbox-btn:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+.pixgoo-fm-lightbox-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Zoom Toggle Active (150% Zoomed) State */
+.pixgoo-fm-lightbox-zoom-toggle.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+}
+
+.pixgoo-fm-lightbox-btn .pixgoo-fm-icon,
+.pixgoo-fm-lightbox-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+.pixgoo-fm-lightbox-btn .dashicons {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  line-height: 16px !important;
+}
+
+/* Close Button Override */
+.pixgoo-fm-lightbox-close:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: #ef4444 !important;
+  color: #f87171 !important;
+  box-shadow: none !important;
+}
+
+/* Sub-header Metadata Line */
+.pixgoo-fm-lightbox-subhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.pixgoo-fm-lightbox-subicon {
+  font-size: 15px !important;
+  width: 15px !important;
+  height: 15px !important;
+  line-height: 15px !important;
+  color: #64748b;
+}
+
+.pixgoo-fm-lightbox-filename {
+  color: #cbd5e1;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 420px;
+}
+
+.pixgoo-fm-lightbox-divider {
+  color: #334155;
+  font-weight: 300;
+}
+
+.pixgoo-fm-lightbox-size {
+  color: #94a3b8;
+}
+
+.pixgoo-fm-lightbox-bullet {
+  color: #475569;
+}
+
+.pixgoo-fm-lightbox-res {
+  color: #94a3b8;
+}
+
+/* Modal Body / Image Stage */
+.pixgoo-fm-lightbox-body {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 64px;
+  overflow: hidden;
+  background: #080D1A;
+}
+
+.pixgoo-fm-lightbox-img-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.pixgoo-fm-lightbox-img-wrapper.is-zoomed {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixgoo-fm-lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.15s ease, transform 0.2s ease-out;
+}
+
+/* Stage Circular Navigation Arrows */
+.pixgoo-fm-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(27, 40, 61, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.pixgoo-fm-lightbox-nav:hover:not(:disabled):not(.disabled) {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.pixgoo-fm-lightbox-nav:disabled,
+.pixgoo-fm-lightbox-nav.disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.pixgoo-fm-lightbox-prev {
+  left: 20px;
+}
+
+.pixgoo-fm-lightbox-next {
+  right: 20px;
+}
+
+/* Modal Footer / Bottom Pagination */
+.pixgoo-fm-lightbox-footer {
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #0D1527;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.pixgoo-fm-lightbox-foot-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.pixgoo-fm-lightbox-foot-btn:hover:not(:disabled):not(.disabled) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pixgoo-fm-lightbox-foot-btn:disabled,
+.pixgoo-fm-lightbox-foot-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pixgoo-fm-lightbox-counter {
+  color: #cbd5e1;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* -------------------------------------------------------------
+ * Activity Log Viewer & Centered Modal Dialog Styles
+ * ------------------------------------------------------------- */
+.fm-activity-log-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 9, 18, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: var(--fm-z-modal-backdrop, 100000100) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.fm-activity-log-drawer.open {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+}
+
+.fm-activity-log-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.fm-activity-log-panel {
+  position: relative;
+  width: 900px;
+  max-width: 92vw;
+  height: 84vh;
+  max-height: 720px;
+  min-height: 460px;
+  z-index: 2;
+  background: #0B111E;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.95);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.fm-activity-log-drawer.open .fm-activity-log-panel {
+  transform: scale(1);
+}
+
+.fm-activity-log-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0B111E;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+.fm-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  background: #0D1527;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.fm-log-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fm-log-header-title .dashicons {
+  color: #10b981;
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.fm-log-header-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.fm-log-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fm-log-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.fm-log-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+
+.fm-log-filter-group label {
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.pixgoo-fm-wrapper select.fm-select,
+.pixgoo-fm-wrapper select.fm-log-select,
+.fm-log-filters .fm-select,
+.fm-log-filters .fm-input {
+  background-color: #0B111E !important;
+  border: 1px solid #334155 !important;
+  color: #f8fafc !important;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  outline: none;
+  color-scheme: dark;
+}
+
+.pixgoo-fm-wrapper select.fm-select option,
+.pixgoo-fm-wrapper select.fm-log-select option,
+.fm-log-filters .fm-select option {
+  background-color: #0B111E !important;
+  color: #f8fafc !important;
+}
+
+.fm-log-filters .fm-input-date {
+  color-scheme: dark;
+}
+
+.fm-log-filters .fm-select:focus,
+.fm-log-filters .fm-input:focus {
+  border-color: #10b981 !important;
+}
+
+.fm-log-search-group {
+  flex: 1;
+  min-width: 200px;
+  justify-content: flex-end;
+}
+
+.fm-log-search-group .fm-input {
+  width: 100%;
+  max-width: 280px;
+}
+
+.fm-log-table-container {
+  flex: 1;
+  overflow: auto;
+  background: #0B111E;
+}
+
+.fm-log-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.fm-log-table thead {
+  position: sticky;
+  top: 0;
+  background: #131d31;
+  z-index: 2;
+}
+
+.fm-log-table th {
+  padding: 8px 14px;
+  color: #94a3b8;
+  font-weight: 600;
+  border-bottom: 1px solid #1e293b;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.fm-log-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #162032;
+  color: #cbd5e1;
+  vertical-align: middle;
+}
+
+.fm-log-table tbody tr:hover {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.fm-log-col-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.fm-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1e293b;
+  color: #cbd5e1;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.fm-user-pill .dashicons {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+  color: #64748b;
+}
+
+.fm-log-col-path {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-log-col-path code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11.5px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.fm-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.fm-badge-folder { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.fm-badge-file { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+.fm-badge-upload { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+.fm-badge-download { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3); }
+.fm-badge-delete { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+.fm-badge-rename { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.fm-badge-move { background: rgba(217, 70, 239, 0.15); color: #e879f9; border: 1px solid rgba(217, 70, 239, 0.3); }
+.fm-badge-copy { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+.fm-badge-edit { background: rgba(234, 179, 8, 0.15); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3); }
+.fm-badge-zip { background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3); }
+.fm-badge-default { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+.fm-badge-success { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+.fm-badge-error { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+
+.fm-log-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: #0f172a;
+  border-top: 1px solid #1e293b;
+  font-size: 12px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.fm-log-pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Cut / Scissors icon */
+.dashicons.dashicons-editor-cut,
+.dashicons-editor-cut {
+  font-family: inherit !important;
+  speak: never;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  position: relative;
+  width: 1em;
+  height: 1em;
+  min-width: 1em;
+  min-height: 1em;
+  box-sizing: border-box;
+}
+
+.dashicons.dashicons-editor-cut::before,
+.dashicons-editor-cut::before {
+  content: "" !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: currentColor !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3h-3z'/%3E%3C/svg%3E") no-repeat center / contain !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3h-3z'/%3E%3C/svg%3E") no-repeat center / contain !important;
+}
+
+/* Context Menu & Global Overlays Stacking */
+.pixgoo-fm-context-menu {
+  position: fixed;
+  z-index: var(--fm-z-context-menu, 100000300) !important;
+  pointer-events: auto !important;
+}
+
+.fm-cm-submenu {
+  z-index: var(--fm-z-context-submenu, 100000350) !important;
+}
+
+.pixgoo-fm-toast-container {
+  z-index: var(--fm-z-toast, 100000400) !important;
+}
+
+.pixgoo-fm-toast {
+  pointer-events: auto;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 12px 16px;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 280px;
+  max-width: 420px;
+}
+
+.pixgoo-fm-toast .pixgoo-fm-toast-msg {
+  color: #f8fafc;
+}
+
+.pixgoo-fm-toast.pixgoo-fm-type-success,
+.pixgoo-fm-toast.pixgoo-fm-toast-success { border-left: 4px solid #10b981; background: #1e293b; color: #f8fafc; }
+
+.pixgoo-fm-toast.pixgoo-fm-type-error,
+.pixgoo-fm-toast.pixgoo-fm-toast-error,
+.pixgoo-fm-toast.pixgoo-fm-type-failed { border-left: 4px solid #ef4444; background: #1e293b; color: #f8fafc; }
+
+.pixgoo-fm-toast.pixgoo-fm-type-info,
+.pixgoo-fm-toast.pixgoo-fm-toast-info { border-left: 4px solid #38bdf8; background: #1e293b; color: #f8fafc; }
+
+.pixgoo-fm-toast.pixgoo-fm-type-warning,
+.pixgoo-fm-toast.pixgoo-fm-toast-warning { border-left: 4px solid #f59e0b; background: #1e293b; color: #f8fafc; }
+
+.pixgoo-fm-toast.pixgoo-fm-type-error .dashicons,
+.pixgoo-fm-toast.pixgoo-fm-toast-error .dashicons { color: #ef4444; }
+.pixgoo-fm-toast.pixgoo-fm-type-success .dashicons,
+.pixgoo-fm-toast.pixgoo-fm-toast-success .dashicons { color: #10b981; }
+.pixgoo-fm-toast.pixgoo-fm-type-info .dashicons,
+.pixgoo-fm-toast.pixgoo-fm-toast-info .dashicons { color: #38bdf8; }
+.pixgoo-fm-toast.pixgoo-fm-type-warning .dashicons,
+.pixgoo-fm-toast.pixgoo-fm-toast-warning .dashicons { color: #f59e0b; }
+
+.pixgoo-fm-modal-backdrop,
+.pixgoo-fm-editor-overlay {
+  z-index: var(--fm-z-modal-backdrop, 100000100) !important;
+}
+
+/* Redesigned Create Zip Archive Modal Dialog */
+.pixgoo-fm-modal-dialog.fm-dialog-create-zip {
+  max-width: 480px !important;
+  width: 100% !important;
+  background: #0f1118 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden !important;
+  color: #ffffff !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 90vh !important;
+}
+
+.fm-dialog-create-zip .pixgoo-fm-modal-header {
+  padding: 18px 24px !important;
+  background: #111421 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-shrink: 0 !important;
+}
+
+.fm-dialog-create-zip .pixgoo-fm-modal-body {
+  padding: 26px 24px !important;
+  background: #0f1118 !important;
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  max-height: none !important;
+}
+
+.fm-dialog-create-zip .pixgoo-fm-modal-footer {
+  padding: 16px 24px !important;
+  background: rgba(17, 20, 33, 0.9) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.fm-dialog-create-zip .fm-zip-input:focus,
+.fm-dialog-create-zip #fm-modal-input:focus {
+  border-color: #A61E69 !important;
+  box-shadow: 0 0 0 2px rgba(166, 30, 105, 0.25) !important;
+  outline: none !important;
+}
+
+/* Floating "Search Everywhere" Pill */
+.fm-search-pill {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  background: #0f172a;
+  border: 1px solid #10b981;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(16, 185, 129, 0.25);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.fm-search-pill:hover {
+  background: #1e293b;
+  color: #34d399;
+  border-color: #34d399;
+}
+
+.fm-search-pill kbd {
+  background: #334155;
+  color: #f8fafc;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+}
+
+.fm-search-pill .fm-search-pill-action {
+  color: #10b981;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Search Banner Bar */
+.fm-search-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b1329;
+  border: 1px solid #1e3a5f;
+  border-radius: 8px;
+  padding: 9px 16px;
+  margin: 8px 16px 12px 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  gap: 12px;
+}
+
+.fm-search-banner-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.fm-search-banner-icon {
+  color: #10b981;
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+}
+
+.fm-search-banner-title {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.fm-search-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.fm-search-type-badge {
+  background: #047857;
+  color: #ecfdf5;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.fm-search-count-pill {
+  background: #0f766e;
+  color: #ccfbf1;
+  border-radius: 12px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.fm-search-banner-truncated {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #78350f;
+  color: #fef3c7;
+  border: 1px solid #b45309;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fm-search-banner-truncated .dashicons {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.fm-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #475569;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.fm-banner-btn:hover {
+  background: #334155;
+  color: #38bdf8;
+  border-color: #38bdf8;
+}
+
+/* Containing Folder Path Display in Search Rows */
+.fm-search-result-path {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-search-result-path .dashicons {
+  font-size: 12px;
+  width: 12px;
+  height: 12px;
+  color: #475569;
+}
+
+/* Containing Folder in Icon Grid */
+.fm-grid-location {
+  font-size: 10px;
+  color: #64748b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  margin-top: 2px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pulse Highlight on Navigated Row/Item */
+.fm-row-highlight {
+  animation: fmPulseHighlight 2.5s ease-out;
+}
+
+@keyframes fmPulseHighlight {
+  0% {
+    background-color: rgba(16, 185, 129, 0.45) !important;
+  }
+  40% {
+    background-color: rgba(16, 185, 129, 0.25) !important;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Search Loading Spinner */
+.fm-search-spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  border: 3px solid #1e293b;
+  border-top: 3px solid #10b981;
+  border-radius: 50%;
+  animation: fmSpin 0.9s linear infinite;
+}
+
+@keyframes fmSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Background Job Non-Blocking Floating Widget Styles */
+.fm-job-widget-container {
+  position: fixed;
+  top: 70px;
+  right: 24px;
+  z-index: var(--fm-z-toast, 100000400);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 380px;
+  width: calc(100vw - 48px);
+  pointer-events: none;
+}
+
+.fm-job-card {
+  pointer-events: auto;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  color: #f8fafc;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+  animation: fmJobSlideDown 0.25s ease-out;
+}
+
+@keyframes fmJobSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fm-job-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid #1e293b;
+  background: #1e293b;
+  gap: 8px;
+}
+
+.fm-job-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fm-job-card-icon {
+  color: #c084fc;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-job-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fm-job-card-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fm-job-btn-icon {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.fm-job-btn-icon:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fm-job-btn-icon .dashicons {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.fm-job-card-body {
+  padding: 12px 14px;
+  transition: all 0.2s ease;
+}
+
+.fm-job-status-line {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Thin progress bar */
+.fm-job-progress-track {
+  width: 100%;
+  height: 4px;
+  background: #334155;
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.fm-job-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #A61E69, #C13D8B);
+  border-radius: 9999px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.fm-job-footer-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11.5px;
+}
+
+.fm-job-items-count {
+  color: #cbd5e1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.fm-job-percentage {
+  color: #f1f5f9;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* Action button area inside card on completion */
+.fm-job-action-wrap {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #1e293b;
+  text-align: right;
+}
+
+.fm-job-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #10b981;
+  color: #ffffff !important;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.fm-job-download-btn:hover {
+  background: #059669;
+}
+
+.fm-job-download-btn .dashicons {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+}
+
+/* Minimized Pill Mode */
+.fm-job-card.is-minimized {
+  border-radius: 9999px;
+  background: #0f172a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.fm-job-card.is-minimized .fm-job-card-header {
+  border-bottom: none;
+  border-radius: 9999px;
+  padding: 6px 12px;
+  background: transparent;
+}
+
+.fm-job-card.is-minimized .fm-job-card-body {
+  display: none;
+}
+
+.fm-job-pill-pct {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #c084fc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  margin-left: 4px;
+}
+
+.fm-job-card.is-minimized .fm-job-pill-pct {
+  display: inline-block;
+}
+
+/* Success / Error card themes */
+.fm-job-card.is-success .fm-job-card-icon {
+  color: #10b981;
+}
+
+.fm-job-card.is-success .fm-job-progress-fill {
+  background: #10b981;
+}
+
+.fm-job-card.is-error {
+  border-color: #7f1d1d;
+}
+
+.fm-job-card.is-error .fm-job-card-icon {
+  color: #ef4444;
+}
+
+.fm-job-card.is-error .fm-job-progress-fill {
+  background: #ef4444;
+}
+
+.fm-job-card.is-poll-warning {
+  border-color: #b45309;
+}
+
+.fm-job-card.is-poll-warning .fm-job-status-line {
+  color: #f59e0b;
+}
+
+.fm-job-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #3b82f6;
+  color: #ffffff !important;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.fm-job-retry-btn:hover {
+  background: #2563eb;
+}
+
+.fm-job-retry-btn .dashicons {
+  font-size: 13px;
+  width: 13px;
+  height: 13px;
+}
+
+.fm-job-dismiss-btn {
+  display: inline-flex;
+  align-items: center;
+  background: #334155;
+  color: #e2e8f0 !important;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.fm-job-dismiss-btn:hover {
+  background: #475569;
+}
+
+.pixgoo-fm-modal-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Custom Styles for Buttons inside standard File Manager Modals */
+.pixgoo-fm-modal-footer button,
+.pixgoo-fm-modal-footer .button {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  padding: 8px 18px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  width: 100% !important;
+  white-space: normal !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+/* Cancel Button: Outline Primary Color */
+.pixgoo-fm-modal-footer .fm-modal-cancel,
+.pixgoo-fm-modal-footer .button-secondary {
+  background: transparent !important;
+  border: 1px solid #A61E69 !important;
+  color: #A61E69 !important;
+}
+
+.pixgoo-fm-modal-footer .fm-modal-cancel:hover,
+.pixgoo-fm-modal-footer .button-secondary:hover {
+  background: rgba(166, 30, 105, 0.08) !important;
+  color: #A61E69 !important;
+  border-color: #A61E69 !important;
+}
+
+/* Confirm / Empty Folder / Primary Actions: Solid Primary Color */
+.pixgoo-fm-modal-footer .fm-modal-confirm,
+.pixgoo-fm-modal-footer .button-primary,
+.pixgoo-fm-modal-footer .button-link-delete,
+.pixgoo-fm-modal-footer .fm-btn-danger {
+  background: #A61E69 !important;
+  border: 1px solid #A61E69 !important;
+  color: #ffffff !important;
+}
+
+.pixgoo-fm-modal-footer .fm-modal-confirm:hover,
+.pixgoo-fm-modal-footer .button-primary:hover,
+.pixgoo-fm-modal-footer .button-link-delete:hover,
+.pixgoo-fm-modal-footer .fm-btn-danger:hover {
+  background: #901659 !important;
+  border-color: #901659 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Comprehensive Form & Input Specificity Isolation against WP-Admin Core
+   Applies to all inputs, selects, textareas across Settings, Modals, and Cards
+   ========================================================================== */
+
+/* 1. General Inputs (text, number, search, password, email, url) */
+.pixgoo-fm-settings input[type="text"]:not([type="checkbox"]):not([type="radio"]),
+.pixgoo-fm-settings input[type="number"],
+.pixgoo-fm-settings input[type="search"],
+.pixgoo-fm-settings input[type="email"],
+.pixgoo-fm-settings input[type="password"],
+.pixgoo-fm-settings input[type="url"],
+.pixgoo-fm-folder-browser-modal input[type="text"],
+.pixgoo-folder-browser-modal input[type="text"],
+.pixgoo-fm-modal input[type="text"],
+.pixgoo-fm-modal input[type="number"],
+#pixgoo-plugin-root input[type="text"]:not([type="checkbox"]):not([type="radio"]),
+#pixgoo-plugin-root input[type="number"],
+#pixgoo-plugin-root input[type="search"],
+#pixgoo-plugin-root input[type="email"],
+#pixgoo-plugin-root input[type="password"],
+#pixgoo-plugin-root input[type="url"] {
+  box-sizing: border-box !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: #e2e8f0 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 8px !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+  vertical-align: middle !important;
+  max-width: 100% !important;
+}
+
+/* Input Focus */
+.pixgoo-fm-settings input:focus,
+.pixgoo-fm-folder-browser-modal input:focus,
+.pixgoo-folder-browser-modal input:focus,
+.pixgoo-fm-modal input:focus,
+#pixgoo-plugin-root input:focus {
+  border-color: #A61E69 !important;
+  box-shadow: 0 0 0 1px #A61E69 !important;
+  outline: none !important;
+}
+
+/* Dark mode Inputs */
+.dark .pixgoo-fm-settings input[type="text"],
+.dark .pixgoo-fm-settings input[type="number"],
+.dark .pixgoo-fm-settings input[type="search"],
+.dark .pixgoo-fm-settings input[type="email"],
+.dark .pixgoo-fm-settings input[type="password"],
+.dark .pixgoo-fm-settings input[type="url"],
+.dark .pixgoo-fm-folder-browser-modal input,
+.dark .pixgoo-folder-browser-modal input,
+.dark .pixgoo-fm-modal input,
+.dark #pixgoo-plugin-root input[type="text"],
+.dark #pixgoo-plugin-root input[type="number"],
+.dark #pixgoo-plugin-root input[type="search"],
+.dark #pixgoo-plugin-root input[type="email"],
+.dark #pixgoo-plugin-root input[type="password"],
+.dark #pixgoo-plugin-root input[type="url"] {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark .pixgoo-fm-settings input:focus,
+.dark .pixgoo-fm-folder-browser-modal input:focus,
+.dark .pixgoo-folder-browser-modal input:focus,
+.dark .pixgoo-fm-modal input:focus,
+.dark #pixgoo-plugin-root input:focus {
+  border-color: #A61E69 !important;
+  box-shadow: 0 0 0 1px #A61E69 !important;
+}
+
+/* 2. Select Dropdowns */
+.pixgoo-fm-settings select,
+.pixgoo-fm-modal select,
+#pixgoo-plugin-root select {
+  box-sizing: border-box !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: #e2e8f0 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 8px !important;
+  padding: 6px 28px 6px 10px !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.pixgoo-fm-settings select:focus,
+.pixgoo-fm-modal select:focus,
+#pixgoo-plugin-root select:focus {
+  border-color: #A61E69 !important;
+  box-shadow: 0 0 0 1px #A61E69 !important;
+  outline: none !important;
+}
+
+.dark .pixgoo-fm-settings select,
+.dark .pixgoo-fm-modal select,
+.dark #pixgoo-plugin-root select {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* 3. Textarea Fields (e.g. Welcome Message, Exclusions) */
+.pixgoo-fm-settings textarea,
+.pixgoo-fm-modal textarea,
+#pixgoo-plugin-root textarea {
+  box-sizing: border-box !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: #e2e8f0 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  line-height: 1.5 !important; /* Defeats WP line-height: 2 */
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.pixgoo-fm-settings textarea:focus,
+.pixgoo-fm-modal textarea:focus,
+#pixgoo-plugin-root textarea:focus {
+  border-color: #A61E69 !important;
+  box-shadow: 0 0 0 1px #A61E69 !important;
+  outline: none !important;
+}
+
+.dark .pixgoo-fm-settings textarea,
+.dark .pixgoo-fm-modal textarea,
+.dark #pixgoo-plugin-root textarea {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* 4. Filter Folders & Search Inputs with Leading Icon */
+.pixgoo-fm-folder-browser-modal .fm-folder-filter-wrap,
+.pixgoo-folder-browser-modal .fm-folder-filter-wrap,
+#pixgoo-plugin-root .fm-folder-filter-wrap {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  width: 100% !important;
+  max-width: 320px !important;
+}
+
+.pixgoo-fm-folder-browser-modal .fm-folder-filter-icon-slot,
+.pixgoo-folder-browser-modal .fm-folder-filter-icon-slot,
+#pixgoo-plugin-root .fm-folder-filter-icon-slot {
+  position: absolute !important;
+  left: 10px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+
+.pixgoo-fm-folder-browser-modal .fm-folder-filter-icon,
+.pixgoo-folder-browser-modal .fm-folder-filter-icon,
+#pixgoo-plugin-root .fm-folder-filter-icon {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  color: #94a3b8 !important;
+}
+
+.pixgoo-fm-folder-browser-modal input.fm-folder-filter-input,
+.pixgoo-folder-browser-modal input.fm-folder-filter-input,
+#pixgoo-plugin-root input.fm-folder-filter-input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 32px !important;
+  padding: 0 12px 0 32px !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+/* Custom directory path inputs (monospace) */
+.pixgoo-fm-folder-browser-modal input.fm-folder-custom-input,
+.pixgoo-folder-browser-modal input.fm-folder-custom-input,
+#pixgoo-plugin-root input.fm-folder-custom-input {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+}
+
+.dark { color-scheme: dark; }   /* native select popups, date/time pickers, scrollbars become dark */
+.dark #pixgoo-plugin-root input[type="time"],
+.dark #pixgoo-plugin-root input[type="date"],
+.dark #pixgoo-plugin-root input[type="datetime-local"],
+.dark #pixgoo-plugin-root input[type="tel"],
+.dark #pixgoo-plugin-root input:not([type]) {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+
+
+
+/* ==========================================================================
+   Dark mode fixes (inputs + select arrows)
+   - The light rule for type="text" uses :not() chains, so it has more weight
+     than the dark rule above. This block repeats the chain with body.dark so
+     dark wins. File Manager (.pixgoo-fm-wrapper) is left alone.
+   ========================================================================== */
+body.dark #pixgoo-plugin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="hidden"]):not(.pixgoo-fm-wrapper *) {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+body.dark #pixgoo-plugin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="hidden"]):not(.pixgoo-fm-wrapper *)::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+body.dark #pixgoo-plugin-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="hidden"]):not(.pixgoo-fm-wrapper *):focus {
+  border-color: #A61E69 !important;
+  box-shadow: 0 0 0 1px #A61E69 !important;
+}
+
+/* WP core draws a dark select arrow; in dark mode swap it for a light one. */
+body.dark #pixgoo-plugin-root select:not(.appearance-none):not(.pixgoo-fm-wrapper *) {
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23cbd5e1%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 6px top 55% !important;
+  background-size: 16px 16px !important;
+}
+
+/* ==========================================================================
+   Scheduled Actions page (Settings > Scheduled Actions)
+   WordPress core admin CSS is not wrapped in a cascade layer, so it beats Tailwind utilities on a live
+   site (".wrap h1" padding/size/weight, input[type=text] padding). These rules restore the intended look.
+   ========================================================================== */
+
+/* Page title + the clock icon in front of it */
+#pixgoo-plugin-root h1.pixgoo-sa-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#pixgoo-plugin-root h1.pixgoo-sa-title > svg.pixgoo-sa-title-icon {
+  display: block !important;
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#pixgoo-plugin-root h1.pixgoo-sa-title > span {
+  display: block !important;
+  line-height: 1.25 !important;
+}
+
+/* Search box: icon sits inside the field, text starts after it */
+#pixgoo-plugin-root .pixgoo-sa-search-wrap {
+  position: relative !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  max-width: 100% !important;
+}
+
+#pixgoo-plugin-root .pixgoo-sa-search-wrap input[type="text"].pixgoo-sa-search {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 256px !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 6px 12px 6px 36px !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+#pixgoo-plugin-root .pixgoo-sa-search-wrap > svg.pixgoo-sa-search-icon {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  translate: 0 -50% !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 640px) {
+  #pixgoo-plugin-root .pixgoo-sa-search-wrap input[type="text"].pixgoo-sa-search {
+    width: 190px !important;
+  }
+}
+/* Other plugins sometimes style every ".wrap div:first-child" in the WordPress admin (for example with a top margin),
+   which pushes parts of this app down. Inside the app that outside rule is dropped: "revert-layer" gives back
+   the value the app's own styles (Tailwind) set, or no margin when they set none. */
+#pixgoo-plugin-root div:first-child,
+.wrap.pixgoo-wrap div:first-child {
+  margin-top: revert-layer;
+}
